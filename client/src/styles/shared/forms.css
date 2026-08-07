@@ -39,7 +39,7 @@
 }
 
 .form-control::placeholder {
-  color: var(--color-text-muted);
+  color: #a0b0a3; /* Lighter shade to improve visual hierarchy */
 }
 
 /* Active field styling */

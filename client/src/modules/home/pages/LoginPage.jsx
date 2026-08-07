@@ -30,7 +30,6 @@ function LoginPage() {
         });
         window.google.accounts.id.renderButton(
           document.getElementById("google-btn-container"),
-          // Corrected: Removed the invalid "100%" width to satisfy Google SDK constraints
           { theme: "outline", size: "large", width: "250" } 
         );
       }
@@ -107,7 +106,6 @@ function LoginPage() {
         <div className="card-dossier-inner">
           <div className="card-header">
             <h1 className="card-title">Dossier Access Log-In</h1>
-            <span className="badge badge-danger">OLQInsight</span>
           </div>
 
           <div className="card-body">
