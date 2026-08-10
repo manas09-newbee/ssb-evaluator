@@ -1,10 +1,12 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("olqinsight_token");
+  const location = useLocation();
 
   if (!token) {
-    return <Navigate to="/login" replace />;
+    // Preserve the original requested route context to redirect back after login
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
   return children;

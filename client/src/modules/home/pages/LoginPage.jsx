@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import axios from "axios";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -11,6 +12,9 @@ function LoginPage() {
   const [showPassword, setShowPassword] = useState(false); // Visibility state
 
   const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+  // Retain original intent route destination to redirect back upon login completion
+  const from = location.state?.from?.pathname || "/";
 
   // Display user expiry notices if forced to redirect due to 15-day TTL expiry
   useEffect(() => {
@@ -71,7 +75,7 @@ function LoginPage() {
       const res = await axios.post(`${BASE_URL}/api/auth/google`, { token: response.credential });
       localStorage.setItem("olqinsight_token", res.data.token);
       localStorage.setItem("olqinsight_user", JSON.stringify(res.data));
-      navigate("/");
+      navigate(from, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || "Google login failed.");
     } finally {
@@ -92,7 +96,7 @@ function LoginPage() {
       const res = await axios.post(`${BASE_URL}/api/auth/login`, formData);
       localStorage.setItem("olqinsight_token", res.data.token);
       localStorage.setItem("olqinsight_user", JSON.stringify(res.data));
-      navigate("/");
+      navigate(from, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || "Invalid credentials.");
     } finally {
@@ -163,7 +167,14 @@ function LoginPage() {
             <div id="google-btn-container" style={{ width: "100%", display: "flex", justifyContent: "center" }}></div>
 
             <div style={{ marginTop: "var(--space-lg)", textAlign: "center" }} className="tech-text">
-              New Candidate? <Link to="/register" style={{ textDecoration: "underline" }}>Register (15-Day Access Limit)</Link>
+              New Candidate?{" "}
+              <Link 
+                to="/register" 
+                state={{ from: location.state }} 
+                style={{ textDecoration: "underline" }}
+              >
+                Register (15-Day Access Limit)
+              </Link>
             </div>
           </div>
         </div>

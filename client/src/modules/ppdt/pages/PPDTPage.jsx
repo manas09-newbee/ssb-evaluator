@@ -16,6 +16,10 @@ function PPDTPage() {
   const [evaluation, setEvaluation] = useState(null); 
   const timerRef = useRef(null);
 
+  // States to handle pre-upload image previewing and confirmation
+  const [selectedImage, setSelectedImage] = useState(null); // Holds the base64 string
+  const [previewUrl, setPreviewUrl] = useState(null); // Holds the zero-latency object URL
+
   // Load the list of PPDT cards dynamically from the server folder on mount
   useEffect(() => {
     const fetchCards = async () => {
@@ -38,6 +42,15 @@ function PPDTPage() {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, []);
+
+  // Revoke object URL on dependency changes or unmount to prevent browser memory leaks
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
 
   // Timer lifecycle controller
   useEffect(() => {
@@ -68,28 +81,56 @@ function PPDTPage() {
     setTimeLeft(240); // 4 minutes (240 seconds) to write physically on paper
   };
 
-  // Convert handwriting upload photo to Base64
-  const handleFileUpload = (e) => {
+  // Handles both camera snapshots and file pickers
+  const handleFileSelect = (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
+    // Create a local object URL for instant previewing
+    const localUrl = URL.createObjectURL(file);
+    setPreviewUrl(localUrl);
+
+    // Read to Base64 in background for standard API upload payload
     const reader = new FileReader();
-    reader.onloadend = async () => {
-      try {
-        setLoading(true);
-        console.log("Processing image upload. Sending to Gemini 3 Flash...");
-        
-        const data = await evaluateHandwrittenStory(reader.result);
-        setEvaluation(data); // Stored directly as parsed object
-        
-      } catch (error) {
-        console.error("Evaluation error:", error);
-        alert("Failed to evaluate story. Check if server and Gemini connections are healthy.");
-      } finally {
-        setLoading(false);
-      }
+    reader.onloadend = () => {
+      setSelectedImage(reader.result);
+    };
+    reader.onerror = (err) => {
+      console.error("FileReader failed:", err);
+      alert("Failed to process selected image file.");
     };
     reader.readAsDataURL(file);
+  };
+
+  // Resets selection state to let user capture/upload another photo
+  const resetImageSelection = () => {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    setPreviewUrl(null);
+    setSelectedImage(null);
+  };
+
+  // Submits the confirmed base64 image data to the existing Gemini pipeline
+  const triggerEvaluation = async () => {
+    if (!selectedImage) {
+      alert("Please capture or select an answer sheet image first.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      console.log("Processing image upload. Sending to Gemini 3 Flash...");
+      
+      const data = await evaluateHandwrittenStory(selectedImage);
+      setEvaluation(data); // Stored directly as parsed object
+      
+    } catch (error) {
+      console.error("Evaluation error:", error);
+      alert("Failed to evaluate story. Check if server and Gemini connections are healthy.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -240,20 +281,82 @@ function PPDTPage() {
                 ) : (
                   <div>
                     {!evaluation ? (
-                      <div className="card" style={{ backgroundColor: "var(--color-bg-base)" }}>
-                        <div className="card-body" style={{ textAlign: "center" }}>
-                          <p style={{ marginBottom: "var(--space-md)", fontSize: "var(--font-size-md)" }}>Capture a clear, flat photograph of the handwritten paper sheet and upload it below:</p>
-                          <input
-                            className="form-control"
-                            type="file"
-                            accept="image/*"
-                            onChange={handleFileUpload}
-                            style={{ maxWidth: "400px", display: "inline-block" }}
-                          />
-                          <div style={{ marginTop: "var(--space-lg)" }}>
-                            <button className="btn btn-outline" onClick={() => setStep("init")}>Reset Test</button>
+                      <div>
+                        {!previewUrl ? (
+                          <div className="card" style={{ backgroundColor: "var(--color-bg-base)" }}>
+                            <div className="card-body" style={{ textAlign: "center" }}>
+                              <p style={{ marginBottom: "var(--space-md)", fontSize: "var(--font-size-md)" }}>
+                                Select a submission method to evaluate your handwritten sheet:
+                              </p>
+                              
+                              <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)", alignItems: "center", maxWidth: "400px", margin: "0 auto", width: "100%" }}>
+                                {/* Device Gallery Upload */}
+                                <div style={{ width: "100%" }}>
+                                  <label className="btn btn-outline" style={{ display: "block", width: "100%", padding: "var(--space-sm) var(--space-md)", cursor: "pointer", textAlign: "center" }}>
+                                    📁 Upload from Gallery
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      onChange={handleFileSelect}
+                                      style={{ display: "none" }}
+                                    />
+                                  </label>
+                                </div>
+
+                                {/* Live Camera Capture */}
+                                <div style={{ width: "100%" }}>
+                                  <label className="btn btn-primary" style={{ display: "block", width: "100%", padding: "var(--space-sm) var(--space-md)", cursor: "pointer", textAlign: "center" }}>
+                                    📷 Take Photo (Camera)
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      capture="environment"
+                                      onChange={handleFileSelect}
+                                      style={{ display: "none" }}
+                                    />
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div style={{ marginTop: "var(--space-lg)" }}>
+                                <button className="btn btn-outline btn-sm" onClick={() => setStep("init")}>Reset Test</button>
+                              </div>
+                            </div>
                           </div>
-                        </div>
+                        ) : (
+                          /* PREVIEW AND CONFIRMATION VIEW */
+                          <div className="card" style={{ backgroundColor: "var(--color-bg-base)", maxWidth: "500px", margin: "0 auto" }}>
+                            <div className="card-body" style={{ textAlign: "center" }}>
+                              <h3>Preview Answer Sheet</h3>
+                              <p className="form-feedback" style={{ marginBottom: "var(--space-sm)" }}>
+                                Make sure the handwriting is clearly visible and well-lit.
+                              </p>
+                              
+                              <img
+                                src={previewUrl}
+                                alt="Captured answer sheet preview"
+                                style={{
+                                  width: "100%",
+                                  maxHeight: "350px",
+                                  objectFit: "contain",
+                                  border: "1px solid var(--color-border)",
+                                  borderRadius: "var(--radius-sm)",
+                                  marginBottom: "var(--space-md)",
+                                  display: "inline-block"
+                                }}
+                              />
+
+                              <div style={{ display: "flex", gap: "var(--space-md)", justifyContent: "center" }}>
+                                <button className="btn btn-primary" onClick={triggerEvaluation}>
+                                  Confirm & Evaluate
+                                </button>
+                                <button className="btn btn-outline" onClick={resetImageSelection}>
+                                  Retake / Cancel
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <div>

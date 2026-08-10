@@ -1,15 +1,19 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 
 function RegisterPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false); // Visibility state
 
   const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+  // Retain original intent route destination to redirect back upon registration completion
+  const from = location.state?.from?.pathname || "/";
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -24,7 +28,7 @@ function RegisterPage() {
       const res = await axios.post(`${BASE_URL}/api/auth/register`, formData);
       localStorage.setItem("olqinsight_token", res.data.token);
       localStorage.setItem("olqinsight_user", JSON.stringify(res.data));
-      navigate("/");
+      navigate(from, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed. Try again.");
     } finally {
@@ -95,7 +99,14 @@ function RegisterPage() {
             </button>
 
             <div style={{ marginTop: "var(--space-md)", textAlign: "center" }} className="tech-text">
-              Already registered? <Link to="/login" style={{ textDecoration: "underline" }}>Log In</Link>
+              Already registered?{" "}
+              <Link 
+                to="/login" 
+                state={{ from: location.state?.from }} 
+                style={{ textDecoration: "underline" }}
+              >
+                Log In
+              </Link>
             </div>
           </form>
         </div>

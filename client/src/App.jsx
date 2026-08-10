@@ -34,8 +34,10 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
+        {/* Public Homepage Endpoint */}
+        <Route path="/" element={<HomePage />} />
+
         {/* Secured Assessment Flow Endpoints */}
-        <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
         <Route path="/ppdt" element={<ProtectedRoute><PPDTPage /></ProtectedRoute>} />
         <Route path="/piq" element={<ProtectedRoute><PIQPage /></ProtectedRoute>} />
         <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />
