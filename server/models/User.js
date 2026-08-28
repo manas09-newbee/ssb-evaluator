@@ -43,6 +43,14 @@ const userSchema = new mongoose.Schema(
       sparse: true, // Allows standard local accounts to skip this unique index rule
       unique: true
     },
+    avatarUrl: {
+      type: String,
+      default: null
+    },
+    credits: {
+      type: Number,
+      default: 100 // Default registration balance
+    },
     role: {
       type: String,
       enum: ["candidate", "admin"],

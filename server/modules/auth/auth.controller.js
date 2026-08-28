@@ -30,6 +30,7 @@ const registerUser = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      avatarUrl: user.avatarUrl,
       token: generateToken(user._id),
     });
   } catch (err) {
@@ -58,6 +59,7 @@ const loginUser = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        avatarUrl: user.avatarUrl,
         token: generateToken(user._id),
       });
     } else {
@@ -83,21 +85,25 @@ const googleLogin = async (req, res) => {
     }
 
     const payload = await googleRes.json();
-    const { sub: googleId, email, name } = payload;
+    const { sub: googleId, email, name, picture } = payload;
 
     let user = await User.findOne({ email });
     if (user) {
       if (user.authProvider !== "google") {
         user.authProvider = "google";
         user.googleId = googleId;
-        await user.save();
       }
+      if (picture && !user.avatarUrl) {
+        user.avatarUrl = picture;
+      }
+      await user.save();
     } else {
       user = await User.create({
         name,
         email,
         authProvider: "google",
         googleId,
+        avatarUrl: picture
       });
     }
 
@@ -105,6 +111,7 @@ const googleLogin = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      avatarUrl: user.avatarUrl,
       token: generateToken(user._id),
     });
   } catch (err) {

@@ -7,6 +7,7 @@ import InterviewPage from "./modules/interview/pages/InterviewPage";
 import LoginPage from "./modules/home/pages/LoginPage";
 import RegisterPage from "./modules/home/pages/RegisterPage";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import ProfilePage from "./modules/home/pages/ProfilePage"; // Import Profile Page
 
 // OIR Module pages
 import OIRHome from "./modules/oir/pages/OIRHome";
@@ -46,6 +47,9 @@ function App() {
         <Route path="/oir" element={<ProtectedRoute><OIRHome /></ProtectedRoute>} />
         <Route path="/oir/test" element={<ProtectedRoute><OIRTest /></ProtectedRoute>} />
         <Route path="/oir/report/:id" element={<ProtectedRoute><OIRReport /></ProtectedRoute>} />
+
+        {/* Secured Profile Endpoint */}
+        <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );
