@@ -122,7 +122,10 @@ function PPDTPage() {
       setLoading(true);
       console.log("Processing image upload. Sending to Gemini 3 Flash...");
       
-      const data = await evaluateHandwrittenStory(selectedImage);
+      const data = await evaluateHandwrittenStory(
+        selectedImage,
+        selectedCard?.id || "unknown_picture"
+      );
       setEvaluation(data); // Stored directly as parsed object
       
     } catch (error) {

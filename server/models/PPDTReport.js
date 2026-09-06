@@ -10,7 +10,8 @@ const ppdtReportSchema = new mongoose.Schema(
     piq: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "PIQ",
-      required: true
+      required: false,
+      default: null
     },
     // imageUrl is marked optional to let you wipe the bulky URL string after test completion.
     imageUrl: {

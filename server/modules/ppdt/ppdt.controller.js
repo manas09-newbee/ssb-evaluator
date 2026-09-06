@@ -10,18 +10,24 @@ const clampScore = (n, min = 0, max = 10) => Math.min(max, Math.max(min, Number(
 
 const evaluateStory = async (req, res) => {
   try {
-    const { image, piqId, imageUrl, pictureId, attemptNumber } = req.body;
+    const { image, piqId, imageUrl, pictureId } = req.body;
     if (!image) {
       return res.status(400).json({
         message: "Handwritten story image is required."
       });
     }
 
-    const effectiveUserId = req.user._id;
+    // 1. Get AI evaluation result from Gemini or Groq
+    const result = await ppdtServices.evaluateHandwrittenStory(image);
+
+    const effectiveUserId = req.user?._id;
     let effectivePiqId = piqId;
 
+    // Check if the evaluation represents a genuinely successful run
+    const isGenuinelySuccessful = result && result.transcription && !result.transcription.includes("Failed to transcribe");
+
     // Check ownership of the referenced PIQ document if supplied
-    if (effectivePiqId) {
+    if (effectivePiqId && effectiveUserId) {
       const piqDoc = await PIQ.findById(effectivePiqId);
       if (!piqDoc) {
         return res.status(404).json({ message: "Referenced PIQ document not found." });
@@ -29,7 +35,7 @@ const evaluateStory = async (req, res) => {
       if (String(piqDoc.user) !== String(effectiveUserId)) {
         return res.status(403).json({ message: "Not authorized to access this PIQ." });
       }
-    } else {
+    } else if (effectiveUserId && !effectivePiqId) {
       // Find the most recent active PIQ belonging to this user
       const activePiq = await PIQ.findOne({ user: effectiveUserId, status: "active" }).sort({ createdAt: -1 });
       if (activePiq) {
@@ -37,48 +43,58 @@ const evaluateStory = async (req, res) => {
       }
     }
 
-    // 1. Get AI evaluation result from Gemini or Groq
-    const result = await ppdtServices.evaluateHandwrittenStory(image);
+    // 2. Save the evaluation details to MongoDB if we have candidate context and evaluation succeeded
+    if (effectiveUserId && isGenuinelySuccessful) {
+      // Determine next sequential attempt number strictly on the backend
+      const existingSuccessfulAttemptsCount = await PPDTReport.countDocuments({ user: effectiveUserId });
+      const nextAttemptNumber = existingSuccessfulAttemptsCount + 1;
 
-    // 2. Save the evaluation details to MongoDB if we have candidate context
-    if (effectiveUserId && effectivePiqId) {
-      const newReport = new PPDTReport({
-        user: effectiveUserId,
-        piq: effectivePiqId,
-        imageUrl: imageUrl || `${BASE_URL}/ppdt_images/temp_${Date.now()}.png`, 
-        extractedText: result.transcription || "",
-        handwrittenStory: result.transcription || "",
-        evaluation: {
-          aiEvaluation: result.evaluation?.aiEvaluation || "Evaluation complete",
-          narration: result.evaluation?.narration || "",
-          imagination: result.evaluation?.imagination || "",
-          positivity: result.evaluation?.positivity || "",
-          officerLikeQualities: result.evaluation?.officerLikeQualities || "",
-          recommendations: result.evaluation?.recommendations || ""
-        },
-        olqScores: {
-          effectiveIntelligence: clampScore(result.olqScores?.effectiveIntelligence),
-          reasoning: clampScore(result.olqScores?.reasoning),
-          initiative: clampScore(result.olqScores?.initiative),
-          leadership: clampScore(result.olqScores?.leadership),
-          cooperation: clampScore(result.olqScores?.cooperation),
-          communication: clampScore(result.olqScores?.communication),
-          responsibility: clampScore(result.olqScores?.responsibility),
-          selfConfidence: clampScore(result.olqScores?.selfConfidence)
-        },
-        pictureId: pictureId || "unknown_picture",
-        attemptNumber: attemptNumber || 1,
-        expiresAt: null // Set to null on creation to prevent standard TTL deletion
-      });
+      try {
+        const newReport = new PPDTReport({
+          user: effectiveUserId,
+          piq: effectivePiqId || null,
+          imageUrl: imageUrl || `${BASE_URL}/ppdt_images/temp_${Date.now()}.png`, 
+          extractedText: result.transcription || "",
+          handwrittenStory: result.transcription || "",
+          evaluation: {
+            aiEvaluation: result.evaluation?.aiEvaluation || "Evaluation complete",
+            narration: result.evaluation?.narration || "",
+            imagination: result.evaluation?.imagination || "",
+            positivity: result.evaluation?.positivity || "",
+            officerLikeQualities: result.evaluation?.officerLikeQualities || "",
+            recommendations: result.evaluation?.recommendations || ""
+          },
+          olqScores: {
+            effectiveIntelligence: clampScore(result.olqScores?.effectiveIntelligence),
+            reasoning: clampScore(result.olqScores?.reasoning),
+            initiative: clampScore(result.olqScores?.initiative),
+            leadership: clampScore(result.olqScores?.leadership),
+            cooperation: clampScore(result.olqScores?.cooperation),
+            communication: clampScore(result.olqScores?.communication),
+            responsibility: clampScore(result.olqScores?.responsibility),
+            selfConfidence: clampScore(result.olqScores?.selfConfidence)
+          },
+          pictureId: pictureId || "unknown_picture",
+          attemptNumber: nextAttemptNumber,
+          expiresAt: null // Explicitly overwrite schema default to null so it never triggers TTL
+        });
 
-      await newReport.save();
+        await newReport.save();
 
-      // 3. Immediately clean up/strip the image URL string from MongoDB to conserve storage
-      await PPDTReport.cleanupUserPPDT(effectiveUserId, false); 
-      console.log(`[Database Cleanup] Stripped PPDT image reference for user: ${effectiveUserId}`);
+        // 3. Immediately clean up/strip the image URL string from MongoDB to conserve storage
+        await PPDTReport.cleanupUserPPDT(effectiveUserId, false); 
+        console.log(`[Database Cleanup] Stripped PPDT image reference for user: ${effectiveUserId}`);
+      } catch (dbSaveError) {
+        console.error("Failed to save PPDT report to MongoDB:", dbSaveError);
+        return res.status(500).json({
+          message: "AI evaluation succeeded, but failed to persist the attempt in the database."
+        });
+      }
+    } else if (effectiveUserId && !isGenuinelySuccessful) {
+      console.log("[Database] PPDT evaluation indicates failure or fallback. Skipping database save.");
     }
 
-    // Clamped payload values returned to the client
+    // 4. Return the parsed object directly to the client (clamped values returned to client)
     const safeResult = {
       ...result,
       handwritingScore: clampScore(result.handwritingScore),

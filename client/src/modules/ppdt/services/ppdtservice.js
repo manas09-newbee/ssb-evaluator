@@ -9,9 +9,11 @@ const getHeaders = () => {
   return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 };
 
-export const evaluateHandwrittenStory = async (imageBase64) => {
+export const evaluateHandwrittenStory = async (imageBase64, pictureId = null, piqId = null) => {
   const response = await axios.post(`${API}/evaluate`, {
     image: imageBase64,
+    pictureId,
+    piqId
   }, getHeaders());
 
   return response.data;
