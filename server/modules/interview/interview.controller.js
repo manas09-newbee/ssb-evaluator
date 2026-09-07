@@ -1,5 +1,9 @@
 const interviewService = require("./interview.service");
+
 const sessions = require("./sessionStore");
+const {
+  transcribeWithGroq,
+} = require("../../services/groqService");
 const {
   generateInterviewReport,
 } = require("./report.service");
@@ -319,9 +323,51 @@ Gemini report unavailable due to API limits.
   }
 };
 
+
+const transcribeAnswer = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        message: "No audio file received.",
+      });
+    }
+
+    console.log(
+      `[Transcription] Received ${req.file.originalname}, ${req.file.size} bytes`
+    );
+
+    const transcript = await transcribeWithGroq(
+      req.file.buffer,
+      req.file.originalname || "answer.webm"
+    );
+
+    if (!transcript || !transcript.trim()) {
+      return res.status(422).json({
+        message: "No speech could be detected in the audio.",
+      });
+    }
+
+    console.log("[Transcription] Groq transcription successful.");
+
+    res.json({
+      transcript: transcript.trim(),
+    });
+  } catch (error) {
+    console.error(
+      "[Transcription Controller Error]:",
+      error.message || error
+    );
+
+    res.status(500).json({
+      message: "Transcription failed.",
+    });
+  }
+};
+
 module.exports = {
   startInterview,
   submitAnswer,
   getHistory,
   endInterview,
+  transcribeAnswer,
 };

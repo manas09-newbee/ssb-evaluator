@@ -1,91 +1,1401 @@
 [
   {
-    "question": "A family of 6 is traveling. A is the father of B but B is not his son. C is the daughter of B. D is A's spouse. How is C related to D?",
-    "options": ["Granddaughter", "Daughter", "Niece", "Grandson"],
+    "question": "A is father of B, B is A's daughter, C is B's daughter, and D is A's spouse. How is C related to D?",
+    "options": [
+      "Granddaughter",
+      "Daughter",
+      "Niece",
+      "Grandson"
+    ],
     "correctAnswer": "Granddaughter",
-    "explanation": "If A is B's father but B is not his son, B must be A's daughter. C is B's daughter, meaning C is the granddaughter of A. Since D is A's spouse, C is also D's granddaughter.",
+    "explanation": "B is D's daughter and C is B's daughter, so C is D's granddaughter.",
     "category": "Blood Relation",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "Analyze these Statements:\n1. All officers are leaders.\n2. Some leaders are visionaries.\n\nWhich Conclusion(s) logically follow?\nI. Some officers are visionaries.\nII. Some visionaries are leaders.",
-    "options": ["Only I follows", "Only II follows", "Both I and II follow", "Neither follows"],
-    "correctAnswer": "Only II follows",
-    "explanation": "No direct overlapping relation is defined between 'officers' and 'visionaries'. Since some leaders are visionaries, it follows that some visionaries are leaders.",
+    "question": "All officers are leaders. Some leaders are visionaries. Which conclusion definitely follows?",
+    "options": [
+      "Some officers are visionaries",
+      "All visionaries are officers",
+      "No officers are visionaries",
+      "Some visionaries are leaders"
+    ],
+    "correctAnswer": "Some visionaries are leaders",
+    "explanation": "Some leaders are visionaries means some visionaries are leaders.",
     "category": "Syllogism",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "A cube is painted red on all sides. It is then cut into 64 identical smaller cubes. How many of these smaller cubes will have exactly two painted faces?",
-    "options": ["8", "16", "24", "32"],
+    "question": "A cube is painted on all six faces and cut into 64 equal cubes. How many have exactly two painted faces?",
+    "options": [
+      "16",
+      "32",
+      "24",
+      "8"
+    ],
     "correctAnswer": "24",
-    "explanation": "Cubes with two painted faces are along the edges (excluding corners). Edge cubes = 12 * (n - 2). For 64 cubes, n = 4. 12 * (4 - 2) = 24.",
-    "category": "Arithmetic Reasoning",
+    "explanation": "A 4×4×4 cube has 12 edges, each with 2 non-corner cubes: 24.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "If 'A + B' means A is the brother of B; 'A - B' means A is the sister of B; and 'A * B' means A is the father of B. Which expression means P is the paternal uncle of Q?",
-    "options": ["P - R + Q", "P + R * Q", "P * R - Q", "P + R - Q"],
-    "correctAnswer": "P + R * Q",
-    "explanation": "P + R means P is the brother of R. R * Q means R is the father of Q. Therefore, P is the brother of Q's father, which makes P the paternal uncle of Q.",
+    "question": "If A + B means A is brother of B and A * B means A is father of B, P + R * Q means P is Q's:",
+    "options": [
+      "Cousin",
+      "Paternal Uncle",
+      "Father",
+      "Brother"
+    ],
+    "correctAnswer": "Paternal Uncle",
+    "explanation": "P is brother of R, and R is father of Q.",
     "category": "Blood Relation",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "Which of the following completes the series: 4, 18, 48, 100, ?",
-    "options": ["180", "150", "160", "200"],
+    "question": "Find the next number: 4, 18, 48, 100, ?",
+    "options": [
+      "180",
+      "150",
+      "160",
+      "200"
+    ],
     "correctAnswer": "180",
-    "explanation": "The terms follow the formula: (x^3 - x^2) for x starting from 2. (2^3-2^2)=4, (3^3-3^2)=18, (4^3-4^2)=48, (5^3-5^2)=100, (6^3-6^2)=180.",
+    "explanation": "Terms are n²(n−1) for n=2,3,4,5,6.",
     "category": "Series",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "Determine the maximum number of times a single sheet of standard paper can be folded in half physically (under standard geometry rules):",
-    "options": ["6", "7", "8", "9"],
-    "correctAnswer": "7",
-    "explanation": "Under standard physical boundaries and paper thickness, the physical structural limit for folding standard paper in half is 7 times.",
-    "category": "Paper Folding",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "In a class of 45 students, Akanksha ranks 15th from the top. There are 5 students ranked between Akanksha and Divya. What is Akanksha's rank from the bottom if Divya is ranked below Akanksha?",
-    "options": ["25th", "26th", "27th", "31st"],
+    "question": "In a class of 45, Akanksha is 15th from the top. What is her rank from the bottom?",
+    "options": [
+      "25th",
+      "26th",
+      "30th",
+      "31st"
+    ],
     "correctAnswer": "31st",
-    "explanation": "Akanksha is 15th. Divya is below her with 5 students in between, so Divya is 15 + 5 + 1 = 21st. Akanksha's rank from the bottom = (Total - Akanksha's Top Rank) + 1 => (45 - 15) + 1 = 31.",
+    "explanation": "45−15+1=31.",
     "category": "Ranking",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "In a coded language, 'DIVE' is written as '9-18-22-5' and 'SOUL' is written as '19-15-21-12'. How is 'ML' written in that code?",
-    "options": ["13-12", "14-15", "13-11", "12-13"],
+    "question": "DIVE is written as 9-18-22-5 and SOUL as 19-15-21-12. How is ML written?",
+    "options": [
+      "14-12",
+      "13-11",
+      "13-12",
+      "12-13"
+    ],
     "correctAnswer": "13-12",
-    "explanation": "Each letter is represented directly by its forward alphabetical position (M = 13, L = 12).",
+    "explanation": "M=13 and L=12.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "Identify the missing number in the sequence: 0, 6, 24, 60, 120, ?",
-    "options": ["210", "216", "220", "240"],
+    "question": "Find the missing number: 0, 6, 24, 60, 120, ?",
+    "options": [
+      "240",
+      "210",
+      "200",
+      "216"
+    ],
     "correctAnswer": "210",
-    "explanation": "The terms follow the formula (n^3 - n) starting from n=1: 1-1=0, 8-2=6, 27-3=24, 64-4=60, 125-5=120, 216-6=210.",
+    "explanation": "The terms follow n³−n; 6³−6=210.",
     "category": "Series",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "Select the correct direction completion: If you start facing North-West, rotate 90 degrees clockwise, then 180 degrees counter-clockwise, which direction are you facing?",
-    "options": ["South-East", "South-West", "North-East", "East"],
+    "question": "Facing North-West, rotate 90° clockwise and then 180° counter-clockwise. Direction?",
+    "options": [
+      "South-West",
+      "South-East",
+      "North-East",
+      "East"
+    ],
     "correctAnswer": "South-West",
-    "explanation": "North-West + 90 degrees clockwise = North-East. Rotating 180 degrees counter-clockwise from North-East faces you exactly opposite, which is South-West.",
+    "explanation": "North-West→North-East; opposite is South-West.",
     "category": "Direction",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A vehicle covers equal distances at 40 km/h and 60 km/h. What is its average speed?",
+    "options": [
+      "50 km/h",
+      "52 km/h",
+      "45 km/h",
+      "48 km/h"
+    ],
+    "correctAnswer": "48 km/h",
+    "explanation": "For equal distances, average speed = 2ab/(a+b)=48 km/h.",
+    "category": "Time-Speed-Distance",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "If 3x + 7 = 31, what is x?",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "6"
+    ],
+    "correctAnswer": "8",
+    "explanation": "3x=24, so x=8.",
+    "category": "Algebra",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A number is increased by 20% and becomes 144. What was the original number?",
+    "options": [
+      "130",
+      "120",
+      "115",
+      "125"
+    ],
+    "correctAnswer": "120",
+    "explanation": "120×1.20=144.",
+    "category": "Percentage",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "₹5,000 earns 8% simple interest per year. Interest for 3 years?",
+    "options": [
+      "₹1,200",
+      "₹1,000",
+      "₹1,100",
+      "₹1,300"
+    ],
+    "correctAnswer": "₹1,200",
+    "explanation": "SI=5000×8×3/100=₹1,200.",
+    "category": "Simple Interest",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A can finish a job in 12 days and B in 18 days. How long together?",
+    "options": [
+      "6 days",
+      "8 days",
+      "9 days",
+      "7.2 days"
+    ],
+    "correctAnswer": "7.2 days",
+    "explanation": "Combined rate=1/12+1/18=5/36; time=7.2 days.",
+    "category": "Work and Time",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Boys:girls=3:2. If there are 40 students, how many boys?",
+    "options": [
+      "22",
+      "26",
+      "24",
+      "20"
+    ],
+    "correctAnswer": "24",
+    "explanation": "There are 5 parts; each is 8; boys=24.",
+    "category": "Ratio",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A price after a 25% discount is ₹900. Marked price?",
+    "options": [
+      "₹1,250",
+      "₹1,200",
+      "₹1,100",
+      "₹1,150"
+    ],
+    "correctAnswer": "₹1,200",
+    "explanation": "₹900 is 75% of the marked price; 900/0.75=₹1,200.",
+    "category": "Percentage",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A train 180 m long passes a pole in 12 s. Speed?",
+    "options": [
+      "15 m/s",
+      "12 m/s",
+      "18 m/s",
+      "20 m/s"
+    ],
+    "correctAnswer": "15 m/s",
+    "explanation": "180/12=15 m/s.",
+    "category": "Time-Speed-Distance",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A number leaves remainder 3 when divided by 7. Which could be it?",
+    "options": [
+      "28",
+      "30",
+      "35",
+      "31"
+    ],
+    "correctAnswer": "31",
+    "explanation": "31=7×4+3.",
+    "category": "Number System",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Average of 8 numbers is 24. Removing 31, average of remaining 7?",
+    "options": [
+      "24",
+      "25",
+      "23",
+      "22"
+    ],
+    "correctAnswer": "23",
+    "explanation": "Total=192; remaining=161; 161/7=23.",
+    "category": "Average",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "If x:y=4:7 and y:z=14:15, what is x:z?",
+    "options": [
+      "14:15",
+      "8:15",
+      "4:15",
+      "8:21"
+    ],
+    "correctAnswer": "8:15",
+    "explanation": "Scale 4:7 to 8:14, then compare with 14:15.",
+    "category": "Ratio",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A clock gains 5 minutes every hour. Gain in 8 hours?",
+    "options": [
+      "40 minutes",
+      "35 minutes",
+      "45 minutes",
+      "48 minutes"
+    ],
+    "correctAnswer": "40 minutes",
+    "explanation": "5×8=40 minutes.",
+    "category": "Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "At 3:30, what is the smaller angle between clock hands?",
+    "options": [
+      "60°",
+      "90°",
+      "105°",
+      "75°"
+    ],
+    "correctAnswer": "75°",
+    "explanation": "Minute hand is at 180° and hour hand at 105°; difference=75°.",
+    "category": "Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 2, 6, 12, 20, 30, 42, ?",
+    "options": [
+      "57",
+      "58",
+      "56",
+      "55"
+    ],
+    "correctAnswer": "56",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 1, 4, 13, 40, 121, ?",
+    "options": [
+      "366",
+      "364",
+      "363",
+      "365"
+    ],
+    "correctAnswer": "364",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 2, 3, 5, 9, 17, 33, ?",
+    "options": [
+      "65",
+      "64",
+      "66",
+      "67"
+    ],
+    "correctAnswer": "65",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 5, 9, 17, 33, 65, ?",
+    "options": [
+      "128",
+      "130",
+      "131",
+      "129"
+    ],
+    "correctAnswer": "129",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 3, 12, 27, 48, 75, ?",
+    "options": [
+      "109",
+      "110",
+      "108",
+      "107"
+    ],
+    "correctAnswer": "108",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 1, 8, 27, 64, 125, ?",
+    "options": [
+      "218",
+      "216",
+      "215",
+      "217"
+    ],
+    "correctAnswer": "216",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 144, 121, 100, 81, 64, ?",
+    "options": [
+      "49",
+      "48",
+      "50",
+      "51"
+    ],
+    "correctAnswer": "49",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 7, 10, 16, 28, 52, ?",
+    "options": [
+      "99",
+      "101",
+      "102",
+      "100"
+    ],
+    "correctAnswer": "100",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 2, 10, 30, 68, 130, ?",
+    "options": [
+      "223",
+      "224",
+      "222",
+      "221"
+    ],
+    "correctAnswer": "222",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 11, 24, 50, 102, 206, ?",
+    "options": [
+      "416",
+      "414",
+      "413",
+      "415"
+    ],
+    "correctAnswer": "414",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 4, 10, 22, 46, 94, ?",
+    "options": [
+      "190",
+      "189",
+      "191",
+      "192"
+    ],
+    "correctAnswer": "190",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Find the next number: 3, 11, 35, 107, ?",
+    "options": [
+      "322",
+      "324",
+      "325",
+      "323"
+    ],
+    "correctAnswer": "323",
+    "explanation": "The sequence follows a consistent numerical rule.",
+    "category": "Series",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'MASTER' coded?",
+    "options": [
+      "KYQRCA",
+      "KYQRCZ",
+      "KYQRCP",
+      "PCRQYK"
+    ],
+    "correctAnswer": "KYQRCP",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'SILVER' coded?",
+    "options": [
+      "QGJTCZ",
+      "QGJTCP",
+      "PCTJGQ",
+      "QGJTCA"
+    ],
+    "correctAnswer": "QGJTCP",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'FOREST' coded?",
+    "options": [
+      "DMPCQR",
+      "RQCPMD",
+      "DMPCQA",
+      "DMPCQZ"
+    ],
+    "correctAnswer": "DMPCQR",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'PLANET' coded?",
+    "options": [
+      "RCLYJN",
+      "NJYLCA",
+      "NJYLCZ",
+      "NJYLCR"
+    ],
+    "correctAnswer": "NJYLCR",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'TARGET' coded?",
+    "options": [
+      "RYPECA",
+      "RYPECZ",
+      "RYPECR",
+      "RCEPYR"
+    ],
+    "correctAnswer": "RYPECR",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'CIRCLE' coded?",
+    "options": [
+      "AGPAJZ",
+      "AGPAJC",
+      "CJAPGA",
+      "AGPAJA"
+    ],
+    "correctAnswer": "AGPAJC",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'GARDEN' coded?",
+    "options": [
+      "EYPBCL",
+      "LCBPYE",
+      "EYPBCA",
+      "EYPBCZ"
+    ],
+    "correctAnswer": "EYPBCL",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'BRIDGE' coded?",
+    "options": [
+      "CEBGPZ",
+      "ZPGBEA",
+      "ZPGBEZ",
+      "ZPGBEC"
+    ],
+    "correctAnswer": "ZPGBEC",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'MARKET' coded?",
+    "options": [
+      "KYPICA",
+      "KYPICZ",
+      "KYPICR",
+      "RCIPYK"
+    ],
+    "correctAnswer": "KYPICR",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'OBJECT' coded?",
+    "options": [
+      "MZHCAZ",
+      "MZHCAR",
+      "RACHZM",
+      "MZHCAA"
+    ],
+    "correctAnswer": "MZHCAR",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'SOLDIER' coded?",
+    "options": [
+      "QMJBGCP",
+      "PCGBJMQ",
+      "QMJBGCA",
+      "QMJBGCZ"
+    ],
+    "correctAnswer": "QMJBGCP",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every letter is shifted 2 places backward. How is 'NUMBER' coded?",
+    "options": [
+      "PCZKSL",
+      "LSKZCA",
+      "LSKZCZ",
+      "LSKZCP"
+    ],
+    "correctAnswer": "LSKZCP",
+    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Facing East, turn 135° clockwise. Direction?",
+    "options": [
+      "South-West",
+      "North-West",
+      "South-East",
+      "North-East"
+    ],
+    "correctAnswer": "South-East",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Facing South-West, turn 90° clockwise. Direction?",
+    "options": [
+      "South",
+      "North-West",
+      "South-East",
+      "North-East"
+    ],
+    "correctAnswer": "North-West",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Facing North-East, turn 225° clockwise. Direction?",
+    "options": [
+      "West",
+      "East",
+      "South",
+      "North"
+    ],
+    "correctAnswer": "West",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Walk 10 m North, 10 m East, 10 m South, then 5 m West. Position from start?",
+    "options": [
+      "5 m West",
+      "10 m North",
+      "10 m South",
+      "5 m East"
+    ],
+    "correctAnswer": "5 m East",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Walk 8 m West and 6 m North. Straight-line distance from start?",
+    "options": [
+      "14 m",
+      "8 m",
+      "10 m",
+      "12 m"
+    ],
+    "correctAnswer": "10 m",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "At 6:00, what is the smaller angle between the clock hands?",
+    "options": [
+      "150°",
+      "180°",
+      "90°",
+      "120°"
+    ],
+    "correctAnswer": "180°",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "At 5:00, what is the smaller angle between the clock hands?",
+    "options": [
+      "150°",
+      "120°",
+      "135°",
+      "180°"
+    ],
+    "correctAnswer": "150°",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A clock gains 2 minutes every hour. Gain in 24 hours?",
+    "options": [
+      "24 minutes",
+      "46 minutes",
+      "52 minutes",
+      "48 minutes"
+    ],
+    "correctAnswer": "48 minutes",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "If North is called East, East is called South, South is called West, and West is called North, what is the coded name for actual North?",
+    "options": [
+      "South",
+      "West",
+      "East",
+      "North"
+    ],
+    "correctAnswer": "East",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A person walks 12 m East and 5 m North. What is the straight-line distance from the start?",
+    "options": [
+      "12 m",
+      "13 m",
+      "15 m",
+      "17 m"
+    ],
+    "correctAnswer": "13 m",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Direction/Clock",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "In a class of 60, Ravi is 18th from the top. Rank from bottom?",
+    "options": [
+      "43rd",
+      "42nd",
+      "44th",
+      "41st"
+    ],
+    "correctAnswer": "43rd",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A is 17th from left and 24th from right. How many people are in the row?",
+    "options": [
+      "39",
+      "41",
+      "42",
+      "40"
+    ],
+    "correctAnswer": "40",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "In a row of 50, P is 11th from left and Q is 17th from right. P is left of Q. How many between them?",
+    "options": [
+      "23",
+      "24",
+      "22",
+      "21"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A is taller than B, B taller than C, and D taller than A. Who is shortest?",
+    "options": [
+      "D",
+      "C",
+      "A",
+      "B"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "P scores more than Q but less than R. S scores less than Q. Who scores highest?",
+    "options": [
+      "R",
+      "P",
+      "Q",
+      "S"
+    ],
+    "correctAnswer": "R",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "K finishes before L but after M. N finishes after L. Who must finish before K?",
+    "options": [
+      "L",
+      "N",
+      "K",
+      "M"
+    ],
+    "correctAnswer": "M",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A is 4 years older than B; B is 6 years older than C. If C=10, A=?",
+    "options": [
+      "16",
+      "22",
+      "20",
+      "18"
+    ],
+    "correctAnswer": "20",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A+B=50 and A is 8 years older than B. B=?",
+    "options": [
+      "29",
+      "21",
+      "20",
+      "22"
+    ],
+    "correctAnswer": "21",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A row has 70 people. S is 28th from the left. Rank from right?",
+    "options": [
+      "43rd",
+      "42nd",
+      "44th",
+      "40th"
+    ],
+    "correctAnswer": "43rd",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A row has 90 people. T is 34th from the left. Rank from right?",
+    "options": [
+      "56th",
+      "58th",
+      "55th",
+      "57th"
+    ],
+    "correctAnswer": "57th",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Ranking/Ordering",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "All pilots are officers. No officer is careless. Which conclusion follows?",
+    "options": [
+      "All careless people are pilots",
+      "Some officers are not pilots",
+      "No pilot is careless",
+      "Some pilots are careless"
+    ],
+    "correctAnswer": "No pilot is careless",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Some engineers are athletes. All athletes are disciplined. Which conclusion follows?",
+    "options": [
+      "All disciplined people are engineers",
+      "Some engineers are disciplined",
+      "All engineers are disciplined",
+      "No engineers are disciplined"
+    ],
+    "correctAnswer": "Some engineers are disciplined",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "No poets are careless. Some writers are poets. Which follows?",
+    "options": [
+      "Some writers are not careless",
+      "All writers are careless",
+      "No writers are poets",
+      "Some poets are careless"
+    ],
+    "correctAnswer": "Some writers are not careless",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "All A are B. No B are C. Which must be true?",
+    "options": [
+      "Some A are C",
+      "All C are A",
+      "Some B are C",
+      "No A are C"
+    ],
+    "correctAnswer": "No A are C",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Every square is a rectangle and no rectangle is a circle. Which is true?",
+    "options": [
+      "All circles are squares",
+      "Every circle is a rectangle",
+      "No square is a circle",
+      "Some squares are circles"
+    ],
+    "correctAnswer": "No square is a circle",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A statement is true only if both P and Q are true. P is false. What follows?",
+    "options": [
+      "P must be true",
+      "The statement is false",
+      "The statement is true",
+      "Q must be false"
+    ],
+    "correctAnswer": "The statement is false",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "Today is Wednesday. What day was it 45 days ago?",
+    "options": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Friday"
+    ],
+    "correctAnswer": "Sunday",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "4 machines make 400 units in 5 hours. At the same rate, 6 machines make how many in 5 hours?",
+    "options": [
+      "500",
+      "550",
+      "650",
+      "600"
+    ],
+    "correctAnswer": "600",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A box has red, blue and green balls. Minimum draws blind to guarantee two of one colour?",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "correctAnswer": "4",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "A bag has 3 red and 2 blue balls. Probability of drawing red?",
+    "options": [
+      "3/7",
+      "3/5",
+      "2/5",
+      "1/2"
+    ],
+    "correctAnswer": "3/5",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 24²?",
+    "options": [
+      "576",
+      "575",
+      "577",
+      "579"
+    ],
+    "correctAnswer": "576",
+    "explanation": "24×24=576.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 25²?",
+    "options": [
+      "624",
+      "626",
+      "628",
+      "625"
+    ],
+    "correctAnswer": "625",
+    "explanation": "25×25=625.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 26²?",
+    "options": [
+      "677",
+      "679",
+      "676",
+      "675"
+    ],
+    "correctAnswer": "676",
+    "explanation": "26×26=676.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 7²?",
+    "options": [
+      "52",
+      "49",
+      "48",
+      "50"
+    ],
+    "correctAnswer": "49",
+    "explanation": "7×7=49.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 8²?",
+    "options": [
+      "64",
+      "63",
+      "65",
+      "67"
+    ],
+    "correctAnswer": "64",
+    "explanation": "8×8=64.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 9²?",
+    "options": [
+      "80",
+      "82",
+      "84",
+      "81"
+    ],
+    "correctAnswer": "81",
+    "explanation": "9×9=81.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 10²?",
+    "options": [
+      "101",
+      "103",
+      "100",
+      "99"
+    ],
+    "correctAnswer": "100",
+    "explanation": "10×10=100.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 11²?",
+    "options": [
+      "124",
+      "121",
+      "120",
+      "122"
+    ],
+    "correctAnswer": "121",
+    "explanation": "11×11=121.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 12²?",
+    "options": [
+      "144",
+      "143",
+      "145",
+      "147"
+    ],
+    "correctAnswer": "144",
+    "explanation": "12×12=144.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 13²?",
+    "options": [
+      "168",
+      "170",
+      "172",
+      "169"
+    ],
+    "correctAnswer": "169",
+    "explanation": "13×13=169.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 14²?",
+    "options": [
+      "197",
+      "199",
+      "196",
+      "195"
+    ],
+    "correctAnswer": "196",
+    "explanation": "14×14=196.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 15²?",
+    "options": [
+      "228",
+      "225",
+      "224",
+      "226"
+    ],
+    "correctAnswer": "225",
+    "explanation": "15×15=225.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 16²?",
+    "options": [
+      "256",
+      "255",
+      "257",
+      "259"
+    ],
+    "correctAnswer": "256",
+    "explanation": "16×16=256.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 17²?",
+    "options": [
+      "288",
+      "290",
+      "292",
+      "289"
+    ],
+    "correctAnswer": "289",
+    "explanation": "17×17=289.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 18²?",
+    "options": [
+      "325",
+      "327",
+      "324",
+      "323"
+    ],
+    "correctAnswer": "324",
+    "explanation": "18×18=324.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 19²?",
+    "options": [
+      "364",
+      "361",
+      "360",
+      "362"
+    ],
+    "correctAnswer": "361",
+    "explanation": "19×19=361.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 20²?",
+    "options": [
+      "400",
+      "399",
+      "401",
+      "403"
+    ],
+    "correctAnswer": "400",
+    "explanation": "20×20=400.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 21²?",
+    "options": [
+      "440",
+      "442",
+      "444",
+      "441"
+    ],
+    "correctAnswer": "441",
+    "explanation": "21×21=441.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 22²?",
+    "options": [
+      "485",
+      "487",
+      "484",
+      "483"
+    ],
+    "correctAnswer": "484",
+    "explanation": "22×22=484.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 23²?",
+    "options": [
+      "532",
+      "529",
+      "528",
+      "530"
+    ],
+    "correctAnswer": "529",
+    "explanation": "23×23=529.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 24²?",
+    "options": [
+      "576",
+      "575",
+      "577",
+      "579"
+    ],
+    "correctAnswer": "576",
+    "explanation": "24×24=576.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 25²?",
+    "options": [
+      "624",
+      "626",
+      "628",
+      "625"
+    ],
+    "correctAnswer": "625",
+    "explanation": "25×25=625.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 26²?",
+    "options": [
+      "677",
+      "679",
+      "676",
+      "675"
+    ],
+    "correctAnswer": "676",
+    "explanation": "26×26=676.",
+    "category": "Arithmetic",
+    "difficulty": "Hard",
+    "marks": 3
+  },
+  {
+    "question": "What is 7²?",
+    "options": [
+      "52",
+      "49",
+      "48",
+      "50"
+    ],
+    "correctAnswer": "49",
+    "explanation": "7×7=49.",
+    "category": "Arithmetic",
     "difficulty": "Hard",
     "marks": 3
   }

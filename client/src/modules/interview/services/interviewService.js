@@ -29,6 +29,21 @@ export const endInterview = async (sessionId) => {
   return res.data;
 };
 
+export const transcribeAudio = async (audioBlob) => {
+  const formData = new FormData();
+
+  formData.append("audio", audioBlob, "answer.webm");
+
+  const res = await axios.post(
+    `${API}/transcribe`,
+    formData,
+    getHeaders()
+  );
+
+  return res.data;
+};
+
+
 export const logoutAndCleanup = async (userId) => {
   const res = await axios.post(`${BASE_URL}/api/logout`, { userId }, getHeaders());
   return res.data;

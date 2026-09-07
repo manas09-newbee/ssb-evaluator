@@ -1,91 +1,1401 @@
 [
   {
-    "question": "Pointing to a photograph, a man says, 'She is the mother of my daughter's only sister.' How is the woman related to the man?",
-    "options": ["Sister", "Mother", "Wife", "Cousin"],
+    "question": "Pointing to a photograph, a man says, 'She is the mother of my daughter's only sister.' How is she related to the man?",
+    "options": [
+      "Wife",
+      "Sister",
+      "Mother",
+      "Cousin"
+    ],
     "correctAnswer": "Wife",
-    "explanation": "The man's daughter's sister is also his daughter. The mother of his daughter is his wife.",
+    "explanation": "His daughter's sister is also his daughter, so her mother is his wife.",
     "category": "Blood Relation",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "In a row of 30 students, Karan is 12th from the left end. What is his position from the right end?",
-    "options": ["18th", "19th", "17th", "20th"],
+    "question": "In a row of 30 students, Karan is 12th from the left. What is his position from the right?",
+    "options": [
+      "18th",
+      "17th",
+      "20th",
+      "19th"
+    ],
     "correctAnswer": "19th",
-    "explanation": "Position from right = (Total - Position from left) + 1 => (30 - 12) + 1 = 19.",
+    "explanation": "30−12+1=19.",
     "category": "Ranking",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "Identify the missing number in the series: 3, 7, 15, 31, ?, 127",
-    "options": ["62", "63", "64", "65"],
+    "question": "Find the missing number: 3, 7, 15, 31, ?, 127",
+    "options": [
+      "64",
+      "65",
+      "63",
+      "62"
+    ],
     "correctAnswer": "63",
-    "explanation": "The sequence follows the logic (Current Term * 2) + 1 => (31 * 2) + 1 = 63.",
+    "explanation": "Each term is previous ×2+1.",
     "category": "Series",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "A clock is placed on a table. At 12:00 PM, its minute hand points North-East. In which direction does the hour hand point at 4:30 PM?",
-    "options": ["South", "South-East", "East", "North-West"],
+    "question": "A clock is rotated so its 12 mark points North-East. Where does the hour hand point at 4:30?",
+    "options": [
+      "North-West",
+      "South",
+      "South-East",
+      "East"
+    ],
     "correctAnswer": "South",
-    "explanation": "At 12:00 PM standard hands point North. If standard North is rotated to North-East (45 degrees clockwise), the standard 4:30 position (between South and South-East, rotating 45 degrees clockwise) aligns facing South.",
-    "category": "Direction",
+    "explanation": "Normal 4:30 is 135° clockwise from 12; adding the 45° rotation gives 180°, South.",
+    "category": "Clock",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "Which of the following completes the sequence: 2, 6, 12, 20, 30, ?",
-    "options": ["40", "42", "44", "46"],
+    "question": "Complete: 2, 6, 12, 20, 30, ?",
+    "options": [
+      "42",
+      "40",
+      "44",
+      "46"
+    ],
     "correctAnswer": "42",
-    "explanation": "Difference between numbers increments by 2: +4, +6, +8, +10, +12. 30 + 12 = 42.",
+    "explanation": "Differences are +4,+6,+8,+10,+12.",
     "category": "Series",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "Select the odd one out among the options below:",
-    "options": ["Syllogism", "Analogy", "Geometry", "Direction"],
+    "question": "Odd one out: Syllogism, Analogy, Geometry, Direction",
+    "options": [
+      "Syllogism",
+      "Analogy",
+      "Direction",
+      "Geometry"
+    ],
     "correctAnswer": "Geometry",
-    "explanation": "Geometry is a branch of mathematics, while the others are standard types of cognitive reasoning problems.",
+    "explanation": "Geometry is a mathematical subject; the others are reasoning formats.",
     "category": "Odd One Out",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "A is the brother of B. B is the sister of C. C is the father of D. How is A related to D?",
-    "options": ["Father", "Paternal Uncle", "Brother", "Grandfather"],
+    "question": "A is brother of B. B is sister of C. C is father of D. How is A related to D?",
+    "options": [
+      "Brother",
+      "Grandfather",
+      "Paternal Uncle",
+      "Father"
+    ],
     "correctAnswer": "Paternal Uncle",
-    "explanation": "C is the father of D. A is the brother of C (since A is the brother of B, who is C's sister). Therefore, A is the paternal uncle of D.",
+    "explanation": "A and C are siblings; C is D's father.",
     "category": "Blood Relation",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "In a certain code, 'ROAD' is written as 'URDG'. How is 'LANE' written in that code?",
-    "options": ["ODQH", "PDRH", "OEQH", "NCQG"],
+    "question": "ROAD is coded as URDG by shifting every letter 3 forward. How is LANE coded?",
+    "options": [
+      "NCQG",
+      "ODQH",
+      "PDRH",
+      "OEQH"
+    ],
     "correctAnswer": "ODQH",
-    "explanation": "Each letter is shifted 3 places forward (R+3 = U, O+3 = R, A+3 = D, D+3 = G). Shifting LANE by +3 yields ODQH.",
+    "explanation": "L→O, A→D, N→Q, E→H.",
     "category": "Coding-Decoding",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "If a sheet of paper is folded in half and a circle is cut out from the center, what will the paper look like when unfolded?",
-    "options": ["One circle in the center", "Two circles", "No circles", "Four circles"],
-    "correctAnswer": "One circle in the center",
-    "explanation": "Since the cut is made exactly at the center across the fold crease, opening it up reveals one continuous complete circle in the middle.",
-    "category": "Paper Folding",
+    "question": "Complete: 5, 11, 21, 43, 85, ?",
+    "options": [
+      "171",
+      "170",
+      "169",
+      "172"
+    ],
+    "correctAnswer": "171",
+    "explanation": "The pattern alternates ×2+1 and ×2−1.",
+    "category": "Series",
     "difficulty": "Medium",
     "marks": 2
   },
   {
-    "question": "Complete the pattern sequence: 5, 11, 21, 43, 85, ?",
-    "options": ["171", "170", "169", "172"],
-    "correctAnswer": "171",
-    "explanation": "The pattern alternates multiplying by 2 and adding or subtracting 1: (5*2)+1 = 11, (11*2)-1 = 21, (21*2)+1 = 43, (43*2)-1 = 85, (85*2)+1 = 171.",
+    "question": "A person walks 4 km North, 3 km East, 4 km South. Where is the person from the start?",
+    "options": [
+      "3 km West",
+      "4 km North",
+      "4 km South",
+      "3 km East"
+    ],
+    "correctAnswer": "3 km East",
+    "explanation": "North and south cancel, leaving 3 km east.",
+    "category": "Direction",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 5% of 40?",
+    "options": [
+      "4",
+      "7",
+      "2",
+      "0"
+    ],
+    "correctAnswer": "2",
+    "explanation": "5/100 × 40 = 2.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 6% of 45?",
+    "options": [
+      "7",
+      "2",
+      "0",
+      "4"
+    ],
+    "correctAnswer": "2",
+    "explanation": "6/100 × 45 = 2.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 7% of 50?",
+    "options": [
+      "3",
+      "1",
+      "5",
+      "8"
+    ],
+    "correctAnswer": "3",
+    "explanation": "7/100 × 50 = 3.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 8% of 55?",
+    "options": [
+      "2",
+      "6",
+      "9",
+      "4"
+    ],
+    "correctAnswer": "4",
+    "explanation": "8/100 × 55 = 4.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 9% of 60?",
+    "options": [
+      "7",
+      "10",
+      "5",
+      "3"
+    ],
+    "correctAnswer": "5",
+    "explanation": "9/100 × 60 = 5.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 10% of 65?",
+    "options": [
+      "11",
+      "6",
+      "4",
+      "8"
+    ],
+    "correctAnswer": "6",
+    "explanation": "10/100 × 65 = 6.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 11% of 70?",
+    "options": [
+      "7",
+      "5",
+      "9",
+      "12"
+    ],
+    "correctAnswer": "7",
+    "explanation": "11/100 × 70 = 7.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 12% of 75?",
+    "options": [
+      "7",
+      "11",
+      "14",
+      "9"
+    ],
+    "correctAnswer": "9",
+    "explanation": "12/100 × 75 = 9.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 13% of 80?",
+    "options": [
+      "12",
+      "15",
+      "10",
+      "8"
+    ],
+    "correctAnswer": "10",
+    "explanation": "13/100 × 80 = 10.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 14% of 85?",
+    "options": [
+      "16",
+      "11",
+      "9",
+      "13"
+    ],
+    "correctAnswer": "11",
+    "explanation": "14/100 × 85 = 11.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 5% of 90?",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "9"
+    ],
+    "correctAnswer": "4",
+    "explanation": "5/100 × 90 = 4.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 6% of 95?",
+    "options": [
+      "3",
+      "7",
+      "10",
+      "5"
+    ],
+    "correctAnswer": "5",
+    "explanation": "6/100 × 95 = 5.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 7% of 100?",
+    "options": [
+      "9",
+      "12",
+      "7",
+      "5"
+    ],
+    "correctAnswer": "7",
+    "explanation": "7/100 × 100 = 7.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 8% of 105?",
+    "options": [
+      "13",
+      "8",
+      "6",
+      "10"
+    ],
+    "correctAnswer": "8",
+    "explanation": "8/100 × 105 = 8.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 9% of 110?",
+    "options": [
+      "9",
+      "7",
+      "11",
+      "14"
+    ],
+    "correctAnswer": "9",
+    "explanation": "9/100 × 110 = 9.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 10% of 115?",
+    "options": [
+      "9",
+      "13",
+      "16",
+      "11"
+    ],
+    "correctAnswer": "11",
+    "explanation": "10/100 × 115 = 11.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 11% of 120?",
+    "options": [
+      "15",
+      "18",
+      "13",
+      "11"
+    ],
+    "correctAnswer": "13",
+    "explanation": "11/100 × 120 = 13.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 12% of 125?",
+    "options": [
+      "20",
+      "15",
+      "13",
+      "17"
+    ],
+    "correctAnswer": "15",
+    "explanation": "12/100 × 125 = 15.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 13% of 130?",
+    "options": [
+      "16",
+      "14",
+      "18",
+      "21"
+    ],
+    "correctAnswer": "16",
+    "explanation": "13/100 × 130 = 16.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 14% of 135?",
+    "options": [
+      "16",
+      "20",
+      "23",
+      "18"
+    ],
+    "correctAnswer": "18",
+    "explanation": "14/100 × 135 = 18.",
+    "category": "Percentage",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 4, 9, 16, 25, ?",
+    "options": [
+      "37",
+      "38",
+      "36",
+      "35"
+    ],
+    "correctAnswer": "36",
+    "explanation": "Apply the consistent numerical pattern.",
     "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 2, 5, 10, 17, ?",
+    "options": [
+      "28",
+      "26",
+      "25",
+      "27"
+    ],
+    "correctAnswer": "26",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 3, 8, 15, 24, ?",
+    "options": [
+      "35",
+      "34",
+      "36",
+      "37"
+    ],
+    "correctAnswer": "35",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 81, 27, 9, 3, ?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 2, 6, 18, 54, ?",
+    "options": [
+      "163",
+      "164",
+      "162",
+      "161"
+    ],
+    "correctAnswer": "162",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 100, 90, 81, 73, ?",
+    "options": [
+      "68",
+      "66",
+      "65",
+      "67"
+    ],
+    "correctAnswer": "66",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 1, 2, 6, 24, ?",
+    "options": [
+      "120",
+      "119",
+      "121",
+      "122"
+    ],
+    "correctAnswer": "120",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 7, 12, 22, 42, ?",
+    "options": [
+      "81",
+      "83",
+      "84",
+      "82"
+    ],
+    "correctAnswer": "82",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 5, 14, 41, 122, ?",
+    "options": [
+      "366",
+      "367",
+      "365",
+      "364"
+    ],
+    "correctAnswer": "365",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 2, 7, 17, 37, ?",
+    "options": [
+      "79",
+      "77",
+      "76",
+      "78"
+    ],
+    "correctAnswer": "77",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 10, 13, 19, 28, ?",
+    "options": [
+      "40",
+      "39",
+      "41",
+      "42"
+    ],
+    "correctAnswer": "40",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 6, 12, 24, 48, ?",
+    "options": [
+      "95",
+      "97",
+      "98",
+      "96"
+    ],
+    "correctAnswer": "96",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 1, 4, 9, 16, ?",
+    "options": [
+      "26",
+      "27",
+      "25",
+      "24"
+    ],
+    "correctAnswer": "25",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 50, 45, 39, 32, ?",
+    "options": [
+      "26",
+      "24",
+      "23",
+      "25"
+    ],
+    "correctAnswer": "24",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 3, 6, 12, 24, ?",
+    "options": [
+      "48",
+      "47",
+      "49",
+      "50"
+    ],
+    "correctAnswer": "48",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 8, 11, 17, 29, ?",
+    "options": [
+      "52",
+      "54",
+      "55",
+      "53"
+    ],
+    "correctAnswer": "53",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 20, 18, 14, 8, ?",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "-1"
+    ],
+    "correctAnswer": "0",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 2, 8, 18, 32, ?",
+    "options": [
+      "52",
+      "50",
+      "49",
+      "51"
+    ],
+    "correctAnswer": "50",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 5, 15, 30, 50, ?",
+    "options": [
+      "75",
+      "74",
+      "76",
+      "77"
+    ],
+    "correctAnswer": "75",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Find the next number: 9, 18, 36, 72, ?",
+    "options": [
+      "143",
+      "145",
+      "146",
+      "144"
+    ],
+    "correctAnswer": "144",
+    "explanation": "Apply the consistent numerical pattern.",
+    "category": "Series",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'TABLE' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "GNDCA",
+      "GNDCZ",
+      "GNDCV",
+      "VCDNG"
+    ],
+    "correctAnswer": "GNDCV",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'CHAIR' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "TKCJZ",
+      "TKCJE",
+      "EJCKT",
+      "TKCJA"
+    ],
+    "correctAnswer": "TKCJE",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'PLANT' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "VPCNR",
+      "RNCPV",
+      "VPCNA",
+      "VPCNZ"
+    ],
+    "correctAnswer": "VPCNR",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'RIVER' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "TKXGT",
+      "TGXKA",
+      "TGXKZ",
+      "TGXKT"
+    ],
+    "correctAnswer": "TGXKT",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'CLOUD' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "FWQNA",
+      "FWQNZ",
+      "FWQNE",
+      "ENQWF"
+    ],
+    "correctAnswer": "FWQNE",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'TRAIN' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "PKCTZ",
+      "PKCTV",
+      "VTCKP",
+      "PKCTA"
+    ],
+    "correctAnswer": "PKCTV",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'HOUSE' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "GUWQJ",
+      "JQWUG",
+      "GUWQA",
+      "GUWQZ"
+    ],
+    "correctAnswer": "GUWQJ",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'LIGHT' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "NKIJV",
+      "VJIKA",
+      "VJIKZ",
+      "VJIKN"
+    ],
+    "correctAnswer": "VJIKN",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'STONE' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "GPQVA",
+      "GPQVZ",
+      "GPQVU",
+      "UVQPG"
+    ],
+    "correctAnswer": "GPQVU",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'BRAVE' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "GXCTZ",
+      "GXCTD",
+      "DTCXG",
+      "GXCTA"
+    ],
+    "correctAnswer": "GXCTD",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'MUSIC' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "EKUWO",
+      "OWUKE",
+      "EKUWA",
+      "EKUWZ"
+    ],
+    "correctAnswer": "EKUWO",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'CROWN' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "ETQYP",
+      "PYQTA",
+      "PYQTZ",
+      "PYQTE"
+    ],
+    "correctAnswer": "PYQTE",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'FIELD' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "FNGKA",
+      "FNGKZ",
+      "FNGKH",
+      "HKGNF"
+    ],
+    "correctAnswer": "FNGKH",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'SWORD' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "FTQYZ",
+      "FTQYU",
+      "UYQTF",
+      "FTQYA"
+    ],
+    "correctAnswer": "FTQYU",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "Reverse 'BRICK' and then shift every letter 2 places forward. What is the result?",
+    "options": [
+      "MEKTD",
+      "DTKEM",
+      "MEKTA",
+      "MEKTZ"
+    ],
+    "correctAnswer": "MEKTD",
+    "explanation": "Reverse the word, then shift each resulting letter two places forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 35 people, a person is 8th from the left. What is the position from the right?",
+    "options": [
+      "27th",
+      "29th",
+      "8th",
+      "28th"
+    ],
+    "correctAnswer": "28th",
+    "explanation": "Right position = 35−8+1=28.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 38 people, a person is 9th from the left. What is the position from the right?",
+    "options": [
+      "31th",
+      "9th",
+      "30th",
+      "29th"
+    ],
+    "correctAnswer": "30th",
+    "explanation": "Right position = 38−9+1=30.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 41 people, a person is 10th from the left. What is the position from the right?",
+    "options": [
+      "10th",
+      "32th",
+      "31th",
+      "33th"
+    ],
+    "correctAnswer": "32th",
+    "explanation": "Right position = 41−10+1=32.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 44 people, a person is 11th from the left. What is the position from the right?",
+    "options": [
+      "34th",
+      "33th",
+      "35th",
+      "11th"
+    ],
+    "correctAnswer": "34th",
+    "explanation": "Right position = 44−11+1=34.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 47 people, a person is 12th from the left. What is the position from the right?",
+    "options": [
+      "35th",
+      "37th",
+      "12th",
+      "36th"
+    ],
+    "correctAnswer": "36th",
+    "explanation": "Right position = 47−12+1=36.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 50 people, a person is 13th from the left. What is the position from the right?",
+    "options": [
+      "39th",
+      "13th",
+      "38th",
+      "37th"
+    ],
+    "correctAnswer": "38th",
+    "explanation": "Right position = 50−13+1=38.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 53 people, a person is 14th from the left. What is the position from the right?",
+    "options": [
+      "14th",
+      "40th",
+      "39th",
+      "41th"
+    ],
+    "correctAnswer": "40th",
+    "explanation": "Right position = 53−14+1=40.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 56 people, a person is 15th from the left. What is the position from the right?",
+    "options": [
+      "42th",
+      "41th",
+      "43th",
+      "15th"
+    ],
+    "correctAnswer": "42th",
+    "explanation": "Right position = 56−15+1=42.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 59 people, a person is 16th from the left. What is the position from the right?",
+    "options": [
+      "43th",
+      "45th",
+      "16th",
+      "44th"
+    ],
+    "correctAnswer": "44th",
+    "explanation": "Right position = 59−16+1=44.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 62 people, a person is 17th from the left. What is the position from the right?",
+    "options": [
+      "47th",
+      "17th",
+      "46th",
+      "45th"
+    ],
+    "correctAnswer": "46th",
+    "explanation": "Right position = 62−17+1=46.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 65 people, a person is 18th from the left. What is the position from the right?",
+    "options": [
+      "18th",
+      "48th",
+      "47th",
+      "49th"
+    ],
+    "correctAnswer": "48th",
+    "explanation": "Right position = 65−18+1=48.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 68 people, a person is 19th from the left. What is the position from the right?",
+    "options": [
+      "50th",
+      "49th",
+      "51th",
+      "19th"
+    ],
+    "correctAnswer": "50th",
+    "explanation": "Right position = 68−19+1=50.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 71 people, a person is 8th from the left. What is the position from the right?",
+    "options": [
+      "63th",
+      "65th",
+      "8th",
+      "64th"
+    ],
+    "correctAnswer": "64th",
+    "explanation": "Right position = 71−8+1=64.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 74 people, a person is 9th from the left. What is the position from the right?",
+    "options": [
+      "67th",
+      "9th",
+      "66th",
+      "65th"
+    ],
+    "correctAnswer": "66th",
+    "explanation": "Right position = 74−9+1=66.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "In a row of 77 people, a person is 10th from the left. What is the position from the right?",
+    "options": [
+      "10th",
+      "68th",
+      "67th",
+      "69th"
+    ],
+    "correctAnswer": "68th",
+    "explanation": "Right position = 77−10+1=68.",
+    "category": "Ranking",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 12 × 7?",
+    "options": [
+      "84",
+      "83",
+      "85",
+      "89"
+    ],
+    "correctAnswer": "84",
+    "explanation": "12×7=84.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 13 × 8?",
+    "options": [
+      "103",
+      "105",
+      "109",
+      "104"
+    ],
+    "correctAnswer": "104",
+    "explanation": "13×8=104.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 14 × 9?",
+    "options": [
+      "127",
+      "131",
+      "126",
+      "125"
+    ],
+    "correctAnswer": "126",
+    "explanation": "14×9=126.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 15 × 10?",
+    "options": [
+      "155",
+      "150",
+      "149",
+      "151"
+    ],
+    "correctAnswer": "150",
+    "explanation": "15×10=150.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 16 × 11?",
+    "options": [
+      "176",
+      "175",
+      "177",
+      "181"
+    ],
+    "correctAnswer": "176",
+    "explanation": "16×11=176.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 17 × 12?",
+    "options": [
+      "203",
+      "205",
+      "209",
+      "204"
+    ],
+    "correctAnswer": "204",
+    "explanation": "17×12=204.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 18 × 13?",
+    "options": [
+      "235",
+      "239",
+      "234",
+      "233"
+    ],
+    "correctAnswer": "234",
+    "explanation": "18×13=234.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 19 × 14?",
+    "options": [
+      "271",
+      "266",
+      "265",
+      "267"
+    ],
+    "correctAnswer": "266",
+    "explanation": "19×14=266.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 20 × 15?",
+    "options": [
+      "300",
+      "299",
+      "301",
+      "305"
+    ],
+    "correctAnswer": "300",
+    "explanation": "20×15=300.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "What is 21 × 16?",
+    "options": [
+      "335",
+      "337",
+      "341",
+      "336"
+    ],
+    "correctAnswer": "336",
+    "explanation": "21×16=336.",
+    "category": "Arithmetic",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "All pilots are trained. Some trained people are athletes. Which must be true?",
+    "options": [
+      "All athletes are pilots",
+      "No pilots are athletes",
+      "All pilots are trained",
+      "Some pilots are athletes"
+    ],
+    "correctAnswer": "All pilots are trained",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "If every A is B and every B is C, which must be true?",
+    "options": [
+      "No A is C",
+      "Every A is C",
+      "Every C is A",
+      "Some C are not B"
+    ],
+    "correctAnswer": "Every A is C",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "If today is Monday, what day will it be after 10 days?",
+    "options": [
+      "Thursday",
+      "Wednesday",
+      "Friday",
+      "Sunday"
+    ],
+    "correctAnswer": "Thursday",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "A clock shows 3:00. What is the angle between its hands?",
+    "options": [
+      "60°",
+      "120°",
+      "180°",
+      "90°"
+    ],
+    "correctAnswer": "90°",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "A train travels 60 km in 1.5 hours. What is its average speed?",
+    "options": [
+      "45 km/h",
+      "50 km/h",
+      "40 km/h",
+      "30 km/h"
+    ],
+    "correctAnswer": "40 km/h",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "A shop gives 10% discount on ₹800. What is the sale price?",
+    "options": [
+      "₹760",
+      "₹720",
+      "₹700",
+      "₹730"
+    ],
+    "correctAnswer": "₹720",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "If 5 workers complete a task in 12 days at the same rate, how many worker-days are required?",
+    "options": [
+      "60",
+      "50",
+      "55",
+      "65"
+    ],
+    "correctAnswer": "60",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "A number increases from 80 to 100. What is the percentage increase?",
+    "options": [
+      "20%",
+      "22.5%",
+      "30%",
+      "25%"
+    ],
+    "correctAnswer": "25%",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "A word has 6 letters. How many letters are in its reverse?",
+    "options": [
+      "7",
+      "12",
+      "6",
+      "5"
+    ],
+    "correctAnswer": "6",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
+    "difficulty": "Medium",
+    "marks": 2
+  },
+  {
+    "question": "If all roses are flowers and all flowers are plants, which must be true?",
+    "options": [
+      "No roses are plants",
+      "All roses are plants",
+      "All plants are roses",
+      "Some plants are not flowers"
+    ],
+    "correctAnswer": "All roses are plants",
+    "explanation": "Apply the stated information and the relevant reasoning rule.",
+    "category": "Logical Reasoning",
     "difficulty": "Medium",
     "marks": 2
   }

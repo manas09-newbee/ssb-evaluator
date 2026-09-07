@@ -10,9 +10,11 @@ import {
 } from "react-router-dom";
 
 import {
-  submitAnswer,
+  startInterview,
   getHistory,
+  submitAnswer,
   endInterview,
+  transcribeAudio,
 } from "../services/interviewService";
 
 // Module-specific style imports
@@ -56,7 +58,13 @@ function InterviewPage() {
   const isListeningRef = useRef(false);
   const finalTranscriptRef = useRef("");
   const answerRef = useRef("");
+  
 
+  const [isTranscribing, setIsTranscribing] = useState(false);
+
+  const mediaRecorderRef = useRef(null);
+  const audioChunksRef = useRef([]);
+  const mediaStreamRef = useRef(null);
   // Sync state answer to ref on every update to prevent stale closures inside asynchronous events
   useEffect(() => {
     answerRef.current = answer;
@@ -81,19 +89,49 @@ function InterviewPage() {
     };
   }, [initialQuestion]);
 
-  const startListening = () => {
-    if (isListening) return;
+  const startListening = async () => {
+  if (isListening) return;
 
-    const SpeechRecognition =
-      window.SpeechRecognition ||
-      window.webkitSpeechRecognition;
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-      alert("Speech Recognition not supported");
-      return;
-    }
+  if (!SpeechRecognition) {
+    alert("Speech Recognition not supported");
+    return;
+  }
 
-    // Capture current textarea text (preserves manual edits or previous answers across restarts)
+  try {
+    // Capture microphone once.
+    // This stream will be used by MediaRecorder for Groq transcription.
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true,
+    });
+
+    mediaStreamRef.current = stream;
+
+    // -----------------------------
+    // Start audio recording
+    // -----------------------------
+    audioChunksRef.current = [];
+
+    const mediaRecorder = new MediaRecorder(stream);
+    mediaRecorderRef.current = mediaRecorder;
+
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data && event.data.size > 0) {
+        audioChunksRef.current.push(event.data);
+      }
+    };
+
+    mediaRecorder.start();
+
+    // -----------------------------
+    // Start Web Speech recognition
+    // -----------------------------
+
+    // Capture current textarea text
+    // (preserves manual edits / previous text)
     finalTranscriptRef.current = answerRef.current;
 
     const recognition = new SpeechRecognition();
@@ -105,7 +143,7 @@ function InterviewPage() {
 
     recognition.onstart = () => {
       setIsListening(true);
-      isListeningRef.current = true; // Flag indicating we explicitly want continuous listening
+      isListeningRef.current = true;
     };
 
     recognition.onresult = (event) => {
@@ -114,6 +152,7 @@ function InterviewPage() {
 
       for (let i = 0; i < event.results.length; i++) {
         const transcript = event.results[i][0].transcript;
+
         if (event.results[i].isFinal) {
           finalSessionTranscript += transcript + " ";
         } else {
@@ -121,10 +160,9 @@ function InterviewPage() {
         }
       }
 
-      // Append current session's text to the saved text of prior sessions
-      const currentFullText = finalTranscriptRef.current + finalSessionTranscript;
-      
-      // Update text-box with finalized text and live interim text
+      const currentFullText =
+        finalTranscriptRef.current + finalSessionTranscript;
+
       setAnswer(currentFullText + interimTranscript);
     };
 
@@ -133,17 +171,22 @@ function InterviewPage() {
     };
 
     recognition.onend = () => {
-      // If user did NOT explicitly click "Stop Speaking", trigger auto-restart on silent timeout
+      // If user did NOT explicitly click Stop Speaking,
+      // restart after browser speech timeout.
       if (isListeningRef.current) {
-        console.log("Speech engine timed out due to silence. Auto-restarting...");
-        
-        // Save text built so far to the base accumulator
+        console.log(
+          "Speech engine timed out due to silence. Auto-restarting..."
+        );
+
         finalTranscriptRef.current = answerRef.current;
-        
+
         try {
           recognition.start();
         } catch (err) {
-          console.error("Failed to auto-restart speech recognition:", err);
+          console.error(
+            "Failed to auto-restart speech recognition:",
+            err
+          );
         }
       } else {
         setIsListening(false);
@@ -151,16 +194,98 @@ function InterviewPage() {
     };
 
     recognition.start();
-  };
+  } catch (error) {
+    console.error("Microphone access error:", error);
 
-  const stopListening = () => {
-    isListeningRef.current = false; // Turn off the auto-restart trigger
-    setIsListening(false);
-    if (recognitionRef.current) {
+    alert(
+      "Could not access your microphone. Please allow microphone permission and try again."
+    );
+  }
+};
+
+
+const stopListening = () => {
+  isListeningRef.current = false;
+  setIsListening(false);
+
+  // Stop Web Speech
+  if (recognitionRef.current) {
+    try {
       recognitionRef.current.stop();
+    } catch (err) {
+      console.log("Speech recognition already stopped.");
     }
-  };
+  }
 
+  // Stop MediaRecorder
+  if (mediaRecorderRef.current) {
+    const recorder = mediaRecorderRef.current;
+
+    recorder.onstop = async () => {
+      try {
+        setIsTranscribing(true);
+
+        const audioBlob = new Blob(
+          audioChunksRef.current,
+          {
+            type: recorder.mimeType || "audio/webm",
+          }
+        );
+
+        console.log(
+          `[Transcription] Audio recorded: ${audioBlob.size} bytes`
+        );
+
+        // We'll connect this to interviewService.js
+        // in the next step.
+        //
+        // const transcript = await transcribeAudio(audioBlob);
+
+        try {
+  const data = await transcribeAudio(audioBlob);
+
+  if (data?.transcript && data.transcript.trim()) {
+    console.log("[Transcription] Groq transcription successful.");
+
+    // Groq becomes the authoritative transcript
+    setAnswer(data.transcript.trim());
+    finalTranscriptRef.current = data.transcript.trim();
+  } else {
+    console.log(
+      "[Transcription] Groq returned no transcript. Keeping Web Speech result."
+    );
+  }
+} catch (error) {
+  // IMPORTANT:
+  // If Groq fails, do NOT erase the browser transcript.
+  console.error(
+    "[Transcription] Groq failed. Using Web Speech transcript as fallback:",
+    error.response?.data?.message || error.message
+  );
+}
+      } catch (error) {
+        console.error(
+          "[Transcription] Failed:",
+          error
+        );
+      } finally {
+        setIsTranscribing(false);
+      }
+    };
+
+    recorder.stop();
+    mediaRecorderRef.current = null;
+  }
+
+  // Release microphone
+  if (mediaStreamRef.current) {
+    mediaStreamRef.current.getTracks().forEach((track) => {
+      track.stop();
+    });
+
+    mediaStreamRef.current = null;
+  }
+};
   // Helper function to pick a high-quality, less robotic English voice
   function getBestVoice() {
     const voices = window.speechSynthesis.getVoices();

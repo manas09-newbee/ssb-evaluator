@@ -105,6 +105,53 @@ async function generateWithGroq(prompt, imageBase64 = null) {
   }
 }
 
+
+/**
+ * Transcribes recorded interview audio using Groq Whisper.
+ *
+ * @param {Buffer} audioBuffer - Recorded audio buffer
+ * @param {string} filename - Original audio filename
+ * @returns {Promise<string>} Plain text transcript
+ */
+async function transcribeWithGroq(
+  audioBuffer,
+  filename = "answer.webm"
+) {
+  try {
+    if (!process.env.GROQ_API_KEY) {
+      throw new Error(
+        "GROQ_API_KEY is not defined in environment variables."
+      );
+    }
+
+    if (!audioBuffer || !audioBuffer.length) {
+      throw new Error("Audio buffer is empty.");
+    }
+
+    const fileForGroq = await Groq.toFile(
+      audioBuffer,
+      filename
+    );
+
+    const transcription =
+      await groq.audio.transcriptions.create({
+        file: fileForGroq,
+        model: "whisper-large-v3-turbo",
+        language: "en",
+        response_format: "text",
+      });
+
+    return transcription;
+  } catch (err) {
+    console.error(
+      "[Groq Transcription Error]:",
+      err.message || err
+    );
+
+    throw err;
+  }
+}
+
 /**
  * Promise wrapper to execute operations with a maximum time limit.
  */
@@ -175,5 +222,6 @@ async function callWithFallback(geminiCall, prompt, imageBase64 = null, timeoutM
 
 module.exports = {
   generateWithGroq,
+  transcribeWithGroq,
   callWithFallback,
 };

@@ -1,91 +1,1401 @@
 [
   {
-    "question": "Choose the word that best completes the analogy: Light is to Dark as Knowledge is to:",
-    "options": ["Wisdom", "Ignorance", "Books", "Intelligence"],
-    "correctAnswer": "Ignorance",
-    "explanation": "Knowledge and Ignorance are antonyms, matching the relationship between Light and Dark.",
-    "category": "Analogy",
+    "question": "A number is increased by 15% and becomes 230. What was the original number?",
+    "options": [
+      "200",
+      "195",
+      "210",
+      "215"
+    ],
+    "correctAnswer": "200",
+    "explanation": "230 is 115% of the original, so 230/1.15 = 200.",
+    "category": "Quantitative Reasoning",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "If in a certain language, 'MONKEY' is coded as 'XDJMNL', how is 'TIGER' coded?",
-    "options": ["QDFHS", "SDFHS", "SHFQD", "QDFHR"],
-    "correctAnswer": "QDFHS",
-    "explanation": "The letters are written in reverse order with each letter shifted one position backward (M-1 = L, O-1 = N, N-1 = M, K-1 = J, E-1 = D, Y-1 = X). Reversing this shift for TIGER yields QDFHS.",
-    "category": "Coding-Decoding",
+    "question": "The average of 6 numbers is 18. If 23 is removed, what is the average of the remaining 5?",
+    "options": [
+      "16",
+      "17.5",
+      "18",
+      "17"
+    ],
+    "correctAnswer": "17",
+    "explanation": "Total is 108; 108−23=85; 85/5=17.",
+    "category": "Quantitative Reasoning",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "What is the missing letter in the series: A, C, F, J, ?, U",
-    "options": ["K", "N", "O", "P"],
-    "correctAnswer": "O",
-    "explanation": "The positions increment progressively: A(+2) -> C(+3) -> F(+4) -> J(+5) -> O(+6) -> U.",
-    "category": "Alphabet",
+    "question": "An item marked ₹1,200 is sold at a 15% discount. What is its selling price?",
+    "options": [
+      "1030",
+      "1050",
+      "1020",
+      "1000"
+    ],
+    "correctAnswer": "1020",
+    "explanation": "15% of 1200 is 180; 1200−180=1020.",
+    "category": "Quantitative Reasoning",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "A man walks 5 km East, then turns right and walks 4 km. Finally, he turns left and walks 5 km. Which direction is he facing now?",
-    "options": ["North", "South", "East", "West"],
-    "correctAnswer": "East",
-    "explanation": "Starting East, turning right faces him South. Turning left from South returns his trajectory back to East.",
+    "question": "A number divided by 8 and then increased by 5 gives 17. What is the number?",
+    "options": [
+      "104",
+      "96",
+      "88",
+      "92"
+    ],
+    "correctAnswer": "96",
+    "explanation": "x/8+5=17, so x=96.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A:B = 5:7 and A+B=96. What is B?",
+    "options": [
+      "56",
+      "48",
+      "54",
+      "60"
+    ],
+    "correctAnswer": "56",
+    "explanation": "12 parts=96, so one part=8 and B=56.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A train travels 180 km in 3 hours and 140 km in 2 hours. What is its average speed?",
+    "options": [
+      "60",
+      "62",
+      "66",
+      "64"
+    ],
+    "correctAnswer": "64",
+    "explanation": "Total distance 320 km / total time 5 h = 64 km/h.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A number is 25% less than 160. What is it?",
+    "options": [
+      "125",
+      "130",
+      "120",
+      "115"
+    ],
+    "correctAnswer": "120",
+    "explanation": "25% of 160 is 40; 160−40=120.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "4 notebooks cost ₹180. What will 7 notebooks cost at the same rate?",
+    "options": [
+      "350",
+      "315",
+      "300",
+      "320"
+    ],
+    "correctAnswer": "315",
+    "explanation": "One notebook costs ₹45; 7×45=₹315.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A person spends 72% of ₹2,500. How much remains?",
+    "options": [
+      "700",
+      "650",
+      "720",
+      "750"
+    ],
+    "correctAnswer": "700",
+    "explanation": "72% is ₹1,800, leaving ₹700.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Two numbers have difference 18 and ratio 4:7. What is the smaller number?",
+    "options": [
+      "18",
+      "20",
+      "28",
+      "24"
+    ],
+    "correctAnswer": "24",
+    "explanation": "3 ratio parts=18, so one part=6; smaller=24.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A can do a job in 10 days and B in 15 days. What fraction do they complete in one day together?",
+    "options": [
+      "1/7",
+      "1/8",
+      "1/6",
+      "1/5"
+    ],
+    "correctAnswer": "1/6",
+    "explanation": "1/10+1/15=1/6.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A clock is 8 minutes slow. If the correct time is 4:35, what does it show?",
+    "options": [
+      "4:45",
+      "4:27",
+      "4:25",
+      "4:37"
+    ],
+    "correctAnswer": "4:27",
+    "explanation": "4:35−8 minutes = 4:27.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A number leaves remainder 4 when divided by 9. Which could be the number?",
+    "options": [
+      "49",
+      "45",
+      "50",
+      "54"
+    ],
+    "correctAnswer": "49",
+    "explanation": "49=9×5+4.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "The price rises from ₹800 to ₹920. What is the percentage increase?",
+    "options": [
+      "12.5",
+      "14",
+      "20",
+      "15"
+    ],
+    "correctAnswer": "15",
+    "explanation": "Increase=120; 120/800×100=15%.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A man walks 6 km at 4 km/h and then 3 km at 6 km/h. Total travel time?",
+    "options": [
+      "2.5",
+      "1.75",
+      "2",
+      "2.25"
+    ],
+    "correctAnswer": "2",
+    "explanation": "6/4=1.5 h and 3/6=0.5 h; total 2 h.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "If 3x−5=28, what is x?",
+    "options": [
+      "12",
+      "11",
+      "9",
+      "10"
+    ],
+    "correctAnswer": "11",
+    "explanation": "3x=33, so x=11.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A sum is divided in ratio 3:5. If B gets ₹450, what does A get?",
+    "options": [
+      "270",
+      "240",
+      "250",
+      "300"
+    ],
+    "correctAnswer": "270",
+    "explanation": "5 parts=450, so one part=90; A=270.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A tank is 3/5 full. Adding 24 litres fills it. What is its capacity?",
+    "options": [
+      "40",
+      "50",
+      "72",
+      "60"
+    ],
+    "correctAnswer": "60",
+    "explanation": "2/5 of capacity is 24, so capacity=24×5/2=60.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "The average of 5 consecutive integers is 34. What is the largest?",
+    "options": [
+      "37",
+      "38",
+      "36",
+      "35"
+    ],
+    "correctAnswer": "36",
+    "explanation": "The integers are 32,33,34,35,36.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A number is multiplied by 1.2 and then by 0.5 to give 72. What was it?",
+    "options": [
+      "125",
+      "120",
+      "100",
+      "110"
+    ],
+    "correctAnswer": "120",
+    "explanation": "Overall multiplier is 0.6; 72/0.6=120.",
+    "category": "Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 4, 7, 13, 25, 49, ?",
+    "options": [
+      "97",
+      "96",
+      "98",
+      "99"
+    ],
+    "correctAnswer": "97",
+    "explanation": "Differences double: +3,+6,+12,+24,+48.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 2, 5, 11, 23, 47, ?",
+    "options": [
+      "94",
+      "96",
+      "97",
+      "95"
+    ],
+    "correctAnswer": "95",
+    "explanation": "Each term is previous×2+1.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 81, 72, 60, 45, 27, ?",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    "correctAnswer": "6",
+    "explanation": "Subtract 9,12,15,18,21.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 3, 8, 18, 38, 78, ?",
+    "options": [
+      "160",
+      "158",
+      "157",
+      "159"
+    ],
+    "correctAnswer": "158",
+    "explanation": "Each term is previous×2+2.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 1, 4, 10, 22, 46, ?",
+    "options": [
+      "94",
+      "93",
+      "95",
+      "96"
+    ],
+    "correctAnswer": "94",
+    "explanation": "Each term is previous×2+2.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 6, 11, 21, 41, 81, ?",
+    "options": [
+      "160",
+      "162",
+      "163",
+      "161"
+    ],
+    "correctAnswer": "161",
+    "explanation": "Differences double: +5,+10,+20,+40,+80.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 100, 96, 88, 76, 60, ?",
+    "options": [
+      "41",
+      "42",
+      "40",
+      "39"
+    ],
+    "correctAnswer": "40",
+    "explanation": "Subtract 4,8,12,16,20.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 2, 9, 28, 65, 126, ?",
+    "options": [
+      "219",
+      "217",
+      "216",
+      "218"
+    ],
+    "correctAnswer": "217",
+    "explanation": "Differences are 7,19,37,61; next difference is 91.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 5, 12, 26, 54, 110, ?",
+    "options": [
+      "222",
+      "221",
+      "223",
+      "224"
+    ],
+    "correctAnswer": "222",
+    "explanation": "Each term is previous×2+2.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 7, 15, 31, 63, 127, ?",
+    "options": [
+      "254",
+      "256",
+      "257",
+      "255"
+    ],
+    "correctAnswer": "255",
+    "explanation": "Each term is previous×2+1.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 4, 10, 22, 46, 94, ?",
+    "options": [
+      "191",
+      "192",
+      "190",
+      "189"
+    ],
+    "correctAnswer": "190",
+    "explanation": "Each term is previous×2+2.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 120, 60, 30, 15, ?",
+    "options": [
+      "9.5",
+      "7.5",
+      "6.5",
+      "8.5"
+    ],
+    "correctAnswer": "7.5",
+    "explanation": "Each term is divided by 2.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 1, 3, 7, 15, 31, ?",
+    "options": [
+      "63",
+      "62",
+      "64",
+      "65"
+    ],
+    "correctAnswer": "63",
+    "explanation": "Each term is previous×2+1.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 9, 18, 36, 72, ?",
+    "options": [
+      "143",
+      "145",
+      "146",
+      "144"
+    ],
+    "correctAnswer": "144",
+    "explanation": "Each term doubles.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 2, 6, 18, 54, ?",
+    "options": [
+      "163",
+      "164",
+      "162",
+      "161"
+    ],
+    "correctAnswer": "162",
+    "explanation": "Each term is multiplied by 3.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 10, 13, 19, 28, 40, ?",
+    "options": [
+      "57",
+      "55",
+      "54",
+      "56"
+    ],
+    "correctAnswer": "55",
+    "explanation": "Differences are +3,+6,+9,+12,+15.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 50, 47, 41, 32, 20, ?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "correctAnswer": "5",
+    "explanation": "Differences are −3,−6,−9,−12,−15.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 3, 7, 15, 31, 63, ?",
+    "options": [
+      "126",
+      "128",
+      "129",
+      "127"
+    ],
+    "correctAnswer": "127",
+    "explanation": "Each term is previous×2+1.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 8, 13, 23, 43, 83, ?",
+    "options": [
+      "164",
+      "165",
+      "163",
+      "162"
+    ],
+    "correctAnswer": "163",
+    "explanation": "Differences are +5,+10,+20,+40,+80.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next number: 2, 4, 12, 48, 240, ?",
+    "options": [
+      "1442",
+      "1440",
+      "1439",
+      "1441"
+    ],
+    "correctAnswer": "1440",
+    "explanation": "Multiply by 2,3,4,5, then 6.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: B, D, F, H, ?",
+    "options": [
+      "J",
+      "K",
+      "I",
+      "L"
+    ],
+    "correctAnswer": "J",
+    "explanation": "The sequence advances by 2 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: D, G, J, M, ?",
+    "options": [
+      "Q",
+      "O",
+      "R",
+      "P"
+    ],
+    "correctAnswer": "P",
+    "explanation": "The sequence advances by 3 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: F, J, N, R, ?",
+    "options": [
+      "U",
+      "X",
+      "V",
+      "W"
+    ],
+    "correctAnswer": "V",
+    "explanation": "The sequence advances by 4 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: H, M, R, W, ?",
+    "options": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The sequence advances by 5 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: J, P, V, B, ?",
+    "options": [
+      "H",
+      "I",
+      "G",
+      "J"
+    ],
+    "correctAnswer": "H",
+    "explanation": "The sequence advances by 6 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: L, N, P, R, ?",
+    "options": [
+      "U",
+      "S",
+      "V",
+      "T"
+    ],
+    "correctAnswer": "T",
+    "explanation": "The sequence advances by 2 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: N, Q, T, W, ?",
+    "options": [
+      "Y",
+      "B",
+      "Z",
+      "A"
+    ],
+    "correctAnswer": "Z",
+    "explanation": "The sequence advances by 3 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: P, T, X, B, ?",
+    "options": [
+      "H",
+      "F",
+      "G",
+      "E"
+    ],
+    "correctAnswer": "F",
+    "explanation": "The sequence advances by 4 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: R, W, B, G, ?",
+    "options": [
+      "L",
+      "M",
+      "K",
+      "N"
+    ],
+    "correctAnswer": "L",
+    "explanation": "The sequence advances by 5 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: T, Z, F, L, ?",
+    "options": [
+      "S",
+      "Q",
+      "T",
+      "R"
+    ],
+    "correctAnswer": "R",
+    "explanation": "The sequence advances by 6 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: V, X, Z, B, ?",
+    "options": [
+      "C",
+      "F",
+      "D",
+      "E"
+    ],
+    "correctAnswer": "D",
+    "explanation": "The sequence advances by 2 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: X, A, D, G, ?",
+    "options": [
+      "L",
+      "J",
+      "K",
+      "I"
+    ],
+    "correctAnswer": "J",
+    "explanation": "The sequence advances by 3 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: Z, D, H, L, ?",
+    "options": [
+      "P",
+      "Q",
+      "O",
+      "R"
+    ],
+    "correctAnswer": "P",
+    "explanation": "The sequence advances by 4 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: B, G, L, Q, ?",
+    "options": [
+      "W",
+      "U",
+      "X",
+      "V"
+    ],
+    "correctAnswer": "V",
+    "explanation": "The sequence advances by 5 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: D, J, P, V, ?",
+    "options": [
+      "A",
+      "D",
+      "B",
+      "C"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The sequence advances by 6 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: F, H, J, L, ?",
+    "options": [
+      "P",
+      "N",
+      "O",
+      "M"
+    ],
+    "correctAnswer": "N",
+    "explanation": "The sequence advances by 2 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: H, K, N, Q, ?",
+    "options": [
+      "T",
+      "U",
+      "S",
+      "V"
+    ],
+    "correctAnswer": "T",
+    "explanation": "The sequence advances by 3 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: J, N, R, V, ?",
+    "options": [
+      "A",
+      "Y",
+      "B",
+      "Z"
+    ],
+    "correctAnswer": "Z",
+    "explanation": "The sequence advances by 4 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: L, Q, V, A, ?",
+    "options": [
+      "E",
+      "H",
+      "F",
+      "G"
+    ],
+    "correctAnswer": "F",
+    "explanation": "The sequence advances by 5 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the missing letter: N, T, Z, F, ?",
+    "options": [
+      "N",
+      "L",
+      "M",
+      "K"
+    ],
+    "correctAnswer": "L",
+    "explanation": "The sequence advances by 6 alphabet positions.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "In a row of 42 students, Riya is 16th from the left. What is her position from the right?",
+    "options": [
+      "27th",
+      "26th",
+      "28th",
+      "29th"
+    ],
+    "correctAnswer": "27th",
+    "explanation": "42−16+1=27.",
+    "category": "Ranking",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A is taller than B. C is taller than A. D is shorter than B. Who is definitely shortest?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "correctAnswer": "D",
+    "explanation": "C>A>B>D.",
+    "category": "Ordering",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "P is older than Q but younger than R. S is younger than Q. Who is oldest?",
+    "options": [
+      "Q",
+      "S",
+      "R",
+      "P"
+    ],
+    "correctAnswer": "R",
+    "explanation": "R>P>Q>S.",
+    "category": "Ordering",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A is brother of B. B is mother of C. How is A related to C?",
+    "options": [
+      "Cousin",
+      "Maternal Uncle",
+      "Father",
+      "Brother"
+    ],
+    "correctAnswer": "Maternal Uncle",
+    "explanation": "A is B's brother and B is C's mother.",
+    "category": "Blood Relation",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "X is daughter of Y. Y is brother of Z. If Z is female, how is Z related to X?",
+    "options": [
+      "Aunt",
+      "Mother",
+      "Sister",
+      "Cousin"
+    ],
+    "correctAnswer": "Aunt",
+    "explanation": "Z is Y's sister and X's aunt.",
+    "category": "Blood Relation",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "M is father of N. N is father of O. How is M related to O?",
+    "options": [
+      "Uncle",
+      "Father",
+      "Brother",
+      "Grandfather"
+    ],
+    "correctAnswer": "Grandfather",
+    "explanation": "M is the father of O's father.",
+    "category": "Blood Relation",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A person faces North, walks 5 m, turns right and walks 4 m. Which direction is the person from the start?",
+    "options": [
+      "South-East",
+      "South-West",
+      "North-East",
+      "North-West"
+    ],
+    "correctAnswer": "North-East",
+    "explanation": "The displacement has both north and east components.",
     "category": "Direction",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "Choose the term that does not fit the pattern: AP, CQ, ET, GS",
-    "options": ["AP", "CQ", "ET", "GS"],
-    "correctAnswer": "ET",
-    "explanation": "The first letters increase by 2: A, C, E, G. The second letters increase by 1: P, Q, R (not T), S. Therefore, ET is incorrect.",
-    "category": "Alphabet",
+    "question": "A person walks 7 m East, then 7 m North, then 7 m West. Where is the person from the start?",
+    "options": [
+      "14 m North",
+      "7 m North",
+      "7 m South",
+      "7 m East"
+    ],
+    "correctAnswer": "7 m North",
+    "explanation": "East and west cancel.",
+    "category": "Direction",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "Select the correct mirror image of the term: 'OLQ' (assume mirror is placed to the right)",
-    "options": ["QLO", "QJO", "ỌLO", "ⱤLO"],
-    "correctAnswer": "QLO",
-    "explanation": "The reflection reverses the lateral orientation of characters. Q mirrors to face left, followed by L, and then O.",
-    "category": "Mirror Images",
+    "question": "Facing South, a person turns left and then left again. Which direction is faced?",
+    "options": [
+      "North",
+      "East",
+      "West",
+      "South"
+    ],
+    "correctAnswer": "North",
+    "explanation": "South→East→North.",
+    "category": "Direction",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "Identify the odd shape option from the listed geometries:",
-    "options": ["Triangle", "Square", "Circle", "Pentagon"],
-    "correctAnswer": "Circle",
-    "explanation": "All other options are polygons made of straight edges, whereas a circle is a continuous curved line.",
-    "category": "Odd One Out",
+    "question": "If today is Thursday, what day will it be after 17 days?",
+    "options": [
+      "Saturday",
+      "Monday",
+      "Tuesday",
+      "Sunday"
+    ],
+    "correctAnswer": "Sunday",
+    "explanation": "17 mod 7=3; Thursday+3=Sunday.",
+    "category": "Calendar",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "If 'Blue' is called 'Green', 'Green' is called 'White', and 'White' is called 'Red', what is the color of grass?",
-    "options": ["Green", "White", "Red", "Blue"],
-    "correctAnswer": "White",
-    "explanation": "Grass is green. Since 'Green' is called 'White', the correct coded answer is White.",
+    "question": "If yesterday was Monday, what day is the day after tomorrow?",
+    "options": [
+      "Friday",
+      "Saturday",
+      "Thursday",
+      "Wednesday"
+    ],
+    "correctAnswer": "Thursday",
+    "explanation": "Today is Tuesday; day after tomorrow is Thursday.",
+    "category": "Calendar",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Five people A,B,C,D,E stand in a line. A is before B, C after B, D before A, E after C. Who is in the middle?",
+    "options": [
+      "D",
+      "B",
+      "A",
+      "C"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The order is D-A-B-C-E.",
+    "category": "Ordering",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "K is 9th from the front and 14th from the back. How many people are in the queue?",
+    "options": [
+      "22",
+      "21",
+      "23",
+      "24"
+    ],
+    "correctAnswer": "22",
+    "explanation": "9+14−1=22.",
+    "category": "Ranking",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "All roses are flowers. Some flowers fade quickly. Which must be true?",
+    "options": [
+      "Some roses fade quickly",
+      "All flowers are roses",
+      "No roses fade quickly",
+      "All roses are flowers"
+    ],
+    "correctAnswer": "All roses are flowers",
+    "explanation": "Only the stated subset relation is guaranteed.",
+    "category": "Syllogism",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "All pilots are trained. No trained person is careless. Which must be true?",
+    "options": [
+      "All careless people are pilots",
+      "Some pilots are untrained",
+      "No pilot is careless",
+      "Some pilots are careless"
+    ],
+    "correctAnswer": "No pilot is careless",
+    "explanation": "Pilots are trained and trained people are not careless.",
+    "category": "Syllogism",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Some artists are teachers. All teachers are educated. Which follows?",
+    "options": [
+      "All educated people are artists",
+      "Some artists are educated",
+      "All artists are educated",
+      "No artists are educated"
+    ],
+    "correctAnswer": "Some artists are educated",
+    "explanation": "Artists who are teachers must be educated.",
+    "category": "Syllogism",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "If A means greater than, B means less than, and C means equal to, which symbol fits 17 ? 25?",
+    "options": [
+      "B",
+      "A",
+      "C",
+      "None"
+    ],
+    "correctAnswer": "B",
+    "explanation": "17 is less than 25.",
+    "category": "Symbolic Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "If CAT is coded as DBU, how is FISH coded?",
+    "options": [
+      "GJSH",
+      "EHQG",
+      "GJUI",
+      "GJTI"
+    ],
+    "correctAnswer": "GJTI",
+    "explanation": "Each letter moves one place forward.",
     "category": "Coding-Decoding",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "Complete the analogy: Book is to Pages as Forest is to:",
-    "options": ["Water", "Trees", "Rocks", "Clouds"],
-    "correctAnswer": "Trees",
-    "explanation": "A book is composed of pages, just as a forest is composed of trees.",
-    "category": "Analogy",
+    "question": "If SOUTH is coded as TPVUI, how is NORTH coded?",
+    "options": [
+      "NPSUI",
+      "NORTH",
+      "OPSUI",
+      "OPRUI"
+    ],
+    "correctAnswer": "OPSUI",
+    "explanation": "Each letter moves one place forward.",
+    "category": "Coding-Decoding",
     "difficulty": "Easy",
     "marks": 1
   },
   {
-    "question": "Complete the letter sequence: AZ, BY, CX, DW, EV, ?",
-    "options": ["FT", "FU", "GT", "GU"],
-    "correctAnswer": "FU",
-    "explanation": "The first letter increases forward (A, B, C, D, E, F) and the second letter decreases backward (Z, Y, X, W, V, U).",
-    "category": "Alphabet",
+    "question": "A clock shows 2:30. What is the smaller angle between its hands?",
+    "options": [
+      "120",
+      "105",
+      "90",
+      "100"
+    ],
+    "correctAnswer": "105",
+    "explanation": "Minute hand is at 180°; hour hand at 75°; difference=105°.",
+    "category": "Clock",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A bus covers 120 km in 2 hours. If it increases its speed by 25%, how long will it take to cover 150 km?",
+    "options": [
+      "2",
+      "2.25 hours",
+      "2.5 hours",
+      "1.75 hours"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Original speed is 60 km/h; increased speed is 75 km/h; 150/75=2 hours.",
+    "category": "Time-Speed-Distance",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "The sum of three consecutive even numbers is 72. What is the largest?",
+    "options": [
+      "24",
+      "28",
+      "30",
+      "26"
+    ],
+    "correctAnswer": "26",
+    "explanation": "The numbers are 22,24,26; their sum is 72.",
+    "category": "Number Reasoning",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A:B=3:4 and B:C=8:9. What is A:C?",
+    "options": [
+      "2:3",
+      "4:9",
+      "2",
+      "3:8"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Make B common: 3:4 becomes 6:8; therefore A:C=6:9=2:3.",
+    "category": "Ratio",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A shopkeeper gains 20% by selling an article for ₹360. What was its cost price?",
+    "options": [
+      "340",
+      "300",
+      "280",
+      "320"
+    ],
+    "correctAnswer": "300",
+    "explanation": "Selling price is 120% of cost price; 360/1.2=300.",
+    "category": "Profit and Loss",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A number is first increased by 10% and then decreased by 10%. What is the net percentage change?",
+    "options": [
+      "-1",
+      "0%",
+      "1% increase",
+      "2% decrease"
+    ],
+    "correctAnswer": "-1",
+    "explanation": "Using 100: 100→110→99, so there is a 1% decrease.",
+    "category": "Percentage",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "If 8 men complete a job in 15 days, how many days would 12 men take at the same rate?",
+    "options": [
+      "8",
+      "12",
+      "20",
+      "10"
+    ],
+    "correctAnswer": "10",
+    "explanation": "Total work is 8×15=120 man-days; 120/12=10 days.",
+    "category": "Work and Time",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A train 150 m long moves at 54 km/h. How many seconds does it take to pass a pole?",
+    "options": [
+      "12",
+      "15",
+      "10",
+      "8"
+    ],
+    "correctAnswer": "10",
+    "explanation": "54 km/h=15 m/s; time=150/15=10 seconds.",
+    "category": "Time-Speed-Distance",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "The average of 7 numbers is 32. If the average of the first 6 is 30, what is the seventh number?",
+    "options": [
+      "46",
+      "44",
+      "40",
+      "42"
+    ],
+    "correctAnswer": "44",
+    "explanation": "Total of 7=224; first 6 total=180; seventh=44.",
+    "category": "Average",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A can complete a task in 20 days. B is 25% more efficient than A. How many days does B take?",
+    "options": [
+      "16",
+      "15",
+      "18",
+      "25"
+    ],
+    "correctAnswer": "16",
+    "explanation": "B's rate is 1.25 times A's; time is 20/1.25=16 days.",
+    "category": "Work and Time",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A number is divisible by both 6 and 8. Which option must be divisible by 24?",
+    "options": [
+      "48",
+      "54",
+      "64",
+      "72"
+    ],
+    "correctAnswer": "72",
+    "explanation": "The least common multiple of 6 and 8 is 24; 72 is divisible by 24.",
+    "category": "Number System",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next term: 6, 10, 18, 34, 66, ?",
+    "options": [
+      "128",
+      "132",
+      "130",
+      "126"
+    ],
+    "correctAnswer": "130",
+    "explanation": "Each term is previous×2−2.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next term: 90, 81, 63, 36, ?",
+    "options": [
+      "12",
+      "0",
+      "9",
+      "18"
+    ],
+    "correctAnswer": "0",
+    "explanation": "Subtract 9,18,27,36; next subtract 45.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Find the next letter: C, F, J, O, ?",
+    "options": [
+      "U",
+      "T",
+      "V",
+      "W"
+    ],
+    "correctAnswer": "U",
+    "explanation": "The jumps are +3,+4,+5,+6.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "If DELHI is coded as EFMIJ, how is PATNA coded?",
+    "options": [
+      "QATOB",
+      "QBVOB",
+      "PBUOA",
+      "QBUOB"
+    ],
+    "correctAnswer": "QBUOB",
+    "explanation": "Each letter is shifted one place forward.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A is 5 places to the right of B. C is 3 places to the left of B. How many places is A from C?",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "2"
+    ],
+    "correctAnswer": "8",
+    "explanation": "Take B as 0: A=+5 and C=−3, so distance=8.",
+    "category": "Position",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "Six people sit in a row. P is left of Q, Q is left of R, S is left of P, T is right of R, and U is between P and Q. Who is third from the left?",
+    "options": [
+      "Q",
+      "P",
+      "S",
+      "U"
+    ],
+    "correctAnswer": "P",
+    "explanation": "The order is S-P-U-Q-R-T.",
+    "category": "Ordering",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "If today is Saturday, what day will it be 23 days later?",
+    "options": [
+      "Monday",
+      "Sunday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "correctAnswer": "Monday",
+    "explanation": "23 mod 7=2; Saturday+2=Monday.",
+    "category": "Calendar",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "At 4:00, the angle between the hands of a clock is:",
+    "options": [
+      "90",
+      "100",
+      "150",
+      "120"
+    ],
+    "correctAnswer": "120",
+    "explanation": "Each hour mark is 30°; four hour marks give 4×30=120°.",
+    "category": "Clock",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "A man walks 5 km North, 5 km East, 5 km South and 5 km West. How far is he from the starting point?",
+    "options": [
+      "10 km",
+      "20 km",
+      "0",
+      "5 km"
+    ],
+    "correctAnswer": "0",
+    "explanation": "The four movements cancel completely.",
+    "category": "Direction",
+    "difficulty": "Easy",
+    "marks": 1
+  },
+  {
+    "question": "All doctors are graduates. Some graduates are writers. Which conclusion is definitely true?",
+    "options": [
+      "No doctors are writers",
+      "All doctors are graduates",
+      "Some doctors are writers",
+      "All writers are doctors"
+    ],
+    "correctAnswer": "All doctors are graduates",
+    "explanation": "Only the direct statement is guaranteed; no overlap between doctors and writers is given.",
+    "category": "Syllogism",
     "difficulty": "Easy",
     "marks": 1
   }

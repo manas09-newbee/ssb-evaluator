@@ -26,7 +26,9 @@
     "express-rate-limit": "^7.1.5",
     "groq-sdk": "^0.13.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^9.7.3"
+    "mongoose": "^9.7.3",
+    "multer": "^2.3.0",
+    "openai": "^7.10.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
