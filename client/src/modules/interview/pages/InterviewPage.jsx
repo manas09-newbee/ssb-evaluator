@@ -435,17 +435,39 @@ const stopListening = () => {
             </div>
 
             {/* Speaking and recording control badges */}
-            <div style={{ margin: "var(--space-lg) 0", display: "flex", gap: "var(--space-md)", alignItems: "center", flexWrap: "wrap" }}>
-              <button className="btn btn-primary" onClick={startListening} disabled={isEnding}>
-                🎤 Start Speaking
-              </button>
-              <button className="btn btn-danger" onClick={stopListening} disabled={isEnding}>
-                🛑 Stop Speaking
-              </button>
-              <span className={`badge ${isListening ? "badge-success" : "badge-muted"}`}>
-                {isListening ? "● Recording Active" : "○ Microphone Inactive"}
-              </span>
-            </div>
+            <div
+  style={{
+    margin: "var(--space-lg) 0",
+    display: "flex",
+    gap: "var(--space-md)",
+    alignItems: "center",
+    flexWrap: "wrap",
+  }}
+>
+  <button
+    className={`btn ${isListening ? "btn-danger" : "btn-primary"}`}
+    onClick={isListening ? stopListening : startListening}
+    disabled={isEnding || isTranscribing}
+  >
+    {isListening ? "🛑 Stop Speaking" : "🎤 Start Speaking"}
+  </button>
+
+  <span
+    className={`badge ${
+      isListening
+        ? "badge-success"
+        : isTranscribing
+        ? "badge-info"
+        : "badge-muted"
+    }`}
+  >
+    {isListening
+      ? "● Recording Active"
+      : isTranscribing
+      ? "◌ Transcribing..."
+      : "○ Microphone Inactive"}
+  </span>
+</div>
 
             {/* Candidate text transcription window */}
             <div className="form-group" style={{ marginTop: "var(--space-md)" }}>

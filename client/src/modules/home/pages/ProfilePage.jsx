@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import Header from "../../../components/common/Header";
+import "../styles/profile.css";
 
 function ProfilePage() {
   const [profile, setProfile] = useState(null);
@@ -13,13 +14,19 @@ function ProfilePage() {
     const fetchProfileData = async () => {
       try {
         const token = localStorage.getItem("olqinsight_token");
+
         const res = await axios.get(`${BASE_URL}/api/profile/details`, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         });
+
         setProfile(res.data);
       } catch (err) {
         console.error("Failed to load student profile details:", err);
-        setError("Failed to retrieve student profile. Please verify your connection.");
+        setError(
+          "Failed to retrieve student profile. Please verify your connection."
+        );
       } finally {
         setLoading(false);
       }
@@ -30,34 +37,62 @@ function ProfilePage() {
 
   const getInitials = (name) => {
     if (!name) return "U";
+
     const parts = name.trim().split(" ");
-    if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
-    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+
+    if (parts.length === 1) {
+      return parts[0].charAt(0).toUpperCase();
+    }
+
+    return (
+      parts[0].charAt(0) +
+      parts[parts.length - 1].charAt(0)
+    ).toUpperCase();
   };
 
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";
+
     const date = new Date(dateString);
-    const options = { day: '2-digit', month: 'short', year: 'numeric' };
-    return date.toLocaleDateString('en-GB', options);
+
+    const options = {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    };
+
+    return date.toLocaleDateString("en-GB", options);
   };
 
   if (loading) {
     return (
-      <div className="layout-container" style={{ textAlign: "center", marginTop: "100px" }}>
-        <h2 className="tech-text">Querying SSB Dossier Storage...</h2>
-        <p className="form-feedback">Compiling your performance trends and credit ledger. Please wait.</p>
+      <div className="profile-state layout-container">
+        <div className="profile-state-content">
+          <h2 className="profile-state-title">
+            Querying SSB Dossier Storage...
+          </h2>
+
+          <p className="form-feedback">
+            Compiling your performance trends and credit ledger. Please wait.
+          </p>
+        </div>
       </div>
     );
   }
 
   if (error || !profile) {
     return (
-      <div className="layout-container" style={{ textAlign: "center", marginTop: "100px" }}>
+      <div className="profile-state layout-container">
         <Header />
-        <div className="card shadow-md" style={{ maxWidth: "500px", margin: "0 auto", padding: "var(--space-md)" }}>
-          <h2 style={{ color: "var(--color-danger)" }}>Access Error</h2>
-          <p className="form-feedback" style={{ margin: "var(--space-md) 0" }}>{error || "Could not retrieve student credentials."}</p>
+
+        <div className="profile-error-card card">
+          <h2 className="profile-state-title">
+            Access Error
+          </h2>
+
+          <p className="form-feedback">
+            {error || "Could not retrieve student credentials."}
+          </p>
         </div>
       </div>
     );
@@ -66,124 +101,270 @@ function ProfilePage() {
   const { user, totalTests, streak, testHistory } = profile;
 
   return (
-    <div className="layout-container">
+    <div className="layout-container profile-page">
       <Header />
 
-      <main style={{ marginTop: "var(--space-md)" }}>
-        {/* Core Profile Dossier Card */}
-        <div className="card card-dossier" style={{ marginBottom: "var(--space-lg)" }}>
-          <div className="card-dossier-inner">
-            <div className="card-header" style={{ borderBottom: "1px solid var(--color-border)", paddingBottom: "var(--space-sm)" }}>
-              <h1 className="card-title" style={{ fontSize: "var(--font-size-xl)", margin: 0 }}>Candidate Profile Dossier</h1>
-              <span className="badge badge-outline badge-info">{user.role} profile</span>
+      <main className="profile-main">
+
+        {/* Page Introduction */}
+        {/* <section className="profile-page-intro">
+          <p className="profile-page-eyebrow">
+            Profile
+          </p>
+
+          <h1 className="profile-page-title">
+            Candidate Profile
+          </h1>
+
+          <p className="profile-page-description">
+            Your details and preparation activity at a glance.
+          </p>
+        </section> */}
+
+        {/* Candidate Information */}
+        <section className="profile-dossier">
+          <div className="profile-dossier-body">
+
+            <div className="profile-avatar-wrapper">
+              {user.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.name}
+                  className="profile-avatar"
+                />
+              ) : (
+                <div className="profile-avatar-placeholder">
+                  {getInitials(user.name)}
+                </div>
+              )}
             </div>
 
-            <div className="card-body" style={{ display: "flex", gap: "var(--space-lg)", flexWrap: "wrap", alignItems: "center" }}>
-              {/* Profile Avatar */}
-              <div>
-                {user.avatarUrl ? (
-                  <img 
-                    src={user.avatarUrl} 
-                    alt={user.name} 
-                    style={{ width: "80px", height: "80px", borderRadius: "50%", border: "3px solid var(--color-primary)", objectFit: "cover" }}
-                  />
-                ) : (
-                  <div style={{ width: "80px", height: "80px", borderRadius: "50%", backgroundColor: "var(--color-primary)", color: "var(--color-text-light)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--font-size-xxl)", fontWeight: "bold" }}>
-                    {getInitials(user.name)}
-                  </div>
-                )}
+            <div className="profile-identity">
+              <div className="profile-field">
+                <strong className="profile-name">
+                  {user.name}
+                </strong>
               </div>
 
-              {/* Bio Details */}
-              <div style={{ flex: 1, minWidth: "250px" }}>
-                <div style={{ marginBottom: "var(--space-xs)" }}>
-                  <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", display: "block" }}>FULL NAME</span>
-                  <strong style={{ fontSize: "var(--font-size-lg)", color: "var(--color-text-primary)" }}>{user.name}</strong>
-                </div>
-                <div style={{ marginBottom: "var(--space-xs)" }}>
-                  <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", display: "block" }}>EMAIL ADDRESS</span>
-                  <span style={{ fontSize: "var(--font-size-sm)", color: "var(--color-text-secondary)" }}>{user.email}</span>
-                </div>
-                <div>
-                  <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", display: "block" }}>AUTHENTICATION CHANNEL</span>
-                  <span className="badge badge-muted" style={{ textTransform: "uppercase" }}>{user.authProvider}</span>
-                </div>
+              <div className="profile-field">
+                <span className="profile-email">
+                  {user.email}
+                </span>
               </div>
             </div>
+
+            <button
+              type="button"
+              className="profile-edit-button"
+              onClick={() => {}}
+            >
+              <svg
+                className="profile-edit-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+
+              Edit Profile
+            </button>
+
           </div>
-        </div>
+        </section>
 
-        {/* Progress Metrics Panel */}
-        <div className="form-grid form-grid-3" style={{ marginBottom: "var(--space-lg)" }}>
-          {/* Metric 1: Tests Attempted */}
-          <div className="card" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
-            <div className="card-body" style={{ textAlign: "center", padding: "var(--space-md)" }}>
-              <span className="tech-text" style={{ color: "var(--color-text-muted)", fontSize: "var(--font-size-xs)", display: "block" }}>TESTS ATTEMPTED</span>
-              <h2 style={{ fontSize: "var(--font-size-xxxl)", margin: "var(--space-xxs) 0", color: "var(--color-primary)" }}>
+        {/* Progress Metrics */}
+        <section className="form-grid form-grid-3 profile-metrics">
+
+          {/* Tests Attempted */}
+          <div className="card profile-metric">
+            <div className="card-body">
+
+              <span className="profile-metric-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path d="M8 7h8" />
+                  <path d="M8 11h8" />
+                  <path d="M8 15h5" />
+                </svg>
+              </span>
+
+              <span className="profile-metric-label">
+                Tests Attempted
+              </span>
+
+              <h2 className="profile-metric-value">
                 {totalTests}
               </h2>
-              <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-secondary)" }}>All Modules combined</span>
+
+              <span className="profile-metric-description">
+                All modules combined
+              </span>
+
             </div>
           </div>
 
-          {/* Metric 2: Credits Remaining */}
-          <div className="card" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
-            <div className="card-body" style={{ textAlign: "center", padding: "var(--space-md)" }}>
-              <span className="tech-text" style={{ color: "var(--color-text-muted)", fontSize: "var(--font-size-xs)", display: "block" }}>CREDITS REMAINING</span>
-              <h2 style={{ fontSize: "var(--font-size-xxxl)", margin: "var(--space-xxs) 0", color: "var(--color-accent)" }}>
+          {/* Credits */}
+          <div className="card profile-metric">
+            <div className="card-body">
+
+              <span className="profile-metric-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <ellipse cx="12" cy="6" rx="7" ry="3" />
+                  <path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+                  <path d="M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" />
+                </svg>
+              </span>
+
+              <span className="profile-metric-label">
+                Credits Remaining
+              </span>
+
+              <h2 className="profile-metric-value accent">
                 {user.credits ?? 0}
               </h2>
-              <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-secondary)" }}>Active run allowance</span>
+
+              <span className="profile-metric-description">
+                Active run allowance
+              </span>
+
             </div>
           </div>
 
-          {/* Metric 3: Consecutive Streak */}
-          <div className="card" style={{ backgroundColor: "var(--color-bg-surface)", border: "1px solid var(--color-border)" }}>
-            <div className="card-body" style={{ textAlign: "center", padding: "var(--space-md)" }}>
-              <span className="tech-text" style={{ color: "var(--color-text-muted)", fontSize: "var(--font-size-xs)", display: "block" }}>CURRENT STREAK</span>
-              <h2 style={{ fontSize: "var(--font-size-xxxl)", margin: "var(--space-xxs) 0", color: "var(--color-success)" }}>
-                🔥 {streak} {streak === 1 ? "Day" : "Days"}
+          {/* Current Streak */}
+          <div className="card profile-metric">
+            <div className="card-body">
+
+              <span className="profile-metric-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="4" width="18" height="17" rx="2" />
+                  <path d="M16 2v4" />
+                  <path d="M8 2v4" />
+                  <path d="M3 9h18" />
+                  <path d="M8 13h.01" />
+                  <path d="M12 13h.01" />
+                  <path d="M16 13h.01" />
+                  <path d="M8 17h.01" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </span>
+
+              <span className="profile-metric-label">
+                Current Streak
+              </span>
+
+              <h2 className="profile-metric-value success">
+                {streak} {streak === 1 ? "Day" : "Days"}
               </h2>
-              <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-secondary)" }}>Consecutive activity streak</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Test History Dossier Logs Table */}
-        <div className="card card-dossier" style={{ marginBottom: "var(--space-xl)" }}>
-          <div className="card-dossier-inner">
-            <div className="card-header" style={{ borderBottom: "1px solid var(--color-border)", paddingBottom: "var(--space-sm)" }}>
-              <h3 className="card-title" style={{ fontSize: "var(--font-size-md)", margin: 0 }}>SSB Diagnostic History Logs</h3>
-            </div>
-            
-            <div className="card-body" style={{ padding: 0, overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "var(--font-size-sm)" }}>
-                <thead>
-                  <tr style={{ borderBottom: "2px solid var(--color-border-dark)", backgroundColor: "var(--color-bg-muted)" }}>
-                    <th style={{ padding: "var(--space-sm) var(--space-md)", fontFamily: "var(--font-family-technical)", fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>TEST SYSTEM</th>
-                    <th style={{ padding: "var(--space-sm) var(--space-md)", fontFamily: "var(--font-family-technical)", fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", textAlign: "center" }}>ATTEMPTS</th>
-                    <th style={{ padding: "var(--space-sm) var(--space-md)", fontFamily: "var(--font-family-technical)", fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>LAST RUN ATTEMPT</th>
-                    <th style={{ padding: "var(--space-sm) var(--space-md)", fontFamily: "var(--font-family-technical)", fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", textAlign: "right" }}>OUTCOME / LATEST RATING</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {testHistory.map((row, idx) => (
-                    <tr key={idx} style={{ borderBottom: "1px solid var(--color-border)" }} className="table-row-hover">
-                      <td style={{ padding: "var(--space-sm) var(--space-md)", fontWeight: "bold", color: "var(--color-text-primary)" }}>{row.test}</td>
-                      <td style={{ padding: "var(--space-sm) var(--space-md)", textAlign: "center", fontWeight: "700" }}>{row.attempts}</td>
-                      <td style={{ padding: "var(--space-sm) var(--space-md)" }}>{row.lastAttempt ? formatDate(row.lastAttempt) : "Never Attempted"}</td>
-                      <td style={{ padding: "var(--space-sm) var(--space-md)", textAlign: "right" }}>
-                        <span className="badge badge-outline badge-info" style={{ display: "inline-flex" }}>
-                          {row.score}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <span className="profile-metric-description">
+                Consecutive activity streak
+              </span>
+
             </div>
           </div>
-        </div>
+
+        </section>
+
+        {/* Test History */}
+        <section className="profile-history">
+
+          <div className="profile-history-header">
+
+            <div className="profile-history-heading">
+              <svg
+                className="profile-history-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M15 3v4h4" />
+                <path d="M9 12h6" />
+                <path d="M9 16h6" />
+              </svg>
+
+              <h2 className="profile-history-title">
+                Test History
+              </h2>
+            </div>
+
+            <p className="profile-history-subtitle">
+              Your recent activity across all modules
+            </p>
+
+          </div>
+
+          <div className="profile-history-table-wrapper">
+
+            <table className="profile-history-table">
+
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>Attempts</th>
+                  <th>Last Attempt</th>
+                  <th>Latest Score</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {testHistory.map((row, idx) => (
+                  <tr
+                    key={idx}
+                    className="table-row-hover"
+                  >
+                    <td className="profile-history-test">
+                      {row.test}
+                    </td>
+
+                    <td className="profile-history-attempts">
+                      {row.attempts}
+                    </td>
+
+                    <td>
+                      {row.lastAttempt
+                        ? formatDate(row.lastAttempt)
+                        : "Never Attempted"}
+                    </td>
+
+                    <td className="profile-history-score">
+                      <span className="badge badge-outline badge-info">
+                        {row.score}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+
+            </table>
+
+          </div>
+        </section>
+
       </main>
     </div>
   );

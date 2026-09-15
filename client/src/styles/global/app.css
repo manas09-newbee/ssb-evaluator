@@ -1,44 +1,91 @@
 /**
- * SSB Evaluator - Core Application Layout and Defaults
+ * OLQInsight - Core Application Layout
  */
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-family-sans);
   font-size: var(--font-size-md);
   line-height: 1.5;
-  background-color: var(--color-bg-base);
+
+  background:
+    linear-gradient(
+      180deg,
+      #f7f9f6 0%,
+      var(--color-bg-base) 100%
+    );
+
   color: var(--color-text-primary);
 }
 
-/* Technical text styling */
+
+/* =========================================================
+   TECHNICAL TEXT
+   ========================================================= */
+
 .tech-text {
   font-family: var(--font-family-technical);
   font-size: var(--font-size-sm);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.35px;
 }
 
-/* Headings structure */
-h1, h2, h3, h4, h5, h6 {
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 700;
   color: var(--color-primary);
   line-height: 1.2;
 }
 
-h1 { font-size: var(--font-size-xxxl); margin-bottom: var(--space-lg); }
-h2 { font-size: var(--font-size-xxl); margin-bottom: var(--space-md); }
-h3 { font-size: var(--font-size-xl); margin-bottom: var(--space-sm); }
-h4 { font-size: var(--font-size-lg); margin-bottom: var(--space-xs); }
-
-/* Accessible keyboard focus states (No neon blue - uses sharp primary green outline) */
-*:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+h1 {
+  font-size: var(--font-size-xxxl);
+  margin-bottom: var(--space-lg);
 }
 
-/* Scrollbar customization (Dossier-slate style) */
+h2 {
+  font-size: var(--font-size-xxl);
+  margin-bottom: var(--space-md);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-sm);
+}
+
+h4 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-xs);
+}
+
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -46,24 +93,64 @@ h4 { font-size: var(--font-size-lg); margin-bottom: var(--space-xs); }
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: var(--radius-sm);
+  background: #c5cec6;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-bg-base);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+  background: var(--color-border-dark);
 }
 
-/* Dynamic app-level structural layouts */
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
 .layout-container {
   width: 100%;
   max-width: 1200px;
+
   margin: 0 auto;
+
   padding: var(--space-md);
 }
 
 @media (min-width: 768px) {
   .layout-container {
     padding: var(--space-xl);
+  }
+}
+
+@media (min-width: 1200px) {
+  .layout-container {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xxl);
+  }
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+a {
+  transition:
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
