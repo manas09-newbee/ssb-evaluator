@@ -78,6 +78,10 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true
     },
+    ppdtAttemptSeq: {
+      type: Number,
+      default: 0
+    },
     lastLogin: {
       type: Date,
       default: Date.now

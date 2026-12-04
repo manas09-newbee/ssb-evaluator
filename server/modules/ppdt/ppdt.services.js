@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const { z } = require("zod");
 const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
@@ -119,7 +120,7 @@ const ppdtRequestSchema = z.object({
   piqId: z.string().trim().max(64).optional().nullable(),
 });
 
-const evaluateHandwrittenStory = async (base64Image) => {
+const evaluateHandwrittenStory = async (base64Image, options = {}) => {
   const validated = validateAndParseBase64Image(base64Image);
 
   const prompt = `
@@ -180,22 +181,35 @@ Expected JSON Structure:
 }
 `;
 
+  const imageHash = crypto
+    .createHash("sha256")
+    .update(validated.base64Data)
+    .digest("hex")
+    .slice(0, 16);
+  const dedupeKey = options.userId
+    ? `ppdt:${options.userId}:${options.pictureId || "unknown"}:${imageHash}`
+    : null;
+
   const { data, provider } = await callWithFallback({
-    geminiCall: () =>
-      generateWithGemini([
-        prompt,
-        {
-          inlineData: {
-            data: validated.base64Data,
-            mimeType: validated.mimeType,
+    geminiCall: (signal) =>
+      generateWithGemini(
+        [
+          prompt,
+          {
+            inlineData: {
+              data: validated.base64Data,
+              mimeType: validated.mimeType,
+            },
           },
-        },
-      ]),
+        ],
+        { signal }
+      ),
     prompt,
     imageBase64: validated.dataUrl,
     timeoutMs: 60000,
     schema: ppdtEvaluationSchema,
     returnMetadata: true,
+    dedupeKey,
   });
 
   return {

@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
 const { questionBankSchema } = require("../../services/aiSchemas");
@@ -102,7 +103,7 @@ const saveUniqueQuestions = (questionBank) => {
   }
 };
 
-const generateQuestionBank = async (piq) => {
+const generateQuestionBank = async (piq, options = {}) => {
   const prompt = `
 You are an experienced SSB Interviewing Officer.
 
@@ -139,13 +140,22 @@ Rules:
 5. Return valid JSON only.
 `;
 
+  const dedupeKey = options.userId
+    ? `piq-bank:${options.userId}:${crypto
+        .createHash("sha256")
+        .update(JSON.stringify(piq || {}))
+        .digest("hex")
+        .slice(0, 16)}`
+    : null;
+
   try {
     const { data: validatedBank, provider } = await callWithFallback({
-      geminiCall: () => generateWithGemini(prompt),
+      geminiCall: (signal) => generateWithGemini(prompt, { signal }),
       prompt,
       timeoutMs: 15000,
       schema: questionBankSchema,
       returnMetadata: true,
+      dedupeKey,
     });
 
     saveUniqueQuestions(validatedBank);

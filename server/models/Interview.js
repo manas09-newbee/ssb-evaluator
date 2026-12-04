@@ -125,7 +125,11 @@ const interviewSchema = new mongoose.Schema(
     // Consistent TTL for incomplete/abandoned ongoing sessions (unset when completed)
     expiresAt: {
       type: Date,
-      default: () => new Date(Date.now() + 24 * 60 * 60 * 1000)
+      default: function () {
+        return !this.status || this.status === "ongoing"
+          ? new Date(Date.now() + 24 * 60 * 60 * 1000)
+          : undefined;
+      },
     }
   },
   {

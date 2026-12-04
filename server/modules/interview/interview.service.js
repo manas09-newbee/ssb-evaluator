@@ -191,7 +191,9 @@ const startInterviewSession = async (piq, loggedInUserId) => {
   }
 
   const sessionId = crypto.randomUUID();
-  const { questionBank, aiGenerated } = await generateQuestionBank(piq);
+  const { questionBank, aiGenerated } = await generateQuestionBank(piq, {
+    userId: String(user._id),
+  });
   const firstQuestion = questionBank.introduction[0];
 
   const mappedPiqData = mapFlatPiqToSchema(piq, user._id);
@@ -258,7 +260,11 @@ const loadAuthorizedInterview = async (sessionId, userId) => {
   return interviewDoc;
 };
 
-const analyzeContradictionsAndGenerateQuestion = async (piqSnapshot, transcriptHistory) => {
+const analyzeContradictionsAndGenerateQuestion = async (
+  piqSnapshot,
+  transcriptHistory,
+  sessionId = null
+) => {
   const prompt = `
 You are an expert SSB Interviewing Officer.
 
@@ -284,12 +290,16 @@ Expected Structure:
 }
 `;
 
+  const turnCount = Array.isArray(transcriptHistory) ? transcriptHistory.length : 0;
+  const dedupeKey = sessionId ? `contradiction:${sessionId}:${turnCount}` : null;
+
   try {
     const analysis = await callWithFallback({
-      geminiCall: () => generateWithGemini(prompt),
+      geminiCall: (signal) => generateWithGemini(prompt, { signal }),
       prompt,
       timeoutMs: 25000,
       schema: contradictionAnalysisSchema,
+      dedupeKey,
     });
     return analysis;
   } catch (error) {

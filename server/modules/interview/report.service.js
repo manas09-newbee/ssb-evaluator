@@ -2,7 +2,7 @@ const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
 const { interviewReportSchema } = require("../../services/aiSchemas");
 
-const generateInterviewReport = async (history) => {
+const generateInterviewReport = async (history, sessionId = null) => {
   if (!Array.isArray(history) || history.length === 0) {
     const err = new Error("Cannot generate an evaluation report for an interview with no answers.");
     err.code = "EMPTY_TRANSCRIPT";
@@ -57,11 +57,12 @@ Expected JSON Structure:
 `;
 
   const { data, provider } = await callWithFallback({
-    geminiCall: () => generateWithGemini(prompt),
+    geminiCall: (signal) => generateWithGemini(prompt, { signal }),
     prompt,
     timeoutMs: 30000,
     schema: interviewReportSchema,
     returnMetadata: true,
+    dedupeKey: sessionId ? `report:${sessionId}` : null,
   });
 
   return {

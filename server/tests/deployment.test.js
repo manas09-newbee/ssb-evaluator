@@ -100,6 +100,7 @@ test("Security & Limits: audio transcribe validates MIME type, expired subscript
       storyScore: 7,
       handwritingScore: 7,
       grammarScore: 7,
+      attemptNumber: i + 1,
     });
   }
 

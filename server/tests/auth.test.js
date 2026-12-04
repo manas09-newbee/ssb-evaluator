@@ -235,3 +235,30 @@ test("Auth & API: database outage returns 503 DB_UNAVAILABLE rather than 401 or 
   assert.equal(meOutageRes.status, 503);
   assert.equal(meOutageRes.body.code, "DB_UNAVAILABLE");
 });
+
+test("Auth: enforces strong JWT_SECRET in production and rejects weak or placeholder secrets", () => {
+  const prevNodeEnv = process.env.NODE_ENV;
+  const prevSecret = process.env.JWT_SECRET;
+
+  try {
+    process.env.NODE_ENV = "production";
+
+    for (const weak of [
+      "",
+      "short-secret",
+      "olqinsight-dev-secret",
+      "replace-with-a-long-random-secret",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "my-changeme-secret-over-32-characters-long",
+    ]) {
+      process.env.JWT_SECRET = weak;
+      assert.throws(() => getJwtSecret(), /JWT_SECRET/);
+    }
+
+    process.env.JWT_SECRET = "9f8e7d6c5b4a39281726354433221100fedcba9876543210";
+    assert.equal(getJwtSecret(), process.env.JWT_SECRET);
+  } finally {
+    process.env.NODE_ENV = prevNodeEnv;
+    process.env.JWT_SECRET = prevSecret;
+  }
+});

@@ -91,5 +91,6 @@ const ppdtReportSchema = new mongoose.Schema(
 );
 
 ppdtReportSchema.index({ user: 1, createdAt: -1 });
+ppdtReportSchema.index({ user: 1, attemptNumber: 1 }, { unique: true });
 
 module.exports = mongoose.models.PPDTReport || mongoose.model("PPDTReport", ppdtReportSchema);

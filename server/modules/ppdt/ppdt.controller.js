@@ -4,7 +4,41 @@ const mongoose = require("mongoose");
 const ppdtServices = require("./ppdt.services");
 const PPDTReport = require("../../models/PPDTReport");
 const PIQ = require("../../models/PIQ");
+const User = require("../../models/User");
 const { isDatabaseError } = require("../../middleware/authentication");
+
+async function claimNextAttemptNumber(userId) {
+  const latestReport = await PPDTReport.findOne({ user: userId })
+    .sort({ attemptNumber: -1 })
+    .select("attemptNumber");
+  const maxExistingAttempt = Number(latestReport?.attemptNumber) || 0;
+
+  if (maxExistingAttempt > 0) {
+    await User.findOneAndUpdate(
+      {
+        _id: userId,
+        $or: [
+          { ppdtAttemptSeq: { $exists: false } },
+          { ppdtAttemptSeq: null },
+          { ppdtAttemptSeq: { $lt: maxExistingAttempt } },
+        ],
+      },
+      { $set: { ppdtAttemptSeq: maxExistingAttempt } }
+    );
+  }
+
+  const updatedUser = await User.findByIdAndUpdate(
+    userId,
+    { $inc: { ppdtAttemptSeq: 1 } },
+    { returnDocument: "after" }
+  );
+
+  if (updatedUser && Number.isInteger(updatedUser.ppdtAttemptSeq)) {
+    return updatedUser.ppdtAttemptSeq;
+  }
+
+  return maxExistingAttempt + 1;
+}
 
 const evaluateStory = async (req, res, next) => {
   try {
@@ -41,37 +75,49 @@ const evaluateStory = async (req, res, next) => {
     }
 
     // Validate image & run AI evaluation (throws structured error on bad image or AI failure)
-    const result = await ppdtServices.evaluateHandwrittenStory(image);
-
-    const existingCount = await PPDTReport.countDocuments({ user: effectiveUserId });
-    const attemptNumber = existingCount + 1;
-
-    const reportDoc = await PPDTReport.create({
-      user: effectiveUserId,
-      piq: effectivePiqId,
-      extractedText: result.transcription,
-      handwrittenStory: result.transcription,
-      handwritingScore: result.handwritingScore,
-      grammarScore: result.grammarScore,
-      storyScore: result.storyScore,
-      positiveIndicators: result.positiveIndicators || [],
-      negativeIndicators: result.negativeIndicators || [],
-      strengths: result.strengths || [],
-      weaknesses: result.weaknesses || [],
-      recommendations: result.recommendations || [],
-      evaluation: {
-        aiEvaluation: result.officerLikeQualities || "Evaluation complete",
-        narration: result.narration || "",
-        imagination: result.imagination || "",
-        positivity: result.positivity || "",
-        officerLikeQualities: result.officerLikeQualities || "",
-        recommendations: (result.recommendations || []).join(" "),
-      },
-      olqScores: result.olqScores,
-      provider: result.provider || null,
+    const result = await ppdtServices.evaluateHandwrittenStory(image, {
+      userId: effectiveUserId,
       pictureId: pictureId || "unknown_picture",
-      attemptNumber,
     });
+
+    let reportDoc = null;
+    for (let retry = 0; retry < 5; retry++) {
+      const attemptNumber = await claimNextAttemptNumber(effectiveUserId);
+      try {
+        reportDoc = await PPDTReport.create({
+          user: effectiveUserId,
+          piq: effectivePiqId,
+          extractedText: result.transcription,
+          handwrittenStory: result.transcription,
+          handwritingScore: result.handwritingScore,
+          grammarScore: result.grammarScore,
+          storyScore: result.storyScore,
+          positiveIndicators: result.positiveIndicators || [],
+          negativeIndicators: result.negativeIndicators || [],
+          strengths: result.strengths || [],
+          weaknesses: result.weaknesses || [],
+          recommendations: result.recommendations || [],
+          evaluation: {
+            aiEvaluation: result.officerLikeQualities || "Evaluation complete",
+            narration: result.narration || "",
+            imagination: result.imagination || "",
+            positivity: result.positivity || "",
+            officerLikeQualities: result.officerLikeQualities || "",
+            recommendations: (result.recommendations || []).join(" "),
+          },
+          olqScores: result.olqScores,
+          provider: result.provider || null,
+          pictureId: pictureId || "unknown_picture",
+          attemptNumber,
+        });
+        break;
+      } catch (createErr) {
+        if (createErr.code === 11000 && retry < 4) {
+          continue;
+        }
+        throw createErr;
+      }
+    }
 
     return res.status(201).json({
       reportId: reportDoc._id,

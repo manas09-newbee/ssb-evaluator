@@ -1344,57 +1344,57 @@
     "marks": 3
   },
   {
-    "question": "What is 24²?",
+    "question": "What is 27²?",
     "options": [
-      "576",
-      "575",
-      "577",
-      "579"
+      "729",
+      "728",
+      "731",
+      "726"
     ],
-    "correctAnswer": "576",
-    "explanation": "24×24=576.",
+    "correctAnswer": "729",
+    "explanation": "27×27=729.",
     "category": "Arithmetic",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "What is 25²?",
+    "question": "What is 28²?",
     "options": [
-      "624",
-      "626",
-      "628",
-      "625"
+      "782",
+      "784",
+      "786",
+      "781"
     ],
-    "correctAnswer": "625",
-    "explanation": "25×25=625.",
+    "correctAnswer": "784",
+    "explanation": "28×28=784.",
     "category": "Arithmetic",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "What is 26²?",
+    "question": "What is 29²?",
     "options": [
-      "677",
-      "679",
-      "676",
-      "675"
+      "843",
+      "840",
+      "841",
+      "845"
     ],
-    "correctAnswer": "676",
-    "explanation": "26×26=676.",
+    "correctAnswer": "841",
+    "explanation": "29×29=841.",
     "category": "Arithmetic",
     "difficulty": "Hard",
     "marks": 3
   },
   {
-    "question": "What is 7²?",
+    "question": "What is 31²?",
     "options": [
-      "52",
-      "49",
-      "48",
-      "50"
+      "963",
+      "961",
+      "959",
+      "962"
     ],
-    "correctAnswer": "49",
-    "explanation": "7×7=49.",
+    "correctAnswer": "961",
+    "explanation": "31×31=961.",
     "category": "Arithmetic",
     "difficulty": "Hard",
     "marks": 3

@@ -24,11 +24,7 @@ test("OIR: validates counts (25/50/75/100) and difficulties, rejects invalid par
         .set("Authorization", `Bearer ${token}`);
 
       assert.equal(res.status, 200);
-      if (difficulty === "hard" && limit === 100) {
-        assert.ok(res.body.length >= 96 && res.body.length <= 100);
-      } else {
-        assert.equal(res.body.length, limit);
-      }
+      assert.equal(res.body.length, limit);
 
       // Zero duplicate questions inside test & no leaked correctAnswer/explanation
       const uniqueIds = new Set(res.body.map((q) => q.id));

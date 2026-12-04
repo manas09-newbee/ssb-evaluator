@@ -22,15 +22,15 @@ let dbOutage = false;
 // Patch geminiClient BEFORE loading services/app so destructured imports bind to stubs
 const geminiClientPath = require.resolve("../../services/geminiClient");
 const geminiClientMod = require(geminiClientPath);
-geminiClientMod.generateWithGemini = async (contents) => geminiMockImpl(contents);
+geminiClientMod.generateWithGemini = async (contents, opts) => geminiMockImpl(contents, opts);
 
 // Patch groqService helpers BEFORE loading controllers/services
 const groqServicePath = require.resolve("../../services/groqService");
 const groqServiceMod = require(groqServicePath);
 const originalCallWithFallback = groqServiceMod.callWithFallback;
-groqServiceMod.generateWithGroq = async (prompt, imageBase64) =>
-  groqTextMockImpl(prompt, imageBase64);
-groqServiceMod.transcribeWithGroq = async (buf, name) => whisperMockImpl(buf, name);
+groqServiceMod.generateWithGroq = async (prompt, imageBase64, opts) =>
+  groqTextMockImpl(prompt, imageBase64, opts);
+groqServiceMod.transcribeWithGroq = async (buf, name, opts) => whisperMockImpl(buf, name, opts);
 groqServiceMod.callWithFallback = async (optsOrFn, ...rest) => {
   if (typeof optsOrFn === "object" && optsOrFn !== null) {
     return originalCallWithFallback({
@@ -75,6 +75,17 @@ function getField(obj, path) {
   return path.split(".").reduce((acc, part) => (acc == null ? undefined : acc[part]), obj);
 }
 
+function compareFilterValues(val, target) {
+  if (val == null) return null;
+  if (target instanceof Date || val instanceof Date) {
+    return [new Date(val).getTime(), new Date(target).getTime()];
+  }
+  if (typeof target === "number") {
+    return [Number(val), target];
+  }
+  return [val, target];
+}
+
 function matchesFilter(doc, filter = {}) {
   if (!filter || Object.keys(filter).length === 0) return true;
 
@@ -85,10 +96,28 @@ function matchesFilter(doc, filter = {}) {
     }
 
     const val = getField(doc, key);
-    if (cond && typeof cond === "object" && !(cond instanceof Date) && !(cond instanceof mongoose.Types.ObjectId)) {
-      if ("$gt" in cond && !(val != null && new Date(val) > new Date(cond.$gt))) return false;
-      if ("$gte" in cond && !(val != null && new Date(val) >= new Date(cond.$gte))) return false;
-      if ("$lt" in cond && !(val != null && new Date(val) < new Date(cond.$lt))) return false;
+    if (
+      cond &&
+      typeof cond === "object" &&
+      !(cond instanceof Date) &&
+      !(cond instanceof mongoose.Types.ObjectId)
+    ) {
+      if ("$exists" in cond) {
+        const exists = val !== undefined;
+        if (Boolean(cond.$exists) !== exists) return false;
+      }
+      if ("$gt" in cond) {
+        const pair = compareFilterValues(val, cond.$gt);
+        if (!pair || !(pair[0] > pair[1])) return false;
+      }
+      if ("$gte" in cond) {
+        const pair = compareFilterValues(val, cond.$gte);
+        if (!pair || !(pair[0] >= pair[1])) return false;
+      }
+      if ("$lt" in cond) {
+        const pair = compareFilterValues(val, cond.$lt);
+        if (!pair || !(pair[0] < pair[1])) return false;
+      }
       continue;
     }
 
@@ -99,6 +128,31 @@ function matchesFilter(doc, filter = {}) {
     }
   }
   return true;
+}
+
+function applyMockUpdate(doc, update = {}) {
+  if (update.$set) {
+    for (const [k, v] of Object.entries(update.$set)) {
+      doc[k] = v;
+    }
+  }
+  if (update.$unset) {
+    for (const k of Object.keys(update.$unset)) {
+      doc[k] = undefined;
+    }
+  }
+  if (update.$inc) {
+    for (const [k, v] of Object.entries(update.$inc)) {
+      doc[k] = (Number(doc[k]) || 0) + v;
+    }
+  }
+  if (update.$max) {
+    for (const [k, v] of Object.entries(update.$max)) {
+      doc[k] = Math.max(Number(doc[k]) || 0, Number(v) || 0);
+    }
+  }
+  doc.updatedAt = new Date();
+  return doc;
 }
 
 function createQuery(resolver) {
@@ -229,24 +283,19 @@ function installModelMock(Model, collectionName, hooks = {}) {
       if (dbOutage) throw makeDbError();
       const doc = store[collectionName].find((d) => String(d._id) === String(id)) || null;
       if (!doc) return null;
+      return applyMockUpdate(doc, update);
+    });
 
-      if (update.$set) {
-        for (const [k, v] of Object.entries(update.$set)) {
-          doc[k] = v;
-        }
-      }
-      if (update.$unset) {
-        for (const k of Object.keys(update.$unset)) {
-          doc[k] = undefined;
-        }
-      }
-      if (update.$inc) {
-        for (const [k, v] of Object.entries(update.$inc)) {
-          doc[k] = (Number(doc[k]) || 0) + v;
-        }
-      }
-      doc.updatedAt = new Date();
-      return doc;
+  Model.findOneAndUpdate = (filter = {}, update = {}, _opts = {}) =>
+    createQuery((state) => {
+      if (dbOutage) throw makeDbError();
+      const sorted = sortList(
+        store[collectionName].filter((d) => matchesFilter(d, filter)),
+        state.sortSpec
+      );
+      const doc = sorted[0] || null;
+      if (!doc) return null;
+      return applyMockUpdate(doc, update);
     });
 }
 
@@ -274,7 +323,21 @@ installModelMock(User, "users", {
 
 installModelMock(PIQ, "piqs");
 installModelMock(Interview, "interviews");
-installModelMock(PPDTReport, "ppdtReports");
+installModelMock(PPDTReport, "ppdtReports", {
+  uniqueCheck: (doc, list) => {
+    const dup = list.find(
+      (r) =>
+        String(r._id) !== String(doc._id) &&
+        String(r.user) === String(doc.user) &&
+        Number(r.attemptNumber) === Number(doc.attemptNumber)
+    );
+    if (dup) {
+      const err = new Error("Duplicate PPDT attemptNumber");
+      err.code = 11000;
+      throw err;
+    }
+  },
+});
 installModelMock(OIRAttempt, "oirAttempts", {
   uniqueCheck: (doc, list) => {
     if (doc.submissionId) {

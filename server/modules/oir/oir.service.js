@@ -114,8 +114,17 @@ const getTestQuestions = (difficulty = "all", limit = 25) => {
     throw err;
   }
 
-  // Never silently duplicate questions; cap cleanly at available unique pool size
-  const selected = shuffleArray(uniquePool).slice(0, Math.min(targetCount, uniquePool.length));
+  if (uniquePool.length < targetCount) {
+    const err = new Error(
+      `Insufficient unique questions available for difficulty '${normalizedDifficulty}'. Requested ${targetCount}, available ${uniquePool.length}.`
+    );
+    err.statusCode = 400;
+    err.code = "INSUFFICIENT_QUESTIONS";
+    throw err;
+  }
+
+  // Never silently duplicate or truncate requested question counts
+  const selected = shuffleArray(uniquePool).slice(0, targetCount);
 
   return selected.map((q) => {
     const { correctAnswer: _correct, explanation: _expl, ...clientFacingQ } = q;

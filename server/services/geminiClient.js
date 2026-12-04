@@ -27,12 +27,15 @@ function getGeminiClient() {
   });
 }
 
-async function generateWithGemini(contents) {
+async function generateWithGemini(contents, options = {}) {
   const ai = getGeminiClient();
   const model = getGeminiModel();
+  const signal = options && options.signal ? options.signal : undefined;
+
   const response = await ai.models.generateContent({
     model,
     contents,
+    ...(signal ? { config: { abortSignal: signal } } : {}),
   });
   return (response.text || "").trim();
 }

@@ -6,6 +6,9 @@ const { getNextQuestion } = require("./stage.service");
 const Interview = require("../../models/Interview");
 const { isDatabaseError } = require("../../middleware/authentication");
 
+const inFlightAnswerLocks = new Set();
+const inFlightEndPromises = new Map();
+
 const formatStoredReport = (doc) => {
   if (!doc || !doc.evaluation) return null;
   if (doc.evaluation.evaluationUnavailable) {
@@ -149,10 +152,23 @@ const getInterviewHistoryList = async (req, res, next) => {
 };
 
 const submitAnswer = async (req, res, next) => {
+  let lockSessionId = null;
   try {
     const { sessionId, answer } = req.body || {};
     if (!answer || typeof answer !== "string" || !answer.trim()) {
       return res.status(400).json({ message: "Answer is required." });
+    }
+
+    if (sessionId && inFlightAnswerLocks.has(sessionId)) {
+      return res.status(409).json({
+        code: "ANSWER_IN_PROGRESS",
+        message: "Your previous answer is still being processed. Please wait a moment.",
+      });
+    }
+
+    if (sessionId) {
+      inFlightAnswerLocks.add(sessionId);
+      lockSessionId = sessionId;
     }
 
     const cleanAnswer = answer.trim();
@@ -195,7 +211,8 @@ const submitAnswer = async (req, res, next) => {
     if (totalQuestions > 0 && totalQuestions % 2 === 0) {
       const analysis = await interviewService.analyzeContradictionsAndGenerateQuestion(
         doc.piqSnapshot,
-        doc.transcript
+        doc.transcript,
+        doc.sessionId
       );
       if (analysis && analysis.deepDiveQuestion) {
         nextQuestion = analysis.deepDiveQuestion;
@@ -260,6 +277,10 @@ const submitAnswer = async (req, res, next) => {
     }
     console.error("[Submit Answer Error]:", error.message);
     res.status(500).json({ message: "Failed to process answer." });
+  } finally {
+    if (lockSessionId) {
+      inFlightAnswerLocks.delete(lockSessionId);
+    }
   }
 };
 
@@ -278,121 +299,143 @@ const getHistory = async (req, res, next) => {
   }
 };
 
+const executeFinalizeInterview = async (sessionId, userId) => {
+  const doc = await interviewService.loadAuthorizedInterview(sessionId, userId);
+
+  // Idempotent return if already completed with stored report
+  if (doc.status === "completed" && doc.evaluation) {
+    const storedReport = formatStoredReport(doc);
+    return {
+      report: storedReport?.unavailable ? null : storedReport,
+      evaluationUnavailable: Boolean(storedReport?.unavailable),
+      message: storedReport?.unavailable ? storedReport.message : undefined,
+      responseMetrics: doc.responseMetrics,
+      contradictionNotes: (doc.contradictions || []).map((c) => ({
+        atQuestion: c.atQuestion || 0,
+        findings: c.finding || "",
+      })),
+    };
+  }
+
+  const startedMs = doc.startedAt ? new Date(doc.startedAt).getTime() : Date.now();
+  const durationSeconds = Math.max(0, Math.round((Date.now() - startedMs) / 1000));
+  doc.durationSeconds = durationSeconds;
+  doc.completedAt = new Date();
+  doc.lastActivityAt = doc.completedAt;
+
+  if (doc.responseMetrics) {
+    doc.responseMetrics.totalInterviewDuration = durationSeconds;
+  }
+
+  let report = null;
+  let evaluationUnavailable = false;
+  let unavailableMessage = "";
+
+  try {
+    report = await generateInterviewReport(doc.transcript || [], sessionId);
+    doc.evaluation = {
+      overallFeedback: report.recommendationSummary,
+      overallScore: report.overallScore,
+      evaluationUnavailable: false,
+      unavailableReason: "",
+      provider: report.provider || null,
+      strengths: report.strengths || [],
+      weaknesses: report.weaknesses || [],
+      contradictionsSummary: report.contradictions || [],
+      olqScores: {
+        communication: report.communication,
+        reasoning: report.reasoning,
+        leadership: report.leadership,
+        socialAdaptability: report.socialAdaptability,
+        effectiveIntelligence: report.effectiveIntelligence,
+        initiative: report.initiative,
+        responsibility: report.responsibility,
+        courage: report.courage,
+        selfConfidence: report.selfConfidence,
+      },
+    };
+  } catch (aiErr) {
+    evaluationUnavailable = true;
+    unavailableMessage =
+      aiErr.code === "EMPTY_TRANSCRIPT"
+        ? aiErr.message
+        : aiErr.code === "AI_OVERLOADED"
+        ? "AI evaluation service is currently busy. Your interview transcript has been saved."
+        : "AI evaluation is currently unavailable. Your interview transcript has been saved.";
+    doc.evaluation = {
+      overallFeedback: "",
+      overallScore: null,
+      evaluationUnavailable: true,
+      unavailableReason: unavailableMessage,
+      provider: null,
+      strengths: [],
+      weaknesses: [],
+      contradictionsSummary: [],
+      olqScores: {
+        communication: null,
+        reasoning: null,
+        leadership: null,
+        socialAdaptability: null,
+        effectiveIntelligence: null,
+        initiative: null,
+        responsibility: null,
+        courage: null,
+        selfConfidence: null,
+      },
+    };
+  }
+
+  // Save final report/evaluation state BEFORE marking session complete and removing TTL
+  doc.status = "completed";
+  doc.expiresAt = undefined;
+  await Interview.findByIdAndUpdate(doc._id, {
+    $set: {
+      status: "completed",
+      completedAt: doc.completedAt,
+      lastActivityAt: doc.lastActivityAt,
+      durationSeconds: doc.durationSeconds,
+      responseMetrics: doc.responseMetrics,
+      evaluation: doc.evaluation,
+    },
+    $unset: { expiresAt: 1 },
+  });
+
+  sessions.delete(sessionId);
+
+  const contradictionNotes = (doc.contradictions || []).map((c) => ({
+    atQuestion: c.atQuestion || 0,
+    findings: c.finding || "",
+  }));
+
+  return {
+    report,
+    evaluationUnavailable,
+    message: evaluationUnavailable ? unavailableMessage : undefined,
+    responseMetrics: doc.responseMetrics,
+    contradictionNotes,
+  };
+};
+
 const endInterview = async (req, res, next) => {
   try {
     const { sessionId } = req.body || {};
-    const doc = await interviewService.loadAuthorizedInterview(sessionId, req.user._id);
+    if (!sessionId || typeof sessionId !== "string") {
+      return res.status(400).json({ message: "Valid sessionId is required." });
+    }
 
-    // Idempotent return if already completed with stored report
-    if (doc.status === "completed" && doc.evaluation) {
-      const storedReport = formatStoredReport(doc);
-      return res.json({
-        report: storedReport?.unavailable ? null : storedReport,
-        evaluationUnavailable: Boolean(storedReport?.unavailable),
-        message: storedReport?.unavailable ? storedReport.message : undefined,
-        responseMetrics: doc.responseMetrics,
-        contradictionNotes: (doc.contradictions || []).map((c) => ({
-          atQuestion: c.atQuestion || 0,
-          findings: c.finding || "",
-        })),
+    const endKey = `${req.user._id}:${sessionId}`;
+    let pending = inFlightEndPromises.get(endKey);
+    if (!pending) {
+      pending = executeFinalizeInterview(sessionId, req.user._id).finally(() => {
+        if (inFlightEndPromises.get(endKey) === pending) {
+          inFlightEndPromises.delete(endKey);
+        }
       });
+      inFlightEndPromises.set(endKey, pending);
     }
 
-    const startedMs = doc.startedAt ? new Date(doc.startedAt).getTime() : Date.now();
-    const durationSeconds = Math.max(0, Math.round((Date.now() - startedMs) / 1000));
-    doc.durationSeconds = durationSeconds;
-    doc.completedAt = new Date();
-    doc.lastActivityAt = doc.completedAt;
-
-    if (doc.responseMetrics) {
-      doc.responseMetrics.totalInterviewDuration = durationSeconds;
-    }
-
-    let report = null;
-    let evaluationUnavailable = false;
-    let unavailableMessage = "";
-
-    try {
-      report = await generateInterviewReport(doc.transcript || []);
-      doc.evaluation = {
-        overallFeedback: report.recommendationSummary,
-        overallScore: report.overallScore,
-        evaluationUnavailable: false,
-        unavailableReason: "",
-        provider: report.provider || null,
-        strengths: report.strengths || [],
-        weaknesses: report.weaknesses || [],
-        contradictionsSummary: report.contradictions || [],
-        olqScores: {
-          communication: report.communication,
-          reasoning: report.reasoning,
-          leadership: report.leadership,
-          socialAdaptability: report.socialAdaptability,
-          effectiveIntelligence: report.effectiveIntelligence,
-          initiative: report.initiative,
-          responsibility: report.responsibility,
-          courage: report.courage,
-          selfConfidence: report.selfConfidence,
-        },
-      };
-    } catch (aiErr) {
-      evaluationUnavailable = true;
-      unavailableMessage =
-        aiErr.code === "EMPTY_TRANSCRIPT"
-          ? aiErr.message
-          : "AI evaluation is currently unavailable. Your interview transcript has been saved.";
-      doc.evaluation = {
-        overallFeedback: "",
-        overallScore: null,
-        evaluationUnavailable: true,
-        unavailableReason: unavailableMessage,
-        provider: null,
-        strengths: [],
-        weaknesses: [],
-        contradictionsSummary: [],
-        olqScores: {
-          communication: null,
-          reasoning: null,
-          leadership: null,
-          socialAdaptability: null,
-          effectiveIntelligence: null,
-          initiative: null,
-          responsibility: null,
-          courage: null,
-          selfConfidence: null,
-        },
-      };
-    }
-
-    // Save final report/evaluation state BEFORE marking session complete and removing TTL
-    doc.status = "completed";
-    doc.expiresAt = undefined;
-    await Interview.findByIdAndUpdate(doc._id, {
-      $set: {
-        status: "completed",
-        completedAt: doc.completedAt,
-        lastActivityAt: doc.lastActivityAt,
-        durationSeconds: doc.durationSeconds,
-        responseMetrics: doc.responseMetrics,
-        evaluation: doc.evaluation,
-      },
-      $unset: { expiresAt: "" },
-    });
-
-    sessions.delete(sessionId);
-
-    const contradictionNotes = (doc.contradictions || []).map((c) => ({
-      atQuestion: c.atQuestion || 0,
-      findings: c.finding || "",
-    }));
-
-    return res.json({
-      report,
-      evaluationUnavailable,
-      message: evaluationUnavailable ? unavailableMessage : undefined,
-      responseMetrics: doc.responseMetrics,
-      contradictionNotes,
-    });
+    const payload = await pending;
+    return res.json(payload);
   } catch (error) {
     if (isDatabaseError(error)) return next(error);
     if (error.statusCode) {
@@ -411,7 +454,8 @@ const transcribeAnswer = async (req, res) => {
 
     const transcript = await transcribeWithGroq(
       req.file.buffer,
-      req.file.originalname || "answer.webm"
+      req.file.originalname || "answer.webm",
+      { timeoutMs: 20000 }
     );
 
     if (!transcript || !transcript.trim()) {
@@ -426,6 +470,18 @@ const transcribeAnswer = async (req, res) => {
       return res.status(503).json({
         code: "TRANSCRIPTION_UNCONFIGURED",
         message: "Audio transcription service is not configured.",
+      });
+    }
+    if (error.code === "AI_OVERLOADED") {
+      return res.status(503).json({
+        code: "AI_OVERLOADED",
+        message: "Audio transcription service is busy. Please retry shortly.",
+      });
+    }
+    if (error.code === "AI_TIMEOUT") {
+      return res.status(504).json({
+        code: "AI_TIMEOUT",
+        message: "Audio transcription timed out. Please try a shorter recording.",
       });
     }
     console.error("[Transcription Controller Error]:", error.message);
