@@ -1,42 +1,94 @@
+const mongoose = require("mongoose");
+const { z } = require("zod");
 const oirService = require("./oir.service");
 const OIRAttempt = require("../../models/OIRAttempt");
-const crypto = require("crypto");
+const { isDatabaseError } = require("../../middleware/authentication");
 
-const getOirQuestions = async (req, res) => {
+const submitOirSchema = z.object({
+  answers: z
+    .array(
+      z.object({
+        questionId: z.string().trim().min(1, "Question ID is required."),
+        selectedAnswer: z.string().optional().default(""),
+      })
+    )
+    .min(1, "No answers submitted."),
+  difficulty: z
+    .string()
+    .trim()
+    .transform((v) => v.toLowerCase())
+    .refine((v) => oirService.VALID_DIFFICULTIES.has(v), {
+      message: "Invalid difficulty value.",
+    }),
+  totalQuestions: z
+    .number()
+    .int()
+    .min(1, "Total questions must be at least 1.")
+    .max(100, "Total questions cannot exceed 100."),
+  timeTaken: z.number().min(0).default(0),
+  submissionId: z.string().trim().max(128).optional(),
+});
+
+const formatAttemptResponse = (attemptDoc) => ({
+  attemptId: attemptDoc._id,
+  score: attemptDoc.score,
+  maxScore: attemptDoc.maxScore,
+  correct: attemptDoc.correct,
+  incorrect: attemptDoc.incorrect,
+  skipped: attemptDoc.skipped,
+  accuracy: attemptDoc.accuracy,
+  timeTaken: attemptDoc.timeTaken,
+  difficulty: attemptDoc.difficulty,
+  totalQuestions: attemptDoc.totalQuestions,
+  categoryPerformance: attemptDoc.categoryPerformance,
+  answers: attemptDoc.answers,
+});
+
+const getOirQuestions = async (req, res, next) => {
   try {
-    const { difficulty, limit } = req.query;
+    const difficulty = req.query.difficulty ?? "all";
+    const limit = req.query.limit ?? 25;
     const questions = oirService.getTestQuestions(difficulty, limit);
-
-    // Standard safety fallback to prevent empty tests
-    if (questions.length === 0) {
-      return res.status(404).json({ message: "No questions found matching your filter parameters." });
-    }
-
-    res.json(questions);
+    return res.json(questions);
   } catch (err) {
-    console.error("Get OIR Questions controller error:", err);
-    res.status(500).json({ message: "Failed to compile OIR questionnaire." });
+    if (isDatabaseError(err)) return next(err);
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ code: err.code, message: err.message });
+    }
+    console.error("Get OIR Questions controller error:", err.message);
+    return res.status(500).json({ message: "Failed to compile OIR questionnaire." });
   }
 };
 
-const submitOirTest = async (req, res) => {
+const submitOirTest = async (req, res, next) => {
   try {
-    const { answers, difficulty, totalQuestions, timeTaken } = req.body;
-    const userId = req.user._id;
-
-    if (!Array.isArray(answers) || answers.length === 0) {
-      return res.status(400).json({ message: "No answers submitted." });
+    const parsed = submitOirSchema.safeParse(req.body || {});
+    if (!parsed.success) {
+      return res.status(400).json({
+        code: "INVALID_SUBMISSION",
+        message: parsed.error.issues[0]?.message || "Invalid OIR test submission.",
+      });
     }
 
-    // Fetch the raw questions once per request context
-    const allQuestions = oirService.loadAllQuestions();
+    const { answers, difficulty, totalQuestions, timeTaken, submissionId } = parsed.data;
+    const userId = req.user._id;
 
-    // Map all questions dynamically to a cache keyed by SHA-256 hash ids
-    const questionLookupMap = new Map();
-    allQuestions.forEach((q) => {
-      const qId = crypto.createHash("sha256").update(q.question).digest("hex");
-      questionLookupMap.set(qId, q);
-    });
+    if (submissionId) {
+      const existing = await OIRAttempt.findOne({ user: userId, submissionId });
+      if (existing) {
+        return res.status(200).json(formatAttemptResponse(existing));
+      }
+    }
+
+    if (answers.length !== totalQuestions) {
+      return res.status(400).json({
+        code: "QUESTION_COUNT_MISMATCH",
+        message: `Expected ${totalQuestions} answer entries, received ${answers.length}.`,
+      });
+    }
+
+    const questionLookupMap = oirService.getQuestionLookupMap();
+    const seenQuestionIds = new Set();
 
     let correct = 0;
     let incorrect = 0;
@@ -47,86 +99,96 @@ const submitOirTest = async (req, res) => {
     const categoryPerformance = {};
     const detailedAnswers = [];
 
-    answers.forEach((ans) => {
-      // Look up directly from request context cache Map
+    for (const ans of answers) {
+      if (seenQuestionIds.has(ans.questionId)) {
+        return res.status(400).json({
+          code: "DUPLICATE_QUESTION_ID",
+          message: "Submission contains duplicate question entries.",
+        });
+      }
+      seenQuestionIds.add(ans.questionId);
+
       const realQ = questionLookupMap.get(ans.questionId);
       if (!realQ) {
-        skipped++;
-        return; // Skip evaluation if the question key doesn't resolve
+        return res.status(400).json({
+          code: "INVALID_QUESTION_ID",
+          message: "Submission references an unrecognized OIR question.",
+        });
       }
 
-      const isCorrect = ans.selectedAnswer === realQ.correctAnswer;
-      const isSkipped = !ans.selectedAnswer || ans.selectedAnswer.trim() === "";
-      const marks = realQ.marks || 1;
+      const rawSelected = typeof ans.selectedAnswer === "string" ? ans.selectedAnswer : "";
+      const isSkipped = !rawSelected.trim();
+      const isCorrect = !isSkipped && rawSelected === realQ.correctAnswer;
+      const marks = Number(realQ.marks) > 0 ? Number(realQ.marks) : 1;
       maxScore += marks;
 
-      // Track individual category metrics
-      if (!categoryPerformance[realQ.category]) {
-        categoryPerformance[realQ.category] = { correct: 0, total: 0 };
+      const categoryKey = realQ.category || "General";
+      if (!categoryPerformance[categoryKey]) {
+        categoryPerformance[categoryKey] = { correct: 0, total: 0 };
       }
-      categoryPerformance[realQ.category].total += 1;
+      categoryPerformance[categoryKey].total += 1;
 
       if (isSkipped) {
-        skipped++;
+        skipped += 1;
       } else if (isCorrect) {
-        correct++;
+        correct += 1;
         score += marks;
-        categoryPerformance[realQ.category].correct += 1;
+        categoryPerformance[categoryKey].correct += 1;
       } else {
-        incorrect++;
+        incorrect += 1;
       }
 
       detailedAnswers.push({
         question: realQ.question,
         options: realQ.options,
         correctAnswer: realQ.correctAnswer,
-        selectedAnswer: ans.selectedAnswer || "Skipped",
-        isCorrect: !isSkipped && isCorrect,
+        selectedAnswer: isSkipped ? "Skipped" : rawSelected,
+        isCorrect,
         explanation: realQ.explanation,
-        category: realQ.category
+        category: categoryKey,
       });
-    });
+    }
 
-    const accuracy = correct + incorrect > 0 ? Math.round((correct / (correct + incorrect)) * 100) : 0;
+    const accuracy =
+      totalQuestions > 0 ? Math.round((correct / totalQuestions) * 100) : 0;
 
     const newAttempt = new OIRAttempt({
       user: userId,
+      ...(submissionId ? { submissionId } : {}),
       score,
       maxScore,
       correct,
       incorrect,
       skipped,
-      timeTaken,
+      timeTaken: Math.round(timeTaken),
       accuracy,
       difficulty,
       totalQuestions,
       categoryPerformance,
-      answers: detailedAnswers
+      answers: detailedAnswers,
     });
 
-    await newAttempt.save();
+    try {
+      await newAttempt.save();
+    } catch (saveErr) {
+      if (saveErr.code === 11000 && submissionId) {
+        const duplicateAttempt = await OIRAttempt.findOne({ user: userId, submissionId });
+        if (duplicateAttempt) {
+          return res.status(200).json(formatAttemptResponse(duplicateAttempt));
+        }
+      }
+      throw saveErr;
+    }
 
-    res.status(201).json({
-      attemptId: newAttempt._id,
-      score,
-      maxScore,
-      correct,
-      incorrect,
-      skipped,
-      accuracy,
-      timeTaken,
-      difficulty,
-      totalQuestions,
-      categoryPerformance,
-      answers: detailedAnswers
-    });
+    return res.status(201).json(formatAttemptResponse(newAttempt));
   } catch (err) {
-    console.error("Submit OIR controller error:", err);
-    res.status(500).json({ message: "Failed to process test results." });
+    if (isDatabaseError(err)) return next(err);
+    console.error("Submit OIR controller error:", err.message);
+    return res.status(500).json({ message: "Failed to process test results." });
   }
 };
 
-const getOirStats = async (req, res) => {
+const getOirStats = async (req, res, next) => {
   try {
     const userId = req.user._id;
     const attempts = await OIRAttempt.find({ user: userId }).sort({ createdAt: 1 });
@@ -138,53 +200,72 @@ const getOirStats = async (req, res) => {
         highestScore: 0,
         averageScore: 0,
         recentAttempts: [],
-        performanceTrend: []
+        performanceTrend: [],
       });
     }
 
     const totalAttempts = attempts.length;
-    const scorePercentages = attempts.map((a) => (a.score / a.maxScore) * 100);
+    const scorePercentages = attempts.map((a) =>
+      a.maxScore > 0 ? (a.score / a.maxScore) * 100 : 0
+    );
     const highestScore = Math.max(...scorePercentages);
-    const averageScore = scorePercentages.reduce((sum, s) => sum + s, 0) / totalAttempts;
+    const averageScore =
+      scorePercentages.reduce((sum, s) => sum + s, 0) / totalAttempts;
 
-    const recentAttempts = attempts.slice(-5).reverse();
+    const recentAttempts = attempts
+      .slice(-5)
+      .reverse()
+      .map((a) => ({
+        _id: a._id,
+        difficulty: a.difficulty,
+        score: a.score,
+        maxScore: a.maxScore,
+        accuracy: a.accuracy,
+        totalQuestions: a.totalQuestions,
+        createdAt: a.createdAt,
+      }));
+
     const performanceTrend = attempts.map((a) => ({
       date: a.createdAt,
-      scorePercent: Math.round((a.score / a.maxScore) * 100)
+      scorePercent: a.maxScore > 0 ? Math.round((a.score / a.maxScore) * 100) : 0,
     }));
 
-    res.json({
+    return res.json({
       hasStats: true,
       totalAttempts,
       highestScore: Math.round(highestScore),
       averageScore: Math.round(averageScore),
       recentAttempts,
-      performanceTrend
+      performanceTrend,
     });
   } catch (err) {
-    console.error("OIR aggregate stats fetch error:", err);
-    res.status(500).json({ message: "Failed to load OIR statistics." });
+    if (isDatabaseError(err)) return next(err);
+    console.error("OIR aggregate stats fetch error:", err.message);
+    return res.status(500).json({ message: "Failed to load OIR statistics." });
   }
 };
 
-const getOirReportDetails = async (req, res) => {
+const getOirReportDetails = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const report = await OIRAttempt.findById(id);
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: "Invalid OIR report ID." });
+    }
 
+    const report = await OIRAttempt.findById(id);
     if (!report) {
       return res.status(404).json({ message: "Report profile not found." });
     }
 
-    // Verify requesting candidate is the resource owner
     if (String(report.user) !== String(req.user._id)) {
       return res.status(403).json({ message: "Not authorized to view this report." });
     }
 
-    res.json(report);
+    return res.json(report);
   } catch (err) {
-    console.error("Get individual OIR report error:", err);
-    res.status(500).json({ message: "Failed to fetch evaluation details." });
+    if (isDatabaseError(err)) return next(err);
+    console.error("Get individual OIR report error:", err.message);
+    return res.status(500).json({ message: "Failed to fetch evaluation details." });
   }
 };
 
@@ -192,5 +273,5 @@ module.exports = {
   getOirQuestions,
   submitOirTest,
   getOirStats,
-  getOirReportDetails
+  getOirReportDetails,
 };

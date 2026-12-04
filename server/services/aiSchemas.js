@@ -1,0 +1,122 @@
+const { z } = require("zod");
+
+const boundedScore = (min, max) =>
+  z.preprocess((val) => {
+    const num = typeof val === "string" ? Number(val) : val;
+    if (typeof num !== "number" || Number.isNaN(num)) return val;
+    return Math.min(max, Math.max(min, Math.round(num * 10) / 10));
+  }, z.number().min(min).max(max));
+
+const stringList = z.preprocess(
+  (val) => (Array.isArray(val) ? val.map((s) => String(s).trim()).filter(Boolean) : val),
+  z.array(z.string().min(1))
+);
+
+const questionBankSchema = z.object({
+  introduction: z.array(z.string().trim().min(1)).min(1),
+  family: z.array(z.string().trim().min(1)).min(1),
+  familyRapidFire: z.array(z.string().trim().min(1)).min(1),
+  education: z.array(z.string().trim().min(1)).min(1),
+  educationRapidFire: z.array(z.string().trim().min(1)).min(1),
+  responsibilities: z.array(z.string().trim().min(1)).min(1),
+  achievements: z.array(z.string().trim().min(1)).min(1),
+  failures: z.array(z.string().trim().min(1)).min(1),
+  leadership: z.array(z.string().trim().min(1)).min(1),
+  hobbies: z.array(z.string().trim().min(1)).min(1),
+  defenceMotivation: z.array(z.string().trim().min(1)).min(1),
+  currentAffairs: z.array(z.string().trim().min(1)).min(1),
+  situational: z.array(z.string().trim().min(1)).min(1),
+  closing: z.array(z.string().trim().min(1)).min(1),
+});
+
+const contradictionAnalysisSchema = z.object({
+  contradictionDetected: z.boolean(),
+  findings: z.string().trim().default(""),
+  deepDiveQuestion: z.string().trim().min(1).nullable(),
+});
+
+const interviewReportSchema = z.object({
+  overallScore: boundedScore(0, 100),
+  communication: boundedScore(0, 10),
+  reasoning: boundedScore(0, 10),
+  leadership: boundedScore(0, 10),
+  socialAdaptability: boundedScore(0, 10),
+  effectiveIntelligence: boundedScore(0, 10),
+  initiative: boundedScore(0, 10),
+  responsibility: boundedScore(0, 10),
+  courage: boundedScore(0, 10),
+  selfConfidence: boundedScore(0, 10),
+  strengths: stringList.default([]),
+  weaknesses: stringList.default([]),
+  contradictions: stringList.default([]),
+  recommendationSummary: z.string().trim().min(1),
+});
+
+const ppdtEvaluationSchema = z.object({
+  transcription: z.string().trim().min(1),
+  handwritingScore: boundedScore(0, 10),
+  grammarScore: boundedScore(0, 10),
+  storyScore: boundedScore(0, 10),
+  narration: z.string().trim().default(""),
+  imagination: z.string().trim().default(""),
+  positivity: z.string().trim().default(""),
+  officerLikeQualities: z.string().trim().default(""),
+  positiveIndicators: stringList.default([]),
+  negativeIndicators: stringList.default([]),
+  strengths: stringList.default([]),
+  weaknesses: stringList.default([]),
+  recommendations: stringList.default([]),
+  olqScores: z.object({
+    effectiveIntelligence: boundedScore(0, 10),
+    reasoning: boundedScore(0, 10),
+    initiative: boundedScore(0, 10),
+    leadership: boundedScore(0, 10),
+    cooperation: boundedScore(0, 10),
+    communication: boundedScore(0, 10),
+    responsibility: boundedScore(0, 10),
+    courage: boundedScore(0, 10),
+    selfConfidence: boundedScore(0, 10),
+  }),
+});
+
+function parseCleanJSON(text) {
+  if (!text || typeof text !== "string") {
+    throw new Error("AI response was empty.");
+  }
+  const stripped = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const cleaned = stripped
+    .replace(/```json/gi, "")
+    .replace(/```/g, "")
+    .trim();
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      return JSON.parse(jsonMatch[0]);
+    }
+    throw new Error("AI output did not contain valid JSON.");
+  }
+}
+
+function validateWithSchema(text, schema) {
+  const parsed = parseCleanJSON(text);
+  const result = schema.safeParse(parsed);
+  if (!result.success) {
+    const details = result.error.issues
+      .map((i) => `${i.path.join(".") || "root"}: ${i.message}`)
+      .join("; ");
+    throw new Error(`AI response schema validation failed (${details})`);
+  }
+  return result.data;
+}
+
+module.exports = {
+  questionBankSchema,
+  contradictionAnalysisSchema,
+  interviewReportSchema,
+  ppdtEvaluationSchema,
+  parseCleanJSON,
+  validateWithSchema,
+};

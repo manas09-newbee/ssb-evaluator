@@ -1,340 +1,413 @@
 const interviewService = require("./interview.service");
-
 const sessions = require("./sessionStore");
-const {
-  transcribeWithGroq,
-} = require("../../services/groqService");
-const {
-  generateInterviewReport,
-} = require("./report.service");
-const {
-  getNextQuestion,
-} = require(
-  "./stage.service"
-);
-const { analyzeContradictionsAndGenerateQuestion } = require("./interview.service");
-
-// Import Interview model directly to write transcripts in real-time
+const { transcribeWithGroq } = require("../../services/groqService");
+const { generateInterviewReport } = require("./report.service");
+const { getNextQuestion } = require("./stage.service");
 const Interview = require("../../models/Interview");
+const { isDatabaseError } = require("../../middleware/authentication");
 
-const clampScore = (n, min = 0, max = 10) => Math.min(max, Math.max(min, Number(n) || 0));
+const formatStoredReport = (doc) => {
+  if (!doc || !doc.evaluation) return null;
+  if (doc.evaluation.evaluationUnavailable) {
+    return {
+      unavailable: true,
+      message: doc.evaluation.unavailableReason || "AI evaluation was unavailable.",
+    };
+  }
+  const olq = doc.evaluation.olqScores || {};
+  return {
+    overallScore: doc.evaluation.overallScore,
+    communication: olq.communication,
+    reasoning: olq.reasoning,
+    leadership: olq.leadership,
+    socialAdaptability: olq.socialAdaptability,
+    effectiveIntelligence: olq.effectiveIntelligence,
+    initiative: olq.initiative,
+    responsibility: olq.responsibility,
+    courage: olq.courage,
+    selfConfidence: olq.selfConfidence,
+    strengths: doc.evaluation.strengths || [],
+    weaknesses: doc.evaluation.weaknesses || [],
+    contradictions: doc.evaluation.contradictionsSummary || [],
+    recommendationSummary: doc.evaluation.overallFeedback || "",
+    provider: doc.evaluation.provider || null,
+  };
+};
 
-const startInterview = async (req, res) => {
+const startInterview = async (req, res, next) => {
   try {
-    const { piq } = req.body;
-    console.log("PIQ Received. Starting interview session initialization...");
-
-    // Pass the active logged-in candidate ID context to link db models
-    const data = await interviewService.getFirstQuestion(piq, req.user?._id);
-
-    console.log("Interview session initiated successfully.");
-    res.json(data);
+    const { piq } = req.body || {};
+    const data = await interviewService.startInterviewSession(piq, req.user?._id);
+    res.status(201).json(data);
   } catch (error) {
-    console.error(error);
-    if (error.statusCode === 401) {
-      return res.status(401).json({ message: error.message || "Not authorized." });
+    if (isDatabaseError(error)) return next(error);
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ message: error.message });
     }
-    res.status(500).json({ message: "Failed to start interview" });
+    console.error("[Start Interview Error]:", error.message);
+    res.status(500).json({ message: "Failed to start interview." });
   }
 };
 
-const submitAnswer = async (req, res) => {
+const getActiveSession = async (req, res, next) => {
   try {
-    const { sessionId, answer } = req.body;
-    if (!answer || !answer.trim()) {
+    const activeDoc = await Interview.findOne({
+      user: req.user._id,
+      status: "ongoing",
+      $or: [{ expiresAt: { $gt: new Date() } }, { expiresAt: null }],
+    }).sort({ lastActivityAt: -1, updatedAt: -1 });
+
+    if (!activeDoc) {
+      return res.json({ hasActiveSession: false, session: null });
+    }
+
+    res.json({
+      hasActiveSession: true,
+      session: {
+        sessionId: activeDoc.sessionId,
+        status: activeDoc.status,
+        currentQuestion: activeDoc.currentQuestion,
+        stage: activeDoc.stage,
+        historyCount: (activeDoc.transcript || []).length,
+        startedAt: activeDoc.startedAt,
+        lastActivityAt: activeDoc.lastActivityAt,
+        responseMetrics: activeDoc.responseMetrics,
+        piqName: activeDoc.piqSnapshot?.name || "",
+      },
+    });
+  } catch (error) {
+    if (isDatabaseError(error)) return next(error);
+    console.error("[Get Active Session Error]:", error.message);
+    res.status(500).json({ message: "Failed to check active interview session." });
+  }
+};
+
+const getSessionState = async (req, res, next) => {
+  try {
+    const { sessionId } = req.params;
+    const doc = await interviewService.loadAuthorizedInterview(sessionId, req.user._id);
+
+    if (doc.status === "ongoing") {
+      interviewService.syncCacheFromDoc(doc);
+    }
+
+    res.json({
+      sessionId: doc.sessionId,
+      status: doc.status,
+      currentQuestion: doc.currentQuestion,
+      stage: doc.stage,
+      transcript: doc.transcript || [],
+      responseMetrics: doc.responseMetrics || {
+        averageAnswerLength: 0,
+        totalQuestionsAnswered: (doc.transcript || []).length,
+        totalInterviewDuration: doc.durationSeconds || 0,
+      },
+      contradictionNotes: (doc.contradictions || []).map((c) => ({
+        atQuestion: c.atQuestion || 0,
+        findings: c.finding || "",
+      })),
+      report: doc.status === "completed" ? formatStoredReport(doc) : null,
+      piq: doc.piqSnapshot || {},
+      startedAt: doc.startedAt,
+      lastActivityAt: doc.lastActivityAt,
+      completedAt: doc.completedAt || null,
+    });
+  } catch (error) {
+    if (isDatabaseError(error)) return next(error);
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
+    console.error("[Get Session State Error]:", error.message);
+    res.status(500).json({ message: "Failed to load interview session." });
+  }
+};
+
+const getInterviewHistoryList = async (req, res, next) => {
+  try {
+    const interviews = await Interview.find({ user: req.user._id })
+      .sort({ createdAt: -1 })
+      .select("-questionBank -piqSnapshot");
+
+    res.json({
+      interviews: interviews.map((inv) => ({
+        id: inv._id,
+        sessionId: inv.sessionId,
+        status: inv.status,
+        stage: inv.stage,
+        questionsAnswered: (inv.transcript || []).length,
+        durationSeconds: inv.durationSeconds || 0,
+        startedAt: inv.startedAt,
+        completedAt: inv.completedAt || null,
+        evaluation: inv.evaluation || null,
+      })),
+    });
+  } catch (error) {
+    if (isDatabaseError(error)) return next(error);
+    console.error("[Get Interview History List Error]:", error.message);
+    res.status(500).json({ message: "Failed to load interview history." });
+  }
+};
+
+const submitAnswer = async (req, res, next) => {
+  try {
+    const { sessionId, answer } = req.body || {};
+    if (!answer || typeof answer !== "string" || !answer.trim()) {
+      return res.status(400).json({ message: "Answer is required." });
+    }
+
+    const cleanAnswer = answer.trim();
+    const doc = await interviewService.loadAuthorizedInterview(sessionId, req.user._id);
+
+    if (doc.status !== "ongoing") {
       return res.status(400).json({
-        message: "Answer required",
-      });
-    }
-    const session = sessions.get(sessionId);
-
-    if (!session) {
-      return res.status(404).json({
-        message: "Session not found",
+        code: "SESSION_COMPLETED",
+        message: "This interview session is already completed.",
       });
     }
 
-    // Verify session ownership
-    if (session.userId && String(session.userId) !== String(req.user._id)) {
-      return res.status(403).json({ message: "Not authorized to access this session." });
-    }
+    const currentStage = doc.stage || "introduction";
+    const questionNumber = (doc.transcript || []).length + 1;
 
-    // Phase 2: Enhanced History Logging
-    const currentStage = session.stage;
-    const questionNumber = session.history.length + 1;
-    session.history.push({
-      question: session.currentQuestion,
-      answer,
+    doc.transcript.push({
+      question: doc.currentQuestion,
+      answer: cleanAnswer,
       stage: currentStage,
-      timestamp: Date.now(),
-      answerLength: answer.trim().length,
-      questionNumber
+      timestamp: new Date(),
+      answerLength: cleanAnswer.length,
+      questionNumber,
     });
 
-    // Write-back current transcript line natively to MongoDB if session is linked
-    if (session.dbInterviewId) {
-      try {
-        await Interview.findByIdAndUpdate(session.dbInterviewId, {
-          $push: {
-            transcript: {
-              question: session.currentQuestion,
-              answer: answer,
-              stage: currentStage,
-              timestamp: new Date(),
-              answerLength: answer.trim().length
-            }
-          }
-        });
-        console.log(`[Database] Real-time saved answer for question #${questionNumber} to MongoDB.`);
-      } catch (dbErr) {
-        console.error("[Database] Failed real-time answer sync to MongoDB:", dbErr.message);
-      }
-    }
+    const totalQuestions = doc.transcript.length;
+    const totalLength = doc.transcript.reduce((sum, h) => sum + (h.answerLength || 0), 0);
+    const startedMs = doc.startedAt ? new Date(doc.startedAt).getTime() : Date.now();
+    const elapsedSeconds = Math.max(0, Math.round((Date.now() - startedMs) / 1000));
 
-    // Phase 6: Future Analytics Foundation
-    const totalQuestions = session.history.length;
-    const totalLength = session.history.reduce((sum, h) => sum + (h.answerLength || 0), 0);
-    session.responseMetrics = session.responseMetrics || {
-      averageAnswerLength: 0,
-      totalQuestionsAnswered: 0,
-      totalInterviewDuration: 0
+    doc.responseMetrics = {
+      totalQuestionsAnswered: totalQuestions,
+      averageAnswerLength: totalQuestions > 0 ? Math.round(totalLength / totalQuestions) : 0,
+      totalInterviewDuration: elapsedSeconds,
     };
-    session.responseMetrics.totalQuestionsAnswered = totalQuestions;
-    session.responseMetrics.averageAnswerLength = totalQuestions > 0 ? Math.round(totalLength / totalQuestions) : 0;
-    session.responseMetrics.totalInterviewDuration = Math.round((Date.now() - session.createdAt) / 1000);
 
     let nextQuestion = null;
     let isDeepDive = false;
 
-    // Phase 3: PIQ-Aware Contradiction Analyzer
+    // Run background contradiction & deep-dive analysis every 2 answers
     if (totalQuestions > 0 && totalQuestions % 2 === 0) {
-      console.log(`[Contradiction Analyzer] Running background validation at question #${totalQuestions}...`);
-      try {
-        const analysis = await analyzeContradictionsAndGenerateQuestion(session);
-        if (analysis && analysis.deepDiveQuestion) {
-          nextQuestion = analysis.deepDiveQuestion;
-          isDeepDive = true;
-          console.log("[Contradiction Analyzer] Injected dynamic deep-dive:", nextQuestion);
-          if (analysis.findings) {
-            session.contradictionNotes.push({
-              atQuestion: totalQuestions,
-              findings: analysis.findings
-            });
-          }
-        }
-      } catch (analysisErr) {
-        console.error("[Contradiction Analyzer] Failed background run:", analysisErr.message);
-      }
-    }
-
-    // Fallback to standard blueprint path if no deep-dive question was injected
-    if (!nextQuestion) {
-      nextQuestion = getNextQuestion(session);
-    }
-
-    if (!nextQuestion) {
-      // Trigger update to completed state in DB if session is linked, unsetting expiresAt TTL field
-      if (session.dbInterviewId) {
-        try {
-          await Interview.findByIdAndUpdate(session.dbInterviewId, {
-            status: "completed",
-            completedAt: new Date(),
-            durationSeconds: Math.round((Date.now() - session.createdAt) / 1000),
-            $unset: { expiresAt: "" }
+      const analysis = await interviewService.analyzeContradictionsAndGenerateQuestion(
+        doc.piqSnapshot,
+        doc.transcript
+      );
+      if (analysis && analysis.deepDiveQuestion) {
+        nextQuestion = analysis.deepDiveQuestion;
+        isDeepDive = true;
+        doc.followUpQuestions.push(nextQuestion);
+        if (analysis.findings) {
+          doc.contradictions.push({
+            atQuestion: totalQuestions,
+            question: `Question Verification #${totalQuestions}`,
+            finding: analysis.findings,
+            severity: analysis.contradictionDetected ? "high" : "medium",
+            timestamp: new Date(),
           });
-          console.log("[Database] Marked interview as completed on natural run end and removed TTL.");
-        } catch (dbErr) {
-          console.error("[Database] Failed natural run end sync:", dbErr.message);
         }
       }
+    }
+
+    if (!nextQuestion) {
+      const stageState = {
+        stage: doc.stage,
+        stageIndex: doc.stageIndex ?? 0,
+        questionIndex: doc.questionIndex ?? 0,
+        questionBank: doc.questionBank || {},
+      };
+      nextQuestion = getNextQuestion(stageState);
+      doc.stage = stageState.stage;
+      doc.stageIndex = stageState.stageIndex;
+      doc.questionIndex = stageState.questionIndex;
+    }
+
+    const now = new Date();
+    doc.lastActivityAt = now;
+    doc.expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+
+    if (!nextQuestion) {
+      doc.currentQuestion = "Interview blueprint completed. Compile final report to conclude.";
+      await doc.save();
+      interviewService.syncCacheFromDoc(doc);
 
       return res.json({
         interviewCompleted: true,
-        responseMetrics: session.responseMetrics
+        responseMetrics: doc.responseMetrics,
+        historyCount: totalQuestions,
       });
     }
 
-    session.currentQuestion = nextQuestion;
-    session.askedQuestions.push(nextQuestion);
+    doc.currentQuestion = nextQuestion;
+    doc.askedQuestions.push(nextQuestion);
+    await doc.save();
+    interviewService.syncCacheFromDoc(doc);
 
     res.json({
       nextQuestion,
-      stage: isDeepDive ? "dynamic_deep_dive" : session.stage,
+      stage: isDeepDive ? "dynamic_deep_dive" : doc.stage,
       historyCount: totalQuestions,
-      responseMetrics: session.responseMetrics
+      responseMetrics: doc.responseMetrics,
     });
   } catch (error) {
-    console.error("Submit Answer Error:", error);
-    res.status(500).json({
-      message: "Failed to process answer",
-    });
+    if (isDatabaseError(error)) return next(error);
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
+    console.error("[Submit Answer Error]:", error.message);
+    res.status(500).json({ message: "Failed to process answer." });
   }
 };
 
-const getHistory = (req, res) => {
-  const { sessionId } = req.params;
-
-  const session = sessions.get(sessionId);
-
-  if (!session) {
-    return res.status(404).json({
-      message: "Session not found",
-    });
-  }
-
-  // Verify session ownership
-  if (session.userId && String(session.userId) !== String(req.user._id)) {
-    return res.status(403).json({ message: "Not authorized to access this session." });
-  }
-
-  res.json(session.history);
-};
-
-const endInterview = async (
-  req,
-  res
-) => {
+const getHistory = async (req, res, next) => {
   try {
-    const { sessionId } = req.body;
+    const { sessionId } = req.params;
+    const doc = await interviewService.loadAuthorizedInterview(sessionId, req.user._id);
+    res.json(doc.transcript || []);
+  } catch (error) {
+    if (isDatabaseError(error)) return next(error);
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
+    console.error("[Get History Error]:", error.message);
+    res.status(500).json({ message: "Failed to load interview transcript." });
+  }
+};
 
-    const session =
-      sessions.get(sessionId);
+const endInterview = async (req, res, next) => {
+  try {
+    const { sessionId } = req.body || {};
+    const doc = await interviewService.loadAuthorizedInterview(sessionId, req.user._id);
 
-    if (!session) {
-      return res.status(404).json({
-        message: "Session not found",
+    // Idempotent return if already completed with stored report
+    if (doc.status === "completed" && doc.evaluation) {
+      const storedReport = formatStoredReport(doc);
+      return res.json({
+        report: storedReport?.unavailable ? null : storedReport,
+        evaluationUnavailable: Boolean(storedReport?.unavailable),
+        message: storedReport?.unavailable ? storedReport.message : undefined,
+        responseMetrics: doc.responseMetrics,
+        contradictionNotes: (doc.contradictions || []).map((c) => ({
+          atQuestion: c.atQuestion || 0,
+          findings: c.finding || "",
+        })),
       });
     }
 
-    // Verify session ownership
-    if (session.userId && String(session.userId) !== String(req.user._id)) {
-      return res.status(403).json({ message: "Not authorized to access this session." });
+    const startedMs = doc.startedAt ? new Date(doc.startedAt).getTime() : Date.now();
+    const durationSeconds = Math.max(0, Math.round((Date.now() - startedMs) / 1000));
+    doc.durationSeconds = durationSeconds;
+    doc.completedAt = new Date();
+    doc.lastActivityAt = doc.completedAt;
+
+    if (doc.responseMetrics) {
+      doc.responseMetrics.totalInterviewDuration = durationSeconds;
     }
 
-    let report;
+    let report = null;
+    let evaluationUnavailable = false;
+    let unavailableMessage = "";
 
     try {
-      report =
-        await generateInterviewReport(
-          session.history
-        );
-    } catch (error) {
-      console.error(
-        "Report Generation Failed:",
-        error
-      );
-
-      report = `
-Interview Completed
-
-Questions Answered:
-${session.history.length}
-
-Gemini report unavailable due to API limits.
-`;
+      report = await generateInterviewReport(doc.transcript || []);
+      doc.evaluation = {
+        overallFeedback: report.recommendationSummary,
+        overallScore: report.overallScore,
+        evaluationUnavailable: false,
+        unavailableReason: "",
+        provider: report.provider || null,
+        strengths: report.strengths || [],
+        weaknesses: report.weaknesses || [],
+        contradictionsSummary: report.contradictions || [],
+        olqScores: {
+          communication: report.communication,
+          reasoning: report.reasoning,
+          leadership: report.leadership,
+          socialAdaptability: report.socialAdaptability,
+          effectiveIntelligence: report.effectiveIntelligence,
+          initiative: report.initiative,
+          responsibility: report.responsibility,
+          courage: report.courage,
+          selfConfidence: report.selfConfidence,
+        },
+      };
+    } catch (aiErr) {
+      evaluationUnavailable = true;
+      unavailableMessage =
+        aiErr.code === "EMPTY_TRANSCRIPT"
+          ? aiErr.message
+          : "AI evaluation is currently unavailable. Your interview transcript has been saved.";
+      doc.evaluation = {
+        overallFeedback: "",
+        overallScore: null,
+        evaluationUnavailable: true,
+        unavailableReason: unavailableMessage,
+        provider: null,
+        strengths: [],
+        weaknesses: [],
+        contradictionsSummary: [],
+        olqScores: {
+          communication: null,
+          reasoning: null,
+          leadership: null,
+          socialAdaptability: null,
+          effectiveIntelligence: null,
+          initiative: null,
+          responsibility: null,
+          courage: null,
+          selfConfidence: null,
+        },
+      };
     }
 
-    // Save/Update final report metrics & findings directly to MongoDB Interview document, unsetting expiresAt TTL
-    if (session.dbInterviewId) {
-      try {
-        const communicationVal = typeof report === "object" ? clampScore(report.communication) : 0;
-        const leadershipVal = typeof report === "object" ? clampScore(report.leadership) : 0;
-        const initiativeVal = typeof report === "object" ? clampScore(report.initiative) : 0;
-        const responsibilityVal = typeof report === "object" ? clampScore(report.responsibility) : 0;
-        const socialAdaptabilityVal = typeof report === "object" ? clampScore(report.socialAdaptability) : 0;
-        const selfConfidenceVal = typeof report === "object" ? clampScore(report.selfConfidence) : 0;
-        const effectiveIntelligenceVal = typeof report === "object" ? clampScore(report.effectiveIntelligence) : 0;
-        const reasoningVal = typeof report === "object" ? clampScore(report.reasoning) : 0;
-        const courageVal = typeof report === "object" ? clampScore(report.courage) : 0;
-
-        const contradictionsData = (session.contradictionNotes || []).map(note => ({
-          question: `Question Verification #${note.atQuestion}`,
-          finding: note.findings || "",
-          severity: "medium",
-          timestamp: new Date()
-        }));
-
-        await Interview.findByIdAndUpdate(session.dbInterviewId, {
-          status: "completed",
-          completedAt: new Date(),
-          durationSeconds: Math.round((Date.now() - session.createdAt) / 1000),
-          evaluation: {
-            overallFeedback: typeof report === "object" ? (report.recommendationSummary || "") : "Manual report generated",
-            overallScore: typeof report === "object" ? clampScore(report.overallScore, 0, 100) : 0, 
-            olqScores: {
-              communication: communicationVal,
-              reasoning: reasoningVal,
-              leadership: leadershipVal,
-              socialAdaptability: socialAdaptabilityVal,
-              effectiveIntelligence: effectiveIntelligenceVal,
-              initiative: initiativeVal,
-              responsibility: responsibilityVal,
-              courage: courageVal,
-              selfConfidence: selfConfidenceVal
-            }
-          },
-          contradictions: contradictionsData,
-          $unset: { expiresAt: "" }
-        });
-        console.log("[Database] Successfully committed final compiled Interview report details and cleared TTL index.");
-      } catch (dbErr) {
-        console.error("[Database] Failed final report database save:", dbErr.message);
-      }
-    }
-
-    // Extract metrics and notes before clearing memory
-    const responseMetrics = session.responseMetrics || {
-      averageAnswerLength: 0,
-      totalQuestionsAnswered: session.history.length,
-      totalInterviewDuration: Math.round((Date.now() - session.createdAt) / 1000)
-    };
-    const contradictionNotes = session.contradictionNotes || [];
+    // Save final report/evaluation state BEFORE marking session complete and removing TTL
+    doc.status = "completed";
+    doc.expiresAt = undefined;
+    await Interview.findByIdAndUpdate(doc._id, {
+      $set: {
+        status: "completed",
+        completedAt: doc.completedAt,
+        lastActivityAt: doc.lastActivityAt,
+        durationSeconds: doc.durationSeconds,
+        responseMetrics: doc.responseMetrics,
+        evaluation: doc.evaluation,
+      },
+      $unset: { expiresAt: "" },
+    });
 
     sessions.delete(sessionId);
-    console.log(
-      "Session deleted:",
-      sessionId
-    );
 
-    // Clamped payload values returned to client
-    const safeReport = typeof report === "object" ? {
-      ...report,
-      communication: clampScore(report.communication),
-      leadership: clampScore(report.leadership),
-      initiative: clampScore(report.initiative),
-      responsibility: clampScore(report.responsibility),
-      socialAdaptability: clampScore(report.socialAdaptability),
-      selfConfidence: clampScore(report.selfConfidence),
-      effectiveIntelligence: clampScore(report.effectiveIntelligence)
-    } : report;
+    const contradictionNotes = (doc.contradictions || []).map((c) => ({
+      atQuestion: c.atQuestion || 0,
+      findings: c.finding || "",
+    }));
 
-    res.json({
-      report: safeReport,
-      responseMetrics,
-      contradictionNotes
+    return res.json({
+      report,
+      evaluationUnavailable,
+      message: evaluationUnavailable ? unavailableMessage : undefined,
+      responseMetrics: doc.responseMetrics,
+      contradictionNotes,
     });
   } catch (error) {
-    console.error(error);
-
-    res.status(500).json({
-      message:
-        "Failed to generate report",
-    });
+    if (isDatabaseError(error)) return next(error);
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
+    console.error("[End Interview Error]:", error.message);
+    res.status(500).json({ message: "Failed to end interview and save report." });
   }
 };
-
 
 const transcribeAnswer = async (req, res) => {
   try {
     if (!req.file) {
-      return res.status(400).json({
-        message: "No audio file received.",
-      });
+      return res.status(400).json({ message: "No audio file received." });
     }
-
-    console.log(
-      `[Transcription] Received ${req.file.originalname}, ${req.file.size} bytes`
-    );
 
     const transcript = await transcribeWithGroq(
       req.file.buffer,
@@ -347,25 +420,24 @@ const transcribeAnswer = async (req, res) => {
       });
     }
 
-    console.log("[Transcription] Groq transcription successful.");
-
-    res.json({
-      transcript: transcript.trim(),
-    });
+    res.json({ transcript: transcript.trim() });
   } catch (error) {
-    console.error(
-      "[Transcription Controller Error]:",
-      error.message || error
-    );
-
-    res.status(500).json({
-      message: "Transcription failed.",
-    });
+    if (error.code === "GROQ_UNCONFIGURED") {
+      return res.status(503).json({
+        code: "TRANSCRIPTION_UNCONFIGURED",
+        message: "Audio transcription service is not configured.",
+      });
+    }
+    console.error("[Transcription Controller Error]:", error.message);
+    res.status(502).json({ message: "Audio transcription failed." });
   }
 };
 
 module.exports = {
   startInterview,
+  getActiveSession,
+  getSessionState,
+  getInterviewHistoryList,
   submitAnswer,
   getHistory,
   endInterview,

@@ -6,7 +6,11 @@ const oirAttemptSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
-      index: true
+      index: true,
+    },
+    submissionId: {
+      type: String,
+      trim: true,
     },
     score: { type: Number, required: true },
     maxScore: { type: Number, required: true },
@@ -18,8 +22,8 @@ const oirAttemptSchema = new mongoose.Schema(
     difficulty: { type: String, required: true },
     totalQuestions: { type: Number, required: true },
     categoryPerformance: {
-      type: mongoose.Schema.Types.Mixed, // Mixed to prevent strict casting issues
-      default: {}
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
     },
     answers: [
       {
@@ -29,13 +33,16 @@ const oirAttemptSchema = new mongoose.Schema(
         selectedAnswer: String,
         isCorrect: Boolean,
         explanation: String,
-        category: String
-      }
-    ]
+        category: String,
+      },
+    ],
   },
   {
-    timestamps: true
+    timestamps: true,
   }
 );
+
+oirAttemptSchema.index({ user: 1, submissionId: 1 }, { unique: true, sparse: true });
+oirAttemptSchema.index({ user: 1, createdAt: -1 });
 
 module.exports = mongoose.models.OIRAttempt || mongoose.model("OIRAttempt", oirAttemptSchema);

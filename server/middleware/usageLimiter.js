@@ -1,72 +1,139 @@
 const Interview = require("../models/Interview");
 const PPDTReport = require("../models/PPDTReport");
+const { isDatabaseError } = require("./authentication");
+
+const FREE_DAILY_INTERVIEW_LIMIT = 20;
+const FREE_DAILY_PPDT_LIMIT = 10;
+
+function isActivePaidSubscription(user) {
+  if (!user) return false;
+  const isPaidTier = user.subscription === "premium" || user.subscription === "pro";
+  if (!isPaidTier) return false;
+  if (!user.subscriptionExpiresAt) return true;
+  const expiry = new Date(user.subscriptionExpiresAt);
+  if (Number.isNaN(expiry.getTime())) return false;
+  return expiry.getTime() > Date.now();
+}
+
+function getEffectiveTier(user) {
+  return isActivePaidSubscription(user) ? user.subscription : "free";
+}
+
+function getStartOfUtcDay() {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0, 0));
+}
+
+async function countTodayInterviewAnswers(userId) {
+  const startOfDay = getStartOfUtcDay();
+  const interviews = await Interview.find({
+    user: userId,
+    updatedAt: { $gte: startOfDay },
+  }).select("transcript.timestamp");
+
+  let count = 0;
+  for (const inv of interviews) {
+    for (const item of inv.transcript || []) {
+      if (item.timestamp && new Date(item.timestamp) >= startOfDay) {
+        count += 1;
+      }
+    }
+  }
+  return count;
+}
+
+async function countTodayPpdtEvaluations(userId) {
+  const startOfDay = getStartOfUtcDay();
+  return PPDTReport.countDocuments({
+    user: userId,
+    createdAt: { $gte: startOfDay },
+  });
+}
+
+async function getDailyUsageSummary(user) {
+  const effectiveTier = getEffectiveTier(user);
+  const isPaidActive = effectiveTier !== "free";
+  const isExpiredPaid =
+    (user?.subscription === "premium" || user?.subscription === "pro") && !isPaidActive;
+
+  const [interviewUsed, ppdtUsed] = await Promise.all([
+    countTodayInterviewAnswers(user._id),
+    countTodayPpdtEvaluations(user._id),
+  ]);
+
+  return {
+    tier: effectiveTier,
+    configuredTier: user?.subscription || "free",
+    isPaidActive,
+    isExpiredPaid,
+    subscriptionExpiresAt: user?.subscriptionExpiresAt || null,
+    dailyUsage: {
+      interviewQuestionsUsed: interviewUsed,
+      interviewQuestionsLimit: isPaidActive ? null : FREE_DAILY_INTERVIEW_LIMIT,
+      ppdtEvaluationsUsed: ppdtUsed,
+      ppdtEvaluationsLimit: isPaidActive ? null : FREE_DAILY_PPDT_LIMIT,
+    },
+  };
+}
 
 const limitInterviewUsage = async (req, res, next) => {
   try {
-    // Standard bypass logic: skip limit checks for Pro or Premium accounts without changing route code
-    if (req.user && (req.user.subscription === "premium" || req.user.subscription === "pro")) {
+    if (!req.user?._id) {
+      return res.status(401).json({ message: "Authentication required." });
+    }
+
+    if (isActivePaidSubscription(req.user)) {
       return next();
     }
 
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-
-    // Scan DB count of AI-generated answers compiled by the candidate today
-    const interviews = await Interview.find({ user: req.user._id });
-    let dailyAICalls = 0;
-    
-    interviews.forEach((inv) => {
-      inv.transcript.forEach((item) => {
-        if (item.timestamp >= startOfToday) {
-          dailyAICalls++;
-        }
-      });
-    });
-
-    if (dailyAICalls >= 20) {
-      console.warn(`[Usage limit exceeded] Candidate ID: ${req.user._id} blocked from daily Interview AI call.`);
+    const dailyAICalls = await countTodayInterviewAnswers(req.user._id);
+    if (dailyAICalls >= FREE_DAILY_INTERVIEW_LIMIT) {
       return res.status(429).json({
-        message: "You have reached your limit of 20 Interview questions per day. Upgrade to Premium for unlimited access."
+        code: "INTERVIEW_DAILY_LIMIT",
+        message: `You have reached your daily limit of ${FREE_DAILY_INTERVIEW_LIMIT} Interview questions. Upgrade to Premium for unlimited access.`,
       });
     }
 
-    next();
+    return next();
   } catch (err) {
-    console.error("Interview usage validation failed:", err);
-    next();
+    if (isDatabaseError(err)) return next(err);
+    console.error("Interview usage validation failed:", err.message);
+    return res.status(500).json({ message: "Could not verify interview usage allowance." });
   }
 };
 
 const limitPPDTUsage = async (req, res, next) => {
   try {
-    if (req.user && (req.user.subscription === "premium" || req.user.subscription === "pro")) {
+    if (!req.user?._id) {
+      return res.status(401).json({ message: "Authentication required." });
+    }
+
+    if (isActivePaidSubscription(req.user)) {
       return next();
     }
 
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-
-    // Evaluate physical written scripts saved today in DB
-    const ppdtCount = await PPDTReport.countDocuments({
-      user: req.user._id,
-      createdAt: { $gte: startOfToday }
-    });
-
-    if (ppdtCount >= 10) {
-      console.warn(`[Usage limit exceeded] Candidate ID: ${req.user._id} blocked from daily PPDT evaluation.`);
+    const ppdtCount = await countTodayPpdtEvaluations(req.user._id);
+    if (ppdtCount >= FREE_DAILY_PPDT_LIMIT) {
       return res.status(429).json({
-        message: "You have reached your limit of 10 PPDT evaluations per day. Upgrade to Premium for unlimited access."
+        code: "PPDT_DAILY_LIMIT",
+        message: `You have reached your daily limit of ${FREE_DAILY_PPDT_LIMIT} PPDT evaluations. Upgrade to Premium for unlimited access.`,
       });
     }
 
-    next();
+    return next();
   } catch (err) {
-    console.error("PPDT usage validation failed:", err);
-    next();
+    if (isDatabaseError(err)) return next(err);
+    console.error("PPDT usage validation failed:", err.message);
+    return res.status(500).json({ message: "Could not verify PPDT usage allowance." });
   }
 };
 
 module.exports = {
+  FREE_DAILY_INTERVIEW_LIMIT,
+  FREE_DAILY_PPDT_LIMIT,
+  isActivePaidSubscription,
+  getEffectiveTier,
+  getDailyUsageSummary,
   limitInterviewUsage,
-  limitPPDTUsage
+  limitPPDTUsage,
 };

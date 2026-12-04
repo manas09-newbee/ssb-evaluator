@@ -13,8 +13,23 @@ export const startInterview = async (piq) => {
   return res.data;
 };
 
+export const getActiveInterviewSession = async () => {
+  const res = await axios.get(`${API}/active`, getHeaders());
+  return res.data;
+};
+
+export const getInterviewSession = async (sessionId) => {
+  const res = await axios.get(`${API}/session/${encodeURIComponent(sessionId)}`, getHeaders());
+  return res.data;
+};
+
+export const getInterviewHistoryList = async () => {
+  const res = await axios.get(`${API}/history`, getHeaders());
+  return res.data;
+};
+
 export const getHistory = async (sessionId) => {
-  const res = await axios.get(`${API}/history/${sessionId}`, getHeaders());
+  const res = await axios.get(`${API}/history/${encodeURIComponent(sessionId)}`, getHeaders());
   return res.data;
 };
 
@@ -30,20 +45,17 @@ export const endInterview = async (sessionId) => {
 
 export const transcribeAudio = async (audioBlob) => {
   const formData = new FormData();
+  const mime = audioBlob?.type || "audio/webm";
+  const ext = mime.includes("mp4")
+    ? "mp4"
+    : mime.includes("ogg")
+    ? "ogg"
+    : mime.includes("wav")
+    ? "wav"
+    : "webm";
 
-  formData.append("audio", audioBlob, "answer.webm");
+  formData.append("audio", audioBlob, `answer.${ext}`);
 
-  const res = await axios.post(
-    `${API}/transcribe`,
-    formData,
-    getHeaders()
-  );
-
-  return res.data;
-};
-
-
-export const logoutAndCleanup = async (userId) => {
-  const res = await axios.post(`${BASE_URL}/api/logout`, { userId }, getHeaders());
+  const res = await axios.post(`${API}/transcribe`, formData, getHeaders());
   return res.data;
 };

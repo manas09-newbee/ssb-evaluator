@@ -1,15 +1,17 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { startInterview } from "../services/interviewService";
-
-// Module-specific style import
-import "../styles/interview.css";
+import {
+  startInterview,
+  getActiveInterviewSession,
+} from "../services/interviewService";
 
 function PIQPage() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [activeSession, setActiveSession] = useState(null);
 
-  // Initialize form state from localStorage to persistent values
+  // Initialize form state from localStorage to persist candidate inputs
   const [piq, setPiq] = useState(() => {
     const saved = localStorage.getItem("ssb_piq_data");
     if (saved) {
@@ -19,7 +21,6 @@ function PIQPage() {
         console.error("Failed to parse saved PIQ from localStorage:", e);
       }
     }
-    // Deep SSB-aligned PIQ fields schema representing actual DIPR form fields
     return {
       selectionBoard: "",
       rollNo: "",
@@ -46,43 +47,80 @@ function PIQPage() {
       extracurricular: "",
       positionsOfResponsibility: "",
       attempts: "",
-      previousSsbDetails: ""
+      previousSsbDetails: "",
     };
   });
 
-  // Track any change in the PIQ inputs and store it directly to localStorage
   useEffect(() => {
     localStorage.setItem("ssb_piq_data", JSON.stringify(piq));
   }, [piq]);
 
+  // Check backend for an ongoing interview session so candidates can resume cleanly
+  useEffect(() => {
+    let cancelled = false;
+    const checkActive = async () => {
+      try {
+        const data = await getActiveInterviewSession();
+        if (!cancelled && data?.hasActiveSession && data.session) {
+          setActiveSession(data.session);
+          localStorage.setItem(
+            "olqinsight_active_interview_session",
+            data.session.sessionId
+          );
+        } else if (!cancelled) {
+          localStorage.removeItem("olqinsight_active_interview_session");
+        }
+      } catch (err) {
+        console.warn("Could not check active interview session:", err.message);
+      }
+    };
+    checkActive();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleResumeInterview = () => {
+    if (!activeSession?.sessionId) return;
+    localStorage.setItem("olqinsight_active_interview_session", activeSession.sessionId);
+    navigate(`/interview?sessionId=${encodeURIComponent(activeSession.sessionId)}`, {
+      state: {
+        sessionId: activeSession.sessionId,
+        question: activeSession.currentQuestion,
+        piq,
+      },
+    });
+  };
+
   const handleStartInterview = async () => {
+    setErrorMessage("");
     if (!piq.name.trim()) {
-      alert("Please enter your name to start.");
+      setErrorMessage("Please enter your candidate name before starting the interview.");
       return;
     }
 
     try {
       setLoading(true);
-      console.log("Submitting expanded PIQ and starting session creation:", piq);
       const data = await startInterview(piq);
-      
+
       if (data && data.sessionId) {
-        navigate(
-          "/interview",
-          {
-            state: {
-              sessionId: data.sessionId,
-              question: data.question,
-              piq
-            }
-          }
-        );
+        localStorage.setItem("olqinsight_active_interview_session", data.sessionId);
+        navigate(`/interview?sessionId=${encodeURIComponent(data.sessionId)}`, {
+          state: {
+            sessionId: data.sessionId,
+            question: data.question,
+            piq,
+          },
+        });
       } else {
         throw new Error("Invalid response from server during session initialization.");
       }
     } catch (error) {
       console.error("Error initiating interview session:", error);
-      alert("Could not start interview session. Check if your backend server is running and the Gemini API key is valid.");
+      setErrorMessage(
+        error.response?.data?.message ||
+          "Could not start interview session. Please check your connection and try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -92,34 +130,124 @@ function PIQPage() {
     <div className="layout-container">
       <div className="card card-dossier">
         <div className="card-dossier-inner">
-          
-          {/* Header block with institutional markings */}
-          <div className="card-header" style={{ borderBottom: "3px double var(--color-border-dark)" }}>
+          <div
+            className="card-header"
+            style={{ borderBottom: "3px double var(--color-border-dark)" }}
+          >
             <div>
-              <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", fontWeight: "bold" }}>DIPR FORM NO. 107-A (REVISED)</span>
-              <h1 className="card-title" style={{ marginTop: "var(--space-xs)" }}>Personal Information Questionnaire</h1>
+              <span
+                className="tech-text"
+                style={{ fontSize: "var(--font-size-xs)", fontWeight: "bold" }}
+              >
+                DIPR FORM NO. 107-A (REVISED)
+              </span>
+              <h1 className="card-title" style={{ marginTop: "var(--space-xs)" }}>
+                Personal Information Questionnaire
+              </h1>
               <h2 className="card-subtitle">Service Selection Board (SSB) Dossier Sheet</h2>
             </div>
             <span className="badge badge-danger">Strictly Confidential</span>
           </div>
 
           {loading ? (
-            <div className="card-body" style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}>
+            <div
+              className="card-body"
+              style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}
+            >
               <h2>Preparing Interview Session...</h2>
-              <p className="form-feedback" style={{ maxWidth: "600px", margin: "var(--space-md) auto", fontSize: "var(--font-size-md)" }}>
-                Analyzing your PIQ details using AI and compiling your personalized dynamic stage-based question bank.
+              <p
+                className="form-feedback"
+                style={{
+                  maxWidth: "600px",
+                  margin: "var(--space-md) auto",
+                  fontSize: "var(--font-size-md)",
+                }}
+              >
+                Analyzing your PIQ details using AI and compiling your personalized dynamic
+                stage-based question bank.
               </p>
-              <div className="tech-text" style={{ color: "var(--color-text-muted)" }}>Please wait. Do not refresh this page.</div>
+              <div className="tech-text" style={{ color: "var(--color-text-muted)" }}>
+                Please wait. Do not refresh this page.
+              </div>
             </div>
           ) : (
             <div className="card-body">
-              <div className="form-feedback" style={{ backgroundColor: "var(--color-bg-base)", borderLeft: "4px solid var(--color-primary)", padding: "var(--space-md)", marginBottom: "var(--space-xl)", lineHeight: "1.6" }}>
-                <strong>Candidate Instruction:</strong> This questionnaire constitutes the foundation of your upcoming dynamic interview. Fill in every parameter with precision. Stored fields are synchronized across dynamic assessment stages in real-time.
+              {activeSession && (
+                <div
+                  className="card card-interactive"
+                  style={{
+                    marginBottom: "var(--space-xl)",
+                    borderColor: "var(--color-primary)",
+                    backgroundColor: "var(--color-bg-base)",
+                  }}
+                >
+                  <div className="card-header card-header-accent">
+                    <h3 className="card-title" style={{ fontSize: "var(--font-size-md)" }}>
+                      Ongoing Interview Session Available
+                    </h3>
+                    <span className="badge badge-info">Resumable</span>
+                  </div>
+                  <div className="card-body">
+                    <p style={{ marginBottom: "var(--space-sm)" }}>
+                      Candidate: <strong>{activeSession.piqName || "Candidate"}</strong> | Stage:{" "}
+                      <span className="tech-text">{activeSession.stage}</span> | Answers Recorded:{" "}
+                      <strong>{activeSession.historyCount || 0}</strong>
+                      {activeSession.lastActivityAt
+                        ? ` | Last active: ${new Date(
+                            activeSession.lastActivityAt
+                          ).toLocaleString()}`
+                        : ""}
+                    </p>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={handleResumeInterview}
+                    >
+                      Resume Ongoing Interview
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {errorMessage && (
+                <div
+                  className="form-feedback"
+                  style={{
+                    backgroundColor: "var(--color-danger-bg)",
+                    color: "var(--color-danger)",
+                    borderLeft: "4px solid var(--color-danger)",
+                    padding: "var(--space-md)",
+                    marginBottom: "var(--space-lg)",
+                  }}
+                >
+                  {errorMessage}
+                </div>
+              )}
+
+              <div
+                className="form-feedback"
+                style={{
+                  backgroundColor: "var(--color-bg-base)",
+                  borderLeft: "4px solid var(--color-primary)",
+                  padding: "var(--space-md)",
+                  marginBottom: "var(--space-xl)",
+                  lineHeight: "1.6",
+                }}
+              >
+                <strong>Candidate Instruction:</strong> This questionnaire constitutes the
+                foundation of your upcoming dynamic interview. Fill in every parameter with
+                precision. Stored fields are synchronized across dynamic assessment stages in
+                real-time.
               </div>
 
               {/* SSB metadata segment */}
               <div className="card card-interactive" style={{ marginBottom: "var(--space-lg)" }}>
-                <h3 className="card-header card-header-accent card-title" style={{ fontSize: "var(--font-size-md)" }}>SSB Office & Entry Metadata</h3>
+                <h3
+                  className="card-header card-header-accent card-title"
+                  style={{ fontSize: "var(--font-size-md)" }}
+                >
+                  SSB Office & Entry Metadata
+                </h3>
                 <div className="card-body">
                   <div className="form-grid form-grid-3">
                     <div className="form-group">
@@ -180,11 +308,18 @@ function PIQPage() {
 
               {/* Section 1: Personal profile */}
               <div className="card card-interactive" style={{ marginBottom: "var(--space-lg)" }}>
-                <h3 className="card-header card-header-accent card-title" style={{ fontSize: "var(--font-size-md)" }}>Section 1: Personal & Residence Details</h3>
+                <h3
+                  className="card-header card-header-accent card-title"
+                  style={{ fontSize: "var(--font-size-md)" }}
+                >
+                  Section 1: Personal & Residence Details
+                </h3>
                 <div className="card-body">
                   <div className="form-grid form-grid-2">
                     <div className="form-group">
-                      <label className="form-label form-label-required">Candidate Name (BLOCK LETTERS)</label>
+                      <label className="form-label form-label-required">
+                        Candidate Name (BLOCK LETTERS)
+                      </label>
                       <input
                         className="form-control"
                         type="text"
@@ -205,7 +340,9 @@ function PIQPage() {
                     </div>
                   </div>
                   <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                    <label className="form-label">Place of Maximum Residence (District, State & Population)</label>
+                    <label className="form-label">
+                      Place of Maximum Residence (District, State & Population)
+                    </label>
                     <input
                       className="form-control"
                       type="text"
@@ -241,11 +378,18 @@ function PIQPage() {
 
               {/* Section 2: Family dynamics */}
               <div className="card card-interactive" style={{ marginBottom: "var(--space-lg)" }}>
-                <h3 className="card-header card-header-accent card-title" style={{ fontSize: "var(--font-size-md)" }}>Section 2: Family Background & Chores</h3>
+                <h3
+                  className="card-header card-header-accent card-title"
+                  style={{ fontSize: "var(--font-size-md)" }}
+                >
+                  Section 2: Family Background & Chores
+                </h3>
                 <div className="card-body">
                   <div className="form-grid form-grid-2">
                     <div className="form-group">
-                      <label className="form-label">Father's Profile (Education, Occupation & Income)</label>
+                      <label className="form-label">
+                        Father's Profile (Education, Occupation & Income)
+                      </label>
                       <input
                         className="form-control"
                         type="text"
@@ -255,7 +399,9 @@ function PIQPage() {
                       />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Mother's Profile (Education, Occupation & Income)</label>
+                      <label className="form-label">
+                        Mother's Profile (Education, Occupation & Income)
+                      </label>
                       <input
                         className="form-control"
                         type="text"
@@ -266,7 +412,9 @@ function PIQPage() {
                     </div>
                   </div>
                   <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                    <label className="form-label">Siblings Detail (Brothers/Sisters, Age, Status)</label>
+                    <label className="form-label">
+                      Siblings Detail (Brothers/Sisters, Age, Status)
+                    </label>
                     <input
                       className="form-control"
                       type="text"
@@ -280,10 +428,17 @@ function PIQPage() {
 
               {/* Section 3: Educational Records */}
               <div className="card card-interactive" style={{ marginBottom: "var(--space-lg)" }}>
-                <h3 className="card-header card-header-accent card-title" style={{ fontSize: "var(--font-size-md)" }}>Section 3: Academic History (Class 10th Onwards)</h3>
+                <h3
+                  className="card-header card-header-accent card-title"
+                  style={{ fontSize: "var(--font-size-md)" }}
+                >
+                  Section 3: Academic History (Class 10th Onwards)
+                </h3>
                 <div className="card-body">
                   <div className="form-group">
-                    <label className="form-label">Class 10th Details (School, Board, Year, Marks %, Medium)</label>
+                    <label className="form-label">
+                      Class 10th Details (School, Board, Year, Marks %, Medium)
+                    </label>
                     <textarea
                       className="form-control"
                       rows="2"
@@ -293,7 +448,9 @@ function PIQPage() {
                     />
                   </div>
                   <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                    <label className="form-label">Class 12th / +2 Details (School, Board, Year, Marks %, Medium)</label>
+                    <label className="form-label">
+                      Class 12th / +2 Details (School, Board, Year, Marks %, Medium)
+                    </label>
                     <textarea
                       className="form-control"
                       rows="2"
@@ -303,7 +460,9 @@ function PIQPage() {
                     />
                   </div>
                   <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                    <label className="form-label">Graduation/Post-Graduation Details (College, University, Year, % Marks)</label>
+                    <label className="form-label">
+                      Graduation/Post-Graduation Details (College, University, Year, % Marks)
+                    </label>
                     <textarea
                       className="form-control"
                       rows="2"
@@ -317,7 +476,12 @@ function PIQPage() {
 
               {/* Section 4: Activities & GTO elements */}
               <div className="card card-interactive" style={{ marginBottom: "var(--space-lg)" }}>
-                <h3 className="card-header card-header-accent card-title" style={{ fontSize: "var(--font-size-md)" }}>Section 4: Activities, Sports, Hobbies & Leadership</h3>
+                <h3
+                  className="card-header card-header-accent card-title"
+                  style={{ fontSize: "var(--font-size-md)" }}
+                >
+                  Section 4: Activities, Sports, Hobbies & Leadership
+                </h3>
                 <div className="card-body">
                   <div className="form-grid form-grid-2">
                     <div className="form-group">
@@ -342,7 +506,9 @@ function PIQPage() {
                     </div>
                   </div>
                   <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                    <label className="form-label">Games & Sports Played (Representation levels & achievements)</label>
+                    <label className="form-label">
+                      Games & Sports Played (Representation levels & achievements)
+                    </label>
                     <textarea
                       className="form-control"
                       rows="2"
@@ -380,7 +546,9 @@ function PIQPage() {
                       rows="2"
                       placeholder="e.g. Sports President of College Council, Camp Senior at NCC AIVSC 2025"
                       value={piq.positionsOfResponsibility || ""}
-                      onChange={(e) => setPiq({ ...piq, positionsOfResponsibility: e.target.value })}
+                      onChange={(e) =>
+                        setPiq({ ...piq, positionsOfResponsibility: e.target.value })
+                      }
                     />
                   </div>
                 </div>
@@ -388,7 +556,12 @@ function PIQPage() {
 
               {/* Section 5: Prior SSB attempts */}
               <div className="card card-interactive" style={{ marginBottom: "var(--space-lg)" }}>
-                <h3 className="card-header card-header-accent card-title" style={{ fontSize: "var(--font-size-md)" }}>Section 5: Previous SSB Attendance Details</h3>
+                <h3
+                  className="card-header card-header-accent card-title"
+                  style={{ fontSize: "var(--font-size-md)" }}
+                >
+                  Section 5: Previous SSB Attendance Details
+                </h3>
                 <div className="card-body">
                   <div className="form-group">
                     <label className="form-label">Number of Previous SSB Attempts</label>
@@ -401,7 +574,9 @@ function PIQPage() {
                     />
                   </div>
                   <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                    <label className="form-label">Details of Prior Selection Boards (SSB Board, Batch, date & result)</label>
+                    <label className="form-label">
+                      Details of Prior Selection Boards (SSB Board, Batch, date & result)
+                    </label>
                     <textarea
                       className="form-control"
                       rows="3"
@@ -413,8 +588,13 @@ function PIQPage() {
                 </div>
               </div>
 
-              <button className="btn btn-primary btn-lg" style={{ width: "100%", marginTop: "var(--space-xl)" }} onClick={handleStartInterview}>
-                Lock Dossier & Start Interview
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                style={{ width: "100%", marginTop: "var(--space-xl)" }}
+                onClick={handleStartInterview}
+              >
+                Lock Dossier & Start New Interview
               </button>
             </div>
           )}

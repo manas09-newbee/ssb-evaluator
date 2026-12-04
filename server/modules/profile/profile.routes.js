@@ -1,11 +1,15 @@
 const express = require("express");
 const router = express.Router();
-const { getProfileDetails } = require("./profile.controller");
+const {
+  getProfileDetails,
+  updateProfileDetails,
+} = require("./profile.controller");
 const { protect } = require("../../middleware/authentication");
+const { authRouteLimiter } = require("../../middleware/rateLimiter");
 
-// Enforce JWT authentication on the profile endpoint
-router.use(protect); 
+router.use(protect, authRouteLimiter);
 
 router.get("/details", getProfileDetails);
+router.put("/details", updateProfileDetails);
 
-module.exports = router; // Default export of the router function
+module.exports = router;

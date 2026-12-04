@@ -1,49 +1,36 @@
-const { GoogleGenAI } = require("@google/genai");
+const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
-
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash",
-});
-
-/**
- * Defensive utility to extract JSON objects from the text,
- * stripping XML-style reasoning blocks (<think>...</think>) if present.
- */
-const parseCleanJSON = (text) => {
-  // Strip XML-style thinking/reasoning blocks if present
-  const stripped = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-  const cleaned = stripped
-    .replace(/```json/g, "")
-    .replace(/```/g, "")
-    .trim();
-  try {
-    return JSON.parse(cleaned);
-  } catch (err) {
-    const jsonRegex = /\{[\s\S]*\}/;
-    const match = cleaned.match(jsonRegex);
-    if (match) {
-      return JSON.parse(match[0]);
-    }
-    throw err;
-  }
-};
+const { interviewReportSchema } = require("../../services/aiSchemas");
 
 const generateInterviewReport = async (history) => {
+  if (!Array.isArray(history) || history.length === 0) {
+    const err = new Error("Cannot generate an evaluation report for an interview with no answers.");
+    err.code = "EMPTY_TRANSCRIPT";
+    err.statusCode = 400;
+    throw err;
+  }
+
   const prompt = `
-You are an expert SSB Assessor.
+You are an expert SSB Assessor (Interviewing Officer).
 
-Analyze the candidate's interview transcript and evaluate their performance.
+Analyze the candidate's interview transcript and evaluate their Officer Like Qualities (OLQs) honestly and strictly based on their actual responses.
 
-Evaluate the following parameters, scoring each out of 10:
-1. communication
-2. leadership
-3. initiative
-4. responsibility
-5. socialAdaptability
-6. selfConfidence
-7. effectiveIntelligence
-
-Identify clear strengths, weaknesses, and any contradictions found. Combine findings into a recommendation summary.
+Evaluate:
+- overallScore: overall interview rating out of 100 (integer 0-100)
+- Individual OLQ scores out of 10 (0-10):
+  1. communication
+  2. reasoning
+  3. leadership
+  4. socialAdaptability
+  5. effectiveIntelligence
+  6. initiative
+  7. responsibility
+  8. courage
+  9. selfConfidence
+- strengths: list of specific demonstrated strengths
+- weaknesses: list of specific weaknesses or gaps observed
+- contradictions: list of any contradictions or inconsistencies found (empty array if none)
+- recommendationSummary: concise, honest assessor summary and actionable advice
 
 Interview History:
 ${JSON.stringify(history)}
@@ -52,13 +39,16 @@ Return ONLY a valid JSON object. No conversational filler, no code blocks, no ma
 
 Expected JSON Structure:
 {
+  "overallScore": 0,
   "communication": 0,
+  "reasoning": 0,
   "leadership": 0,
+  "socialAdaptability": 0,
+  "effectiveIntelligence": 0,
   "initiative": 0,
   "responsibility": 0,
-  "socialAdaptability": 0,
+  "courage": 0,
   "selfConfidence": 0,
-  "effectiveIntelligence": 0,
   "strengths": ["string"],
   "weaknesses": ["string"],
   "contradictions": ["string"],
@@ -66,35 +56,18 @@ Expected JSON Structure:
 }
 `;
 
-  try {
-    const text = await callWithFallback(
-      async () => {
-        const result = await ai.models.generateContent({
-          model: "gemini-3-flash-preview",
-          contents: prompt,
-        });
-        return result.text;
-      },
-      prompt
-    );
+  const { data, provider } = await callWithFallback({
+    geminiCall: () => generateWithGemini(prompt),
+    prompt,
+    timeoutMs: 30000,
+    schema: interviewReportSchema,
+    returnMetadata: true,
+  });
 
-    return parseCleanJSON(text);
-  } catch (err) {
-    console.error("JSON parsing error on report, loading fallback structured container:", err);
-    return {
-      communication: 6,
-      leadership: 5,
-      initiative: 5,
-      responsibility: 5,
-      socialAdaptability: 6,
-      selfConfidence: 5,
-      effectiveIntelligence: 5,
-      strengths: ["Spoke clearly during introductory phases"],
-      weaknesses: ["Provide more analytical structure during situational questions"],
-      contradictions: ["Refer to the raw history logs"],
-      recommendationSummary: err.message || "Manual report generated due to service limits."
-    };
-  }
+  return {
+    ...data,
+    provider,
+  };
 };
 
 module.exports = {

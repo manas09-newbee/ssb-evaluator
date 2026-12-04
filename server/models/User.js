@@ -17,23 +17,23 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
       match: [
-        /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
         "Please provide a valid email address"
       ]
     },
     password: {
       type: String,
-      // Conditionally required: Only enforced for traditional manual email/password signups
+      // Conditionally required: Only enforced for local or linked local+google accounts
       required: function() {
-        return this.authProvider === "local";
+        return this.authProvider === "local" || this.authProvider === "both";
       },
       minlength: [8, "Password must be at least 8 characters long"],
-      select: false 
+      select: false
     },
     authProvider: {
       type: String,
       enum: {
-        values: ["local", "google"],
+        values: ["local", "google", "both"],
         message: "{VALUE} is not a valid auth provider"
       },
       default: "local"
@@ -47,6 +47,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: null
     },
+    tokenVersion: {
+      type: Number,
+      default: 0
+    },
     credits: {
       type: Number,
       default: 100 // Default registration balance
@@ -59,7 +63,7 @@ const userSchema = new mongoose.Schema(
     activePiq: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "PIQ",
-      default: null 
+      default: null
     },
     subscription: {
       type: String,
@@ -72,7 +76,7 @@ const userSchema = new mongoose.Schema(
     },
     isActive: {
       type: Boolean,
-      default: true 
+      default: true
     },
     lastLogin: {
       type: Date,
@@ -87,18 +91,15 @@ const userSchema = new mongoose.Schema(
 // Hash local credentials before saving to MongoDB
 // Promises-based definition required for Mongoose v9+ compatibility
 userSchema.pre("save", async function() {
-  console.log(`[User Pre-Save] isNew: ${this.isNew}, isModified('password'): ${this.isModified("password")}`);
-  
-  // Safe validation: Only run bcrypt if password field is actually present in the document
   if (this.password && (this.isNew || this.isModified("password"))) {
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
-    console.log("[User Pre-Save] Password successfully hashed.");
   }
 });
 
 // Method to verify local password credentials
 userSchema.methods.matchPassword = async function(enteredPassword) {
+  if (!this.password) return false;
   return await bcrypt.compare(enteredPassword, this.password);
 };
 

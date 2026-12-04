@@ -1,79 +1,113 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import Header from "../../../components/common/Header";
+import { useAuth } from "../../../context/useAuth";
 import "../styles/profile.css";
 
+const BASE_URL = import.meta.env.VITE_API_URL || "";
+
 function ProfilePage() {
+  const { restoreSession } = useAuth();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const BASE_URL = import.meta.env.VITE_API_URL || "";
+  const [editing, setEditing] = useState(false);
+  const [editName, setEditName] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
 
   useEffect(() => {
-    const fetchProfileData = async () => {
-      try {
-        const token = localStorage.getItem("olqinsight_token");
-
-        const res = await axios.get(`${BASE_URL}/api/profile/details`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
+    let active = true;
+    const token = localStorage.getItem("olqinsight_token");
+    axios
+      .get(`${BASE_URL}/api/profile/details`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => {
+        if (!active) return;
         setProfile(res.data);
-      } catch (err) {
-        console.error("Failed to load student profile details:", err);
+        setEditName(res.data?.user?.name || "");
+        setError("");
+      })
+      .catch((err) => {
+        if (!active) return;
+        console.error("Failed to load candidate profile details:", err);
         setError(
-          "Failed to retrieve student profile. Please verify your connection."
+          err.response?.data?.message ||
+            "Failed to retrieve candidate profile. Please verify your connection."
         );
-      } finally {
-        setLoading(false);
-      }
-    };
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-    fetchProfileData();
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const handleSaveProfile = async (e) => {
+    e.preventDefault();
+    setSaveMessage("");
+    const trimmed = editName.trim();
+    if (trimmed.length < 2) {
+      setSaveMessage("Name must be at least 2 characters.");
+      return;
+    }
+
+    try {
+      setSaving(true);
+      const token = localStorage.getItem("olqinsight_token");
+      const res = await axios.put(
+        `${BASE_URL}/api/profile/details`,
+        { name: trimmed },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      setProfile((prev) =>
+        prev
+          ? {
+              ...prev,
+              user: {
+                ...prev.user,
+                name: res.data.user.name,
+              },
+            }
+          : prev
+      );
+      setEditing(false);
+      setSaveMessage("Profile updated.");
+      await restoreSession();
+    } catch (err) {
+      setSaveMessage(err.response?.data?.message || "Failed to update profile.");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const getInitials = (name) => {
     if (!name) return "U";
-
-    const parts = name.trim().split(" ");
-
-    if (parts.length === 1) {
-      return parts[0].charAt(0).toUpperCase();
-    }
-
-    return (
-      parts[0].charAt(0) +
-      parts[parts.length - 1].charAt(0)
-    ).toUpperCase();
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
   };
 
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";
-
     const date = new Date(dateString);
-
-    const options = {
+    return date.toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",
       year: "numeric",
-    };
-
-    return date.toLocaleDateString("en-GB", options);
+    });
   };
 
   if (loading) {
     return (
       <div className="profile-state layout-container">
         <div className="profile-state-content">
-          <h2 className="profile-state-title">
-            Querying SSB Dossier Storage...
-          </h2>
-
+          <h2 className="profile-state-title">Querying SSB Dossier Storage...</h2>
           <p className="form-feedback">
-            Compiling your performance trends and credit ledger. Please wait.
+            Compiling your performance trends and activity ledger. Please wait.
           </p>
         </div>
       </div>
@@ -84,105 +118,119 @@ function ProfilePage() {
     return (
       <div className="profile-state layout-container">
         <Header />
-
         <div className="profile-error-card card">
-          <h2 className="profile-state-title">
-            Access Error
-          </h2>
-
+          <h2 className="profile-state-title">Access Error</h2>
           <p className="form-feedback">
-            {error || "Could not retrieve student credentials."}
+            {error || "Could not retrieve candidate credentials."}
           </p>
         </div>
       </div>
     );
   }
 
-  const { user, totalTests, streak, testHistory } = profile;
+  const { user, subscriptionSummary, totalTests, streak, testHistory } = profile;
+  const dailyUsage = subscriptionSummary?.dailyUsage || {};
+  const isPaid = Boolean(subscriptionSummary?.isPaidActive);
 
   return (
     <div className="layout-container profile-page">
       <Header />
 
       <main className="profile-main">
-
-        {/* Page Introduction */}
-        {/* <section className="profile-page-intro">
-          <p className="profile-page-eyebrow">
-            Profile
-          </p>
-
-          <h1 className="profile-page-title">
-            Candidate Profile
-          </h1>
-
-          <p className="profile-page-description">
-            Your details and preparation activity at a glance.
-          </p>
-        </section> */}
-
         {/* Candidate Information */}
         <section className="profile-dossier">
           <div className="profile-dossier-body">
-
             <div className="profile-avatar-wrapper">
               {user.avatarUrl ? (
-                <img
-                  src={user.avatarUrl}
-                  alt={user.name}
-                  className="profile-avatar"
-                />
+                <img src={user.avatarUrl} alt={user.name} className="profile-avatar" />
               ) : (
-                <div className="profile-avatar-placeholder">
-                  {getInitials(user.name)}
-                </div>
+                <div className="profile-avatar-placeholder">{getInitials(user.name)}</div>
               )}
             </div>
 
             <div className="profile-identity">
-              <div className="profile-field">
-                <strong className="profile-name">
-                  {user.name}
-                </strong>
-              </div>
-
-              <div className="profile-field">
-                <span className="profile-email">
-                  {user.email}
-                </span>
-              </div>
+              {!editing ? (
+                <>
+                  <div className="profile-field">
+                    <strong className="profile-name">{user.name}</strong>
+                  </div>
+                  <div className="profile-field">
+                    <span className="profile-email">{user.email}</span>
+                  </div>
+                </>
+              ) : (
+                <form
+                  onSubmit={handleSaveProfile}
+                  style={{ display: "flex", gap: "var(--space-xs)", flexWrap: "wrap" }}
+                >
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    placeholder="Candidate Name"
+                    maxLength={80}
+                    required
+                  />
+                  <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
+                    {saving ? "Saving..." : "Save"}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => {
+                      setEditing(false);
+                      setEditName(user.name || "");
+                      setSaveMessage("");
+                    }}
+                    disabled={saving}
+                  >
+                    Cancel
+                  </button>
+                </form>
+              )}
+              {saveMessage && (
+                <div
+                  className="tech-text"
+                  style={{ marginTop: "var(--space-xs)", fontSize: "var(--font-size-xs)" }}
+                >
+                  {saveMessage}
+                </div>
+              )}
             </div>
 
-            <button
-              type="button"
-              className="profile-edit-button"
-              onClick={() => {}}
-            >
-              <svg
-                className="profile-edit-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            {!editing && (
+              <button
+                type="button"
+                className="profile-edit-button"
+                onClick={() => {
+                  setEditName(user.name || "");
+                  setSaveMessage("");
+                  setEditing(true);
+                }}
               >
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-
-              Edit Profile
-            </button>
-
+                <svg
+                  className="profile-edit-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                Edit Profile
+              </button>
+            )}
           </div>
         </section>
 
         {/* Progress Metrics */}
         <section className="form-grid form-grid-3 profile-metrics">
-
           {/* Tests Attempted */}
           <div className="card profile-metric">
             <div className="card-body">
-
               <span className="profile-metric-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
@@ -198,25 +246,15 @@ function ProfilePage() {
                 </svg>
               </span>
 
-              <span className="profile-metric-label">
-                Tests Attempted
-              </span>
-
-              <h2 className="profile-metric-value">
-                {totalTests}
-              </h2>
-
-              <span className="profile-metric-description">
-                All modules combined
-              </span>
-
+              <span className="profile-metric-label">Tests Attempted</span>
+              <h2 className="profile-metric-value">{totalTests}</h2>
+              <span className="profile-metric-description">All modules combined</span>
             </div>
           </div>
 
-          {/* Credits */}
+          {/* Subscription & Daily Allowance */}
           <div className="card profile-metric">
             <div className="card-body">
-
               <span className="profile-metric-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
@@ -231,25 +269,27 @@ function ProfilePage() {
                 </svg>
               </span>
 
-              <span className="profile-metric-label">
-                Credits Remaining
-              </span>
-
-              <h2 className="profile-metric-value accent">
-                {user.credits ?? 0}
+              <span className="profile-metric-label">Plan &amp; Daily Usage</span>
+              <h2 className="profile-metric-value accent" style={{ textTransform: "capitalize" }}>
+                {subscriptionSummary?.tier || "free"}
               </h2>
-
               <span className="profile-metric-description">
-                Active run allowance
+                {isPaid
+                  ? subscriptionSummary.subscriptionExpiresAt
+                    ? `Active until ${formatDate(subscriptionSummary.subscriptionExpiresAt)}`
+                    : "Unlimited Interview & PPDT runs"
+                  : `Interview: ${dailyUsage.interviewQuestionsUsed ?? 0}/${
+                      dailyUsage.interviewQuestionsLimit ?? 20
+                    } | PPDT: ${dailyUsage.ppdtEvaluationsUsed ?? 0}/${
+                      dailyUsage.ppdtEvaluationsLimit ?? 10
+                    } today`}
               </span>
-
             </div>
           </div>
 
           {/* Current Streak */}
           <div className="card profile-metric">
             <div className="card-body">
-
               <span className="profile-metric-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
@@ -270,28 +310,18 @@ function ProfilePage() {
                 </svg>
               </span>
 
-              <span className="profile-metric-label">
-                Current Streak
-              </span>
-
+              <span className="profile-metric-label">Current Streak</span>
               <h2 className="profile-metric-value success">
                 {streak} {streak === 1 ? "Day" : "Days"}
               </h2>
-
-              <span className="profile-metric-description">
-                Consecutive activity streak
-              </span>
-
+              <span className="profile-metric-description">Consecutive activity streak</span>
             </div>
           </div>
-
         </section>
 
         {/* Test History */}
         <section className="profile-history">
-
           <div className="profile-history-header">
-
             <div className="profile-history-heading">
               <svg
                 className="profile-history-icon"
@@ -306,22 +336,14 @@ function ProfilePage() {
                 <path d="M9 12h6" />
                 <path d="M9 16h6" />
               </svg>
-
-              <h2 className="profile-history-title">
-                Test History
-              </h2>
+              <h2 className="profile-history-title">Test History</h2>
             </div>
 
-            <p className="profile-history-subtitle">
-              Your recent activity across all modules
-            </p>
-
+            <p className="profile-history-subtitle">Your recent activity across all modules</p>
           </div>
 
           <div className="profile-history-table-wrapper">
-
             <table className="profile-history-table">
-
               <thead>
                 <tr>
                   <th>Test</th>
@@ -333,38 +355,19 @@ function ProfilePage() {
 
               <tbody>
                 {testHistory.map((row, idx) => (
-                  <tr
-                    key={idx}
-                    className="table-row-hover"
-                  >
-                    <td className="profile-history-test">
-                      {row.test}
-                    </td>
-
-                    <td className="profile-history-attempts">
-                      {row.attempts}
-                    </td>
-
-                    <td>
-                      {row.lastAttempt
-                        ? formatDate(row.lastAttempt)
-                        : "Never Attempted"}
-                    </td>
-
+                  <tr key={idx} className="table-row-hover">
+                    <td className="profile-history-test">{row.test}</td>
+                    <td className="profile-history-attempts">{row.attempts}</td>
+                    <td>{row.lastAttempt ? formatDate(row.lastAttempt) : "Never Attempted"}</td>
                     <td className="profile-history-score">
-                      <span className="badge badge-outline badge-info">
-                        {row.score}
-                      </span>
+                      <span className="badge badge-outline badge-info">{row.score}</span>
                     </td>
                   </tr>
                 ))}
               </tbody>
-
             </table>
-
           </div>
         </section>
-
       </main>
     </div>
   );

@@ -1,52 +1,66 @@
 const mongoose = require("mongoose");
 
-// Require the models to compile and register schemas on application startup
-const User = require("../models/User");
-const PIQ = require("../models/PIQ");
-const Interview = require("../models/Interview");
-const PPDTReport = require("../models/PPDTReport");
-const OIRAttempt = require("../models/OIRAttempt"); // Initialize OIR tracking collection
+// Register schemas on startup without destructive index dropping/rebuilding
+require("../models/User");
+require("../models/PIQ");
+require("../models/Interview");
+require("../models/PPDTReport");
+require("../models/OIRAttempt");
 
-mongoose.set("bufferCommands", false); // CRITICAL: fail fast, don't hang
+mongoose.set("bufferCommands", false);
+
+let lastConnectionError = null;
+
+const READY_STATE_LABELS = {
+  0: "disconnected",
+  1: "connected",
+  2: "connecting",
+  3: "disconnecting",
+};
+
+const getDatabaseStatus = () => {
+  const readyState = mongoose.connection.readyState;
+  return {
+    connected: readyState === 1,
+    readyState,
+    state: READY_STATE_LABELS[readyState] || "unknown",
+    configured: Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim()),
+    lastError: lastConnectionError,
+  };
+};
 
 const connectDB = async () => {
+  const uri = process.env.MONGODB_URI && process.env.MONGODB_URI.trim();
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (!uri) {
+    const msg = "MONGODB_URI environment variable is not set.";
+    lastConnectionError = msg;
+    if (isProduction) {
+      throw new Error(`[Database] ${msg} MongoDB is required in production.`);
+    }
+    console.warn(`[Database] ${msg} Running in degraded mode for non-production.`);
+    return false;
+  }
+
   try {
-    if (!process.env.MONGODB_URI) {
-      console.warn("MongoDB not connected (MONGODB_URI not set) — some features may not work");
-      return;
-    }
-
-    console.log("Connecting to MongoDB...");
-
-    // Connect using your existing MONGODB_URI environment variable
-    await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 3000
+    console.log("[Database] Connecting to MongoDB...");
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: isProduction ? 10000 : 4000,
     });
-
+    lastConnectionError = null;
     console.log("✅ MongoDB Connected");
-
-    // Clean up any old corrupted Google ID indexes before rebuilding constraints
-    try {
-      await User.collection.dropIndex("googleId_1");
-      console.log("✅ Cleaned up old duplicate Google index successfully.");
-    } catch (e) {
-      // Ignore if index doesn't exist yet
-    }
-
-    // Force-sync indexes. This is highly recommended on Atlas Free Tiers
-    // to build the TTL and sparse unique indexes before traffic starts.
-    await Promise.all([
-      User.createIndexes(),
-      PIQ.createIndexes(),
-      Interview.createIndexes(),
-      PPDTReport.createIndexes(),
-      OIRAttempt.createIndexes() // Establish TTL configuration dynamically on startup
-    ]);
-
-    console.log("✅ Database Indexes Synchronized (TTL, Unique Sparse OAuth)");
+    return true;
   } catch (err) {
-    console.warn("MongoDB not connected — some features may not work:", err.message);
+    lastConnectionError = err.message;
+    console.error("❌ MongoDB Connection Failed:", err.message);
+    if (isProduction) {
+      throw err;
+    }
+    console.warn("[Database] Continuing in non-production without active MongoDB connection.");
+    return false;
   }
 };
 
 module.exports = connectDB;
+module.exports.getDatabaseStatus = getDatabaseStatus;

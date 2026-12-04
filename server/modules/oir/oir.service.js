@@ -3,18 +3,31 @@ const path = require("path");
 const crypto = require("crypto");
 
 const oirDataDir = path.join(__dirname, "../../data/oir");
+const VALID_DIFFICULTIES = new Set(["all", "easy", "medium", "hard"]);
+const VALID_QUESTION_COUNTS = new Set([25, 50, 75, 100]);
 
-// Safely generate folder directory if missing
 if (!fs.existsSync(oirDataDir)) {
   fs.mkdirSync(oirDataDir, { recursive: true });
 }
 
-/**
- * Dynamically parse and pool questions from all JSON files in the directory
- */
+const hashQuestionId = (q) => {
+  const diff = String(q?.difficulty || "").trim().toLowerCase();
+  const text = String(q?.question || "").trim();
+  return crypto.createHash("sha256").update(`${diff}::${text}`).digest("hex");
+};
+
+function shuffleArray(items) {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 const loadAllQuestions = () => {
   try {
-    const files = fs.readdirSync(oirDataDir);
+    const files = fs.readdirSync(oirDataDir).sort();
     let allQuestions = [];
 
     files.forEach((file) => {
@@ -34,73 +47,88 @@ const loadAllQuestions = () => {
 
     return allQuestions;
   } catch (err) {
-    console.error("[Question Loader] Service directory parsing crash:", err);
+    console.error("[Question Loader] Service directory parsing error:", err.message);
     return [];
   }
 };
 
-/**
- * Look up authentic question keys and scoring marks on the backend via question hash
- */
-const getQuestionById = (id) => {
+const getQuestionLookupMap = () => {
+  const map = new Map();
   const allQuestions = loadAllQuestions();
-  return allQuestions.find((q) => {
-    const generatedId = crypto.createHash("sha256").update(q.question).digest("hex");
-    return generatedId === id;
-  });
+  for (const q of allQuestions) {
+    const id = hashQuestionId(q);
+    if (!map.has(id)) {
+      map.set(id, q);
+    }
+  }
+  return map;
 };
 
-/**
- * Filters and shuffles questions according to parameters.
- * Automatically loops and shuffles questions if the pool is smaller than the requested limit.
- */
-const getTestQuestions = (difficulty, limit) => {
+const getQuestionById = (id) => {
+  return getQuestionLookupMap().get(id);
+};
+
+const getTestQuestions = (difficulty = "all", limit = 25) => {
+  const normalizedDifficulty = String(difficulty || "all").trim().toLowerCase();
+  if (!VALID_DIFFICULTIES.has(normalizedDifficulty)) {
+    const err = new Error(
+      `Invalid difficulty '${difficulty}'. Expected one of: all, easy, medium, hard.`
+    );
+    err.statusCode = 400;
+    err.code = "INVALID_DIFFICULTY";
+    throw err;
+  }
+
+  const targetCount = Number(limit);
+  if (!Number.isInteger(targetCount) || !VALID_QUESTION_COUNTS.has(targetCount)) {
+    const err = new Error(
+      `Invalid question count '${limit}'. Supported counts are 25, 50, 75, or 100.`
+    );
+    err.statusCode = 400;
+    err.code = "INVALID_QUESTION_COUNT";
+    throw err;
+  }
+
   const allQuestions = loadAllQuestions();
-  
   let filtered = allQuestions;
-  if (difficulty && difficulty.toLowerCase() !== "all") {
+  if (normalizedDifficulty !== "all") {
     filtered = allQuestions.filter(
-      (q) => q.difficulty.toLowerCase() === difficulty.toLowerCase()
+      (q) => String(q.difficulty || "").toLowerCase() === normalizedDifficulty
     );
   }
 
-  // Safety fallback if no questions are found
-  if (filtered.length === 0) {
-    return [];
+  // Deduplicate cleanly by normalized question text so no question repeats inside a single test
+  const uniqueByQuestionText = new Map();
+  for (const q of filtered) {
+    const textKey = String(q.question || "").trim().toLowerCase();
+    if (!uniqueByQuestionText.has(textKey)) {
+      uniqueByQuestionText.set(textKey, { ...q, id: hashQuestionId(q) });
+    }
   }
 
-  // Shuffle the initial list
-  let shuffled = filtered.sort(() => 0.5 - Math.random());
-
-  const targetCount = Number(limit) || 25;
-  let result = [];
-
-  // Loop and pad questions if the pool is smaller than the requested limit
-  while (result.length < targetCount) {
-    // Clone each object to prevent React state component reference sharing
-    const clonedPool = shuffled.map((q) => ({ ...q }));
-    result = result.concat(clonedPool);
+  const uniquePool = Array.from(uniqueByQuestionText.values());
+  if (uniquePool.length === 0) {
+    const err = new Error(`No questions available for difficulty '${normalizedDifficulty}'.`);
+    err.statusCode = 404;
+    err.code = "NO_QUESTIONS_FOUND";
+    throw err;
   }
 
-  // Slice exactly the requested count (25, 50, 75, 100)
-  result = result.slice(0, targetCount);
+  // Never silently duplicate questions; cap cleanly at available unique pool size
+  const selected = shuffleArray(uniquePool).slice(0, Math.min(targetCount, uniquePool.length));
 
-  // Strip answers and attach SHA-256 id to prevent cheating via browser devtools
-  result = result.map((q) => {
-    const qId = crypto.createHash("sha256").update(q.question).digest("hex");
-    const { correctAnswer, explanation, ...clientFacingQ } = q;
-    return {
-      ...clientFacingQ,
-      id: qId
-    };
+  return selected.map((q) => {
+    const { correctAnswer: _correct, explanation: _expl, ...clientFacingQ } = q;
+    return clientFacingQ;
   });
-
-  // Shuffle the final selection again to randomize duplicates
-  return result.sort(() => 0.5 - Math.random());
 };
 
 module.exports = {
+  VALID_DIFFICULTIES,
+  VALID_QUESTION_COUNTS,
+  hashQuestionId,
   loadAllQuestions,
+  getQuestionLookupMap,
   getTestQuestions,
-  getQuestionById
+  getQuestionById,
 };

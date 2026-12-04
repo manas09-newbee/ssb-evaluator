@@ -1,22 +1,90 @@
-const User = require("../../models/User");
 const jwt = require("jsonwebtoken");
+const { OAuth2Client } = require("google-auth-library");
+const { z } = require("zod");
+const User = require("../../models/User");
+const { getJwtSecret, getJwtExpiresIn } = require("../../config/jwt");
+const { isDatabaseError } = require("../../middleware/authentication");
 
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || "olqinsight-dev-secret", {
-    expiresIn: "15d", // Align token lifetime with database TTL
-  });
+const googleClient = new OAuth2Client();
+
+const registerSchema = z.object({
+  name: z
+    .string({ required_error: "Name is required." })
+    .trim()
+    .min(1, "Name is required.")
+    .max(100, "Name cannot exceed 100 characters."),
+  email: z
+    .string({ required_error: "Email is required." })
+    .trim()
+    .toLowerCase()
+    .email("Please provide a valid email address."),
+  password: z
+    .string({ required_error: "Password is required." })
+    .min(8, "Password must be at least 8 characters long.")
+    .max(128, "Password cannot exceed 128 characters."),
+});
+
+const loginSchema = z.object({
+  email: z
+    .string({ required_error: "Email is required." })
+    .trim()
+    .toLowerCase()
+    .email("Please provide a valid email address."),
+  password: z
+    .string({ required_error: "Password is required." })
+    .min(1, "Password is required."),
+});
+
+const googleLoginSchema = z.object({
+  token: z
+    .string({ required_error: "Google ID token is required." })
+    .trim()
+    .min(1, "Google ID token is required."),
+});
+
+const getConfiguredGoogleClientId = () => {
+  const id = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || "";
+  return id.trim();
 };
+
+const generateToken = (user) => {
+  return jwt.sign(
+    { id: String(user._id), tv: user.tokenVersion ?? 0 },
+    getJwtSecret(),
+    { expiresIn: getJwtExpiresIn() }
+  );
+};
+
+const serializeUser = (user) => ({
+  _id: user._id,
+  name: user.name,
+  email: user.email,
+  avatarUrl: user.avatarUrl || null,
+  role: user.role || "candidate",
+  authProvider: user.authProvider || "local",
+  subscription: user.subscription || "free",
+  subscriptionExpiresAt: user.subscriptionExpiresAt || null,
+  isActive: user.isActive !== false,
+  lastLogin: user.lastLogin || null,
+  createdAt: user.createdAt || null,
+});
 
 const registerUser = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: "All fields are required." });
+    const parsed = registerSchema.safeParse(req.body);
+    if (!parsed.success) {
+      const message = parsed.error.issues.map((i) => i.message).join(" ");
+      return res.status(400).json({ message });
     }
+
+    const { name, email, password } = parsed.data;
 
     const userExists = await User.findOne({ email });
     if (userExists) {
-      return res.status(400).json({ message: "User already exists." });
+      return res.status(409).json({
+        code: "ACCOUNT_EXISTS",
+        message: "An account with this email already exists. Please log in instead.",
+      });
     }
 
     const user = await User.create({
@@ -24,105 +92,228 @@ const registerUser = async (req, res, next) => {
       email,
       password,
       authProvider: "local",
+      lastLogin: new Date(),
     });
 
     res.status(201).json({
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      avatarUrl: user.avatarUrl,
-      token: generateToken(user._id),
+      ...serializeUser(user),
+      token: generateToken(user),
     });
   } catch (err) {
-    if (err.name === "MongooseError" || err.name === "MongoNetworkError" || (err.message && err.message.includes("buffering timed out"))) {
+    if (isDatabaseError(err)) {
       return next(err);
     }
-    console.error("[Registration Error]:", err);
 
-    // Extract Mongoose schema validation constraints dynamically to show detailed client feedback
-    if (err.name === "ValidationError") {
+    if (err && err.code === 11000) {
+      return res.status(409).json({
+        code: "ACCOUNT_EXISTS",
+        message: "An account with this email already exists.",
+      });
+    }
+
+    if (err && err.name === "ValidationError") {
       const messages = Object.values(err.errors).map((val) => val.message);
       return res.status(400).json({ message: messages.join(", ") });
     }
 
+    console.error("[Registration Error]:", err);
     res.status(500).json({ message: "Server error during registration." });
   }
 };
 
 const loginUser = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password) {
-      return res.status(400).json({ message: "All fields are required." });
+    const parsed = loginSchema.safeParse(req.body);
+    if (!parsed.success) {
+      const message = parsed.error.issues.map((i) => i.message).join(" ");
+      return res.status(400).json({ message });
     }
 
+    const { email, password } = parsed.data;
+
     const user = await User.findOne({ email }).select("+password");
-    if (user && (await user.matchPassword(password))) {
-      res.json({
-        _id: user._id,
-        name: user.name,
-        email: user.email,
-        avatarUrl: user.avatarUrl,
-        token: generateToken(user._id),
+    if (!user) {
+      return res.status(401).json({
+        code: "INVALID_CREDENTIALS",
+        message: "Invalid email or password.",
       });
-    } else {
-      res.status(401).json({ message: "Invalid email or password." });
     }
+
+    if (!user.isActive) {
+      return res.status(403).json({
+        code: "ACCOUNT_INACTIVE",
+        message: "Your account has been deactivated. Contact support.",
+      });
+    }
+
+    if (!user.password) {
+      return res.status(401).json({
+        code: "GOOGLE_ONLY_ACCOUNT",
+        message: "This account uses Google Sign-In. Please sign in with Google.",
+      });
+    }
+
+    const isMatch = await user.matchPassword(password);
+    if (!isMatch) {
+      return res.status(401).json({
+        code: "INVALID_CREDENTIALS",
+        message: "Invalid email or password.",
+      });
+    }
+
+    user.lastLogin = new Date();
+    await user.save();
+
+    res.json({
+      ...serializeUser(user),
+      token: generateToken(user),
+    });
   } catch (err) {
-    if (err.name === "MongooseError" || err.name === "MongoNetworkError" || (err.message && err.message.includes("buffering timed out"))) {
+    if (isDatabaseError(err)) {
       return next(err);
     }
-    console.error(err);
+    console.error("[Login Error]:", err);
     res.status(500).json({ message: "Server error during login." });
   }
 };
 
-const googleLogin = async (req, res) => {
+const verifyGoogleIdToken = async (idToken, googleClientId) => {
+  const ticket = await googleClient.verifyIdToken({
+    idToken,
+    audience: googleClientId,
+  });
+  return ticket.getPayload();
+};
+
+const googleLogin = async (req, res, next) => {
   try {
-    const { token } = req.body;
-    if (!token) {
-      return res.status(400).json({ message: "Google ID token required." });
+    const googleClientId = getConfiguredGoogleClientId();
+    if (!googleClientId) {
+      return res.status(503).json({
+        code: "GOOGLE_AUTH_UNCONFIGURED",
+        message: "Google authentication is not configured on the server.",
+      });
     }
 
-    // Verify token using standard secure Google TokenInfo verification endpoints
-    const googleRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${token}`);
-    if (!googleRes.ok) {
-      return res.status(400).json({ message: "Invalid Google token." });
+    const parsed = googleLoginSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Google ID token is required." });
     }
 
-    const payload = await googleRes.json();
-    const { sub: googleId, email, name, picture } = payload;
+    let payload;
+    try {
+      payload = await verifyGoogleIdToken(parsed.data.token, googleClientId);
+    } catch (verifyErr) {
+      console.warn("[Google OAuth Verification Failed]:", verifyErr.message);
+      return res.status(401).json({
+        code: "INVALID_GOOGLE_TOKEN",
+        message: "Google authentication failed. Invalid or expired Google token.",
+      });
+    }
 
-    let user = await User.findOne({ email });
+    const validIssuers = new Set(["accounts.google.com", "https://accounts.google.com"]);
+    if (!payload || !validIssuers.has(payload.iss) || payload.aud !== googleClientId) {
+      return res.status(401).json({
+        code: "INVALID_GOOGLE_TOKEN",
+        message: "Google token audience or issuer verification failed.",
+      });
+    }
+
+    if (!payload.email_verified || !payload.email || !payload.sub) {
+      return res.status(401).json({
+        code: "GOOGLE_EMAIL_UNVERIFIED",
+        message: "Google account email is not verified.",
+      });
+    }
+
+    const normalizedEmail = payload.email.trim().toLowerCase();
+    const googleId = String(payload.sub);
+
+    let user = await User.findOne({ $or: [{ googleId }, { email: normalizedEmail }] }).select("+password");
+
     if (user) {
-      if (user.authProvider !== "google") {
-        user.authProvider = "google";
+      if (!user.isActive) {
+        return res.status(403).json({
+          code: "ACCOUNT_INACTIVE",
+          message: "Your account has been deactivated. Contact support.",
+        });
+      }
+
+      if (user.googleId && user.googleId !== googleId) {
+        return res.status(409).json({
+          code: "GOOGLE_ACCOUNT_CONFLICT",
+          message: "A different Google identity is already linked to this email.",
+        });
+      }
+
+      // Safe account-linking: preserve existing local password if present
+      if (!user.googleId) {
         user.googleId = googleId;
       }
-      if (picture && !user.avatarUrl) {
-        user.avatarUrl = picture;
+      if (user.password) {
+        user.authProvider = "both";
+      } else if (user.authProvider !== "google") {
+        user.authProvider = "google";
       }
+
+      if (payload.picture && !user.avatarUrl) {
+        user.avatarUrl = payload.picture;
+      }
+      user.lastLogin = new Date();
       await user.save();
     } else {
       user = await User.create({
-        name,
-        email,
+        name: (payload.name || normalizedEmail.split("@")[0]).trim().slice(0, 100),
+        email: normalizedEmail,
         authProvider: "google",
         googleId,
-        avatarUrl: picture
+        avatarUrl: payload.picture || null,
+        lastLogin: new Date(),
       });
     }
 
     res.json({
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      avatarUrl: user.avatarUrl,
-      token: generateToken(user._id),
+      ...serializeUser(user),
+      token: generateToken(user),
     });
   } catch (err) {
+    if (isDatabaseError(err)) {
+      return next(err);
+    }
     console.error("[Google OAuth Error]:", err);
-    res.status(500).json({ message: "Google Authentication failed." });
+    res.status(500).json({ message: "Google authentication failed." });
+  }
+};
+
+const getCurrentUser = async (req, res) => {
+  res.json({
+    user: serializeUser(req.user),
+  });
+};
+
+const getAuthConfig = (req, res) => {
+  const googleClientId = getConfiguredGoogleClientId();
+  res.json({
+    googleEnabled: Boolean(googleClientId),
+    googleClientId: googleClientId || null,
+  });
+};
+
+const logoutUser = async (req, res, next) => {
+  try {
+    // Non-destructive logout: revoke active JWTs by incrementing tokenVersion,
+    // while preserving all candidate PIQ, Interview, PPDT, and OIR records.
+    await User.findByIdAndUpdate(req.user._id, { $inc: { tokenVersion: 1 } });
+    res.json({
+      success: true,
+      message: "Logged out safely. Your assessment history has been preserved.",
+    });
+  } catch (err) {
+    if (isDatabaseError(err)) {
+      return next(err);
+    }
+    console.error("[Logout Error]:", err);
+    res.status(500).json({ message: "Failed to log out safely." });
   }
 };
 
@@ -130,4 +321,9 @@ module.exports = {
   registerUser,
   loginUser,
   googleLogin,
+  getCurrentUser,
+  getAuthConfig,
+  logoutUser,
+  verifyGoogleIdToken,
+  serializeUser,
 };

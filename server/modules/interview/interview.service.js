@@ -1,48 +1,14 @@
-const sessions = require("./sessionStore");
 const crypto = require("crypto");
+const sessions = require("./sessionStore");
 const { generateQuestionBank } = require("./piq.service");
-
-// Import Google Gen AI components for the contradiction analysis
-const { GoogleGenAI } = require("@google/genai");
+const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
+const { contradictionAnalysisSchema } = require("../../services/aiSchemas");
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash" });
-
-// Load database models to persist candidate sessions
 const User = require("../../models/User");
 const PIQ = require("../../models/PIQ");
 const Interview = require("../../models/Interview");
 
-/**
- * Defensive utility to parse JSON outputs cleanly.
- */
-const cleanAndParseJSON = (text) => {
-  // Strip XML-style thinking/reasoning blocks if present
-  const stripped = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-  const cleaned = stripped
-    .replace(/```json/g, "")
-    .replace(/```/g, "")
-    .trim();
-  try {
-    return JSON.parse(cleaned);
-  } catch (err) {
-    const jsonRegex = /\{[\s\S]*\}/;
-    const match = cleaned.match(jsonRegex);
-    if (match) {
-      try {
-        return JSON.parse(match[0]);
-      } catch (innerErr) {
-        throw innerErr;
-      }
-    }
-    throw err;
-  }
-};
-
-/**
- * Intelligent helper to extract and parse flat frontend text strings
- * into nested Mongoose validation-ready academic structures.
- */
 const parseAcademicRecord = (textStr, defaultMedium = "English") => {
   if (!textStr || !textStr.trim()) {
     return {
@@ -51,22 +17,20 @@ const parseAcademicRecord = (textStr, defaultMedium = "English") => {
       percentageOrCgpa: null,
       yearOfPassing: null,
       mediumOfInstruction: defaultMedium,
-      achievements: []
+      achievements: [],
     };
   }
 
-  const parts = textStr.split(",").map(p => p.trim());
+  const parts = textStr.split(",").map((p) => p.trim());
   const institution = parts[0] || "Not Provided";
   const boardOrUniversity = parts[1] || "Not Provided";
 
-  // Parse 4-digit passing year
   let yearOfPassing = null;
   const yearMatch = textStr.match(/\b(20\d{2}|19\d{2})\b/);
   if (yearMatch) {
-    yearOfPassing = parseInt(yearMatch[1]);
+    yearOfPassing = parseInt(yearMatch[1], 10);
   }
 
-  // Parse percentages
   let percentageOrCgpa = null;
   const percentMatch = textStr.match(/(\d+(\.\d+)?)\s*%/);
   if (percentMatch) {
@@ -79,21 +43,17 @@ const parseAcademicRecord = (textStr, defaultMedium = "English") => {
     percentageOrCgpa,
     yearOfPassing,
     mediumOfInstruction: parts[4] || defaultMedium,
-    achievements: []
+    achievements: [],
   };
 };
 
-/**
- * Maps the flat form payload received from the React state 
- * into your production-ready nested MongoDB PIQ schema.
- */
 const mapFlatPiqToSchema = (flatPiq, userId) => {
   let ageValue = null;
   let dobDate = null;
-  
+
   if (flatPiq.dob) {
     const parsedDate = new Date(flatPiq.dob);
-    if (!isNaN(parsedDate.getTime())) {
+    if (!Number.isNaN(parsedDate.getTime())) {
       dobDate = parsedDate;
       const ageDifMs = Date.now() - parsedDate.getTime();
       const ageDate = new Date(ageDifMs);
@@ -103,187 +63,202 @@ const mapFlatPiqToSchema = (flatPiq, userId) => {
 
   return {
     user: userId,
-    fullName: flatPiq.name || "Default Candidate",
+    fullName: flatPiq.name.trim(),
     dateOfBirth: dobDate,
     age: ageValue,
     gender: "Not Provided",
     maritalStatus: "Single",
     nationality: "Indian",
     address: {
-      present: flatPiq.presentResidence || "Not Provided",
-      permanent: flatPiq.permanentResidence || "Not Provided"
+      present: (flatPiq.presentResidence || "Not Provided").trim() || "Not Provided",
+      permanent: (flatPiq.permanentResidence || "Not Provided").trim() || "Not Provided",
     },
     contact: {
       phone: null,
-      email: null
+      email: null,
     },
     family: {
       father: {
         alive: true,
         education: "Not Provided",
         occupation: flatPiq.fatherOccupation || "Not Provided",
-        incomePerMonth: parseFloat(flatPiq.fatherIncome) || null
+        incomePerMonth: parseFloat(flatPiq.fatherIncome) || null,
       },
       mother: {
         alive: true,
         education: "Not Provided",
         occupation: flatPiq.motherOccupation || "Not Provided",
-        incomePerMonth: parseFloat(flatPiq.motherIncome) || null
+        incomePerMonth: parseFloat(flatPiq.motherIncome) || null,
       },
       siblings: [],
-      totalMonthlyIncome: (parseFloat(flatPiq.fatherIncome) || 0) + (parseFloat(flatPiq.motherIncome) || 0) || null
+      totalMonthlyIncome:
+        (parseFloat(flatPiq.fatherIncome) || 0) + (parseFloat(flatPiq.motherIncome) || 0) || null,
     },
     education: {
       class10: parseAcademicRecord(flatPiq.education_10th),
       class12: parseAcademicRecord(flatPiq.education_12th),
-      graduation: parseAcademicRecord(flatPiq.education_graduation)
+      graduation: parseAcademicRecord(flatPiq.education_graduation),
     },
     employment: {
       currentStatus: flatPiq.presentOccupation || "Preparing",
       company: "",
-      experienceMonths: 0
+      experienceMonths: 0,
     },
     sports: flatPiq.sports ? [{ games: flatPiq.sports, level: "College", achievements: "" }] : [],
     ncc: {
       wing: flatPiq.nccTraining || "None",
       certificate: "None",
-      campExperience: ""
+      campExperience: "",
     },
     responsibilities: {
       school: [],
       college: [],
-      home: flatPiq.positionsOfResponsibility ? [flatPiq.positionsOfResponsibility] : []
+      home: flatPiq.positionsOfResponsibility ? [flatPiq.positionsOfResponsibility] : [],
     },
     hobbies: {
       hobbiesList: flatPiq.hobbies ? [flatPiq.hobbies] : [],
       interests: [],
       readingPreferences: [],
-      creativeActivities: []
+      creativeActivities: [],
     },
     previousAttempts: {
-      ssbAttemptsCount: parseInt(flatPiq.attempts) || 0,
+      ssbAttemptsCount: parseInt(flatPiq.attempts, 10) || 0,
       recommendedCount: 0,
-      historyList: []
+      historyList: [],
     },
     miscellaneous: {
       strengths: [],
       weaknesses: [],
-      careerGoals: ""
+      careerGoals: "",
     },
-    status: "active"
+    status: "active",
   };
 };
 
-const getFirstQuestion = async (piq, loggedInUserId = null) => {
-  const sessionId = crypto.randomUUID();
+const syncCacheFromDoc = (interviewDoc) => {
+  const sessionObj = {
+    sessionId: interviewDoc.sessionId,
+    dbInterviewId: interviewDoc._id,
+    dbPiqId: interviewDoc.piq,
+    userId: interviewDoc.user,
+    piq: interviewDoc.piqSnapshot || {},
+    history: interviewDoc.transcript || [],
+    currentQuestion: interviewDoc.currentQuestion,
+    askedQuestions: interviewDoc.askedQuestions || [],
+    questionBank: interviewDoc.questionBank || {},
+    followUpQuestions: interviewDoc.followUpQuestions || [],
+    stage: interviewDoc.stage || "introduction",
+    stageIndex: interviewDoc.stageIndex ?? 0,
+    questionIndex: interviewDoc.questionIndex ?? 0,
+    createdAt: interviewDoc.startedAt ? new Date(interviewDoc.startedAt).getTime() : Date.now(),
+    lastActivityAt: interviewDoc.lastActivityAt
+      ? new Date(interviewDoc.lastActivityAt).getTime()
+      : Date.now(),
+    contradictionNotes: (interviewDoc.contradictions || []).map((c) => ({
+      atQuestion: c.atQuestion || 0,
+      question: c.question || "",
+      findings: c.finding || "",
+    })),
+    responseMetrics: interviewDoc.responseMetrics || {
+      averageAnswerLength: 0,
+      totalQuestionsAnswered: 0,
+      totalInterviewDuration: 0,
+    },
+  };
 
-  const questionBank = await generateQuestionBank(piq);
+  sessions.set(interviewDoc.sessionId, sessionObj);
+  return sessionObj;
+};
 
-  // Find user based on active login session ID
-  let user = null;
-  if (loggedInUserId) {
-    try {
-      user = await User.findById(loggedInUserId);
-    } catch (dbErr) {
-      console.error("[Database] Error locating authenticated user:", dbErr.message);
-    }
+const startInterviewSession = async (piq, loggedInUserId) => {
+  if (!loggedInUserId) {
+    const authError = new Error("Not authorized. No authenticated user found.");
+    authError.statusCode = 401;
+    throw authError;
   }
 
-  // Fallback check
+  if (!piq || typeof piq !== "object" || !piq.name || !String(piq.name).trim()) {
+    const validationErr = new Error("Candidate name in PIQ is required to start an interview.");
+    validationErr.statusCode = 400;
+    throw validationErr;
+  }
+
+  const user = await User.findById(loggedInUserId);
   if (!user) {
-    if (process.env.NODE_ENV === "production") {
-      const authError = new Error("Not authorized. No authenticated user found.");
-      authError.statusCode = 401;
-      throw authError;
-    }
-
-    try {
-      user = await User.findOne({ email: "candidate@ssbevaluator.com" });
-      if (!user) {
-        user = new User({
-          name: "Mock Candidate",
-          email: "candidate@ssbevaluator.com",
-          authProvider: "local",
-          role: "candidate",
-          isActive: true
-        });
-        user.password = "password123";
-        await user.save();
-        console.log("[Database] Automatically seeded standard mock candidate record.");
-      }
-    } catch (dbErr) {
-      console.error("[Database] Error locating/seeding base user record:", dbErr.message);
-    }
+    const authError = new Error("Authenticated candidate account not found.");
+    authError.statusCode = 401;
+    throw authError;
   }
 
-  let dbPiqId = null;
-  let dbInterviewId = null;
+  const sessionId = crypto.randomUUID();
+  const { questionBank, aiGenerated } = await generateQuestionBank(piq);
+  const firstQuestion = questionBank.introduction[0];
 
-  if (user) {
-    try {
-      // 1. Map and save PIQ snapshot natively to MongoDB
-      const mappedPiqData = mapFlatPiqToSchema(piq, user._id);
-      const newPiqDoc = new PIQ(mappedPiqData);
-      const savedPiq = await newPiqDoc.save();
-      dbPiqId = savedPiq._id;
-      console.log("[Database] Persisted PIQ document directly to MongoDB.");
+  const mappedPiqData = mapFlatPiqToSchema(piq, user._id);
+  const savedPiq = await new PIQ(mappedPiqData).save();
 
-      // Bind current PIQ to active candidate record
-      user.activePiq = dbPiqId;
-      await user.save();
+  user.activePiq = savedPiq._id;
+  await user.save();
 
-      // 2. Create ongoing Interview document in MongoDB
-      const newInterviewDoc = new Interview({
-        user: user._id,
-        piq: dbPiqId,
-        sessionId,
-        status: "ongoing",
-        startedAt: new Date(),
-        transcript: []
-      });
-      const savedInterview = await newInterviewDoc.save();
-      dbInterviewId = savedInterview._id;
-      console.log("[Database] Ongoing Interview document initialized in MongoDB.");
-    } catch (saveErr) {
-      console.error("[Database] Error writing user schemas to MongoDB:", saveErr);
-    }
-  }
-
-  // PHASES 1 & 6: Session object stores the PIQ, database references, and metrics structures
-  sessions.set(sessionId, {
-    piq, 
-    dbPiqId,
-    dbInterviewId,
-    userId: user ? user._id : null,
-    history: [],
-    currentQuestion: questionBank.introduction[0],
-    askedQuestions: [questionBank.introduction[0]],
+  const now = new Date();
+  const interviewDoc = await new Interview({
+    user: user._id,
+    piq: savedPiq._id,
+    sessionId,
+    status: "ongoing",
+    piqSnapshot: piq,
+    currentQuestion: firstQuestion,
     questionBank,
-    followUpQuestions: [],
     stage: "introduction",
     stageIndex: 0,
     questionIndex: 0,
-    createdAt: Date.now(),
-    contradictionNotes: [], // Store running background evaluations here
-    responseMetrics: {      // Placeholder analytics variables initialized
+    askedQuestions: [firstQuestion],
+    followUpQuestions: [],
+    responseMetrics: {
       averageAnswerLength: 0,
       totalQuestionsAnswered: 0,
-      totalInterviewDuration: 0
-    }
-  });
+      totalInterviewDuration: 0,
+    },
+    startedAt: now,
+    lastActivityAt: now,
+    transcript: [],
+    expiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000),
+  }).save();
 
-  console.log(`Session created with id: ${sessionId}`);
+  syncCacheFromDoc(interviewDoc);
 
   return {
     sessionId,
-    question: questionBank.introduction[0]
+    question: firstQuestion,
+    stage: "introduction",
+    aiQuestionBankGenerated: aiGenerated,
   };
 };
 
-/**
- * PHASE 3: Background analysis comparing candidate answers against their stated PIQ
- */
-const analyzeContradictionsAndGenerateQuestion = async (session) => {
+const loadAuthorizedInterview = async (sessionId, userId) => {
+  if (!sessionId || typeof sessionId !== "string") {
+    const err = new Error("Valid sessionId is required.");
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const interviewDoc = await Interview.findOne({ sessionId });
+  if (!interviewDoc) {
+    const err = new Error("Interview session not found.");
+    err.statusCode = 404;
+    throw err;
+  }
+
+  if (String(interviewDoc.user) !== String(userId)) {
+    const err = new Error("Not authorized to access this session.");
+    err.statusCode = 403;
+    throw err;
+  }
+
+  return interviewDoc;
+};
+
+const analyzeContradictionsAndGenerateQuestion = async (piqSnapshot, transcriptHistory) => {
   const prompt = `
 You are an expert SSB Interviewing Officer.
 
@@ -294,46 +269,44 @@ Compare the candidate's PIQ details against their current interview history. Per
 4. Generate EXACTLY ONE deep-dive follow-up question that addresses these observations directly.
 
 PIQ:
-${JSON.stringify(session.piq)}
+${JSON.stringify(piqSnapshot || {})}
 
 Interview History:
-${JSON.stringify(session.history)}
+${JSON.stringify(transcriptHistory || [])}
 
 Return ONLY a valid JSON object. No conversational filler, no code blocks, no markdown.
 
 Expected Structure:
 {
-  "contradictionDetected": true/false,
+  "contradictionDetected": false,
   "findings": "Detail contradictions, weak responses, or unexplored details here.",
   "deepDiveQuestion": "The single follow-up question to inject next."
 }
 `;
 
   try {
-    const text = await callWithFallback(
-      async () => {
-        const result = await ai.models.generateContent({
-          model: "gemini-3-flash-preview",
-          contents: prompt,
-        });
-        return result.text;
-      },
+    const analysis = await callWithFallback({
+      geminiCall: () => generateWithGemini(prompt),
       prompt,
-      null,
-      60000 // 60-second timeout for background follow-up contradiction evaluation
-    );
-    return cleanAndParseJSON(text);
+      timeoutMs: 25000,
+      schema: contradictionAnalysisSchema,
+    });
+    return analysis;
   } catch (error) {
-    console.error("[Contradiction Analyzer] Service failure:", error);
+    console.warn("[Contradiction Analyzer] Skipped due to AI availability:", error.message);
     return {
       contradictionDetected: false,
-      findings: "Skipped background verification due to processing limits.",
-      deepDiveQuestion: null
+      findings: "",
+      deepDiveQuestion: null,
     };
   }
 };
 
 module.exports = {
-  getFirstQuestion,
-  analyzeContradictionsAndGenerateQuestion
+  getFirstQuestion: startInterviewSession,
+  startInterviewSession,
+  loadAuthorizedInterview,
+  syncCacheFromDoc,
+  analyzeContradictionsAndGenerateQuestion,
+  mapFlatPiqToSchema,
 };

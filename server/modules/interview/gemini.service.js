@@ -1,46 +1,23 @@
-const { GoogleGenAI } = require("@google/genai");
+const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
-
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash",
-});
-
-console.log(
-  "KEY EXISTS:",
-  !!process.env.GEMINI_API_KEY
-);
-
-console.log(
-  "Key length:",
-  process.env.GEMINI_API_KEY?.length
-);
 
 const generateCrossQuestion = async (history) => {
   const prompt = `
 You are an SSB Interviewing Officer.
 
-Based on the interview history,
-ask ONE realistic follow-up question.
+Based on the interview history, ask ONE realistic follow-up question.
 
 History:
 ${JSON.stringify(history)}
 
-Return only the next question.
+Return only the next question as plain text.
 `;
 
-  // Process via standard fallback flow with a 6-second timeout
-  const result = await callWithFallback(
-    async () => {
-      const res = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: prompt,
-      });
-      return res.text.trim();
-    },
+  const result = await callWithFallback({
+    geminiCall: () => generateWithGemini(prompt),
     prompt,
-    null,
-    20000 // 20-second timeout for follow-up cross questions
-  );
+    timeoutMs: 20000,
+  });
 
   return result;
 };

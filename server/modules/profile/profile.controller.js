@@ -1,47 +1,50 @@
+const { z } = require("zod");
 const User = require("../../models/User");
 const Interview = require("../../models/Interview");
 const PPDTReport = require("../../models/PPDTReport");
 const OIRAttempt = require("../../models/OIRAttempt");
+const { isDatabaseError } = require("../../middleware/authentication");
+const { getDailyUsageSummary } = require("../../middleware/usageLimiter");
 
-function getLocalDateString(date) {
-  const yyyy = date.getFullYear();
-  const mm = String(date.getMonth() + 1).padStart(2, "0");
-  const dd = String(date.getDate()).padStart(2, "0");
+const updateProfileSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters.")
+    .max(80, "Name cannot exceed 80 characters."),
+});
+
+function getUtcDateString(date) {
+  const d = new Date(date);
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(d.getUTCDate()).padStart(2, "0");
   return `${yyyy}-${mm}-${dd}`;
 }
 
 function calculateStreak(activityDates) {
   if (!activityDates || activityDates.length === 0) return 0;
 
-  // Format activity timestamps to local calendar dates YYYY-MM-DD
   const uniqueDates = Array.from(
-    new Set(
-      activityDates.map((d) => {
-        const date = new Date(d);
-        return getLocalDateString(date);
-      })
-    )
-  ).sort((a, b) => new Date(b) - new Date(a)); // Sort descending (most recent first)
+    new Set(activityDates.filter(Boolean).map((d) => getUtcDateString(d)))
+  ).sort((a, b) => new Date(b) - new Date(a));
 
   if (uniqueDates.length === 0) return 0;
 
-  const todayStr = getLocalDateString(new Date());
-  const yesterdayStr = getLocalDateString(new Date(Date.now() - 24 * 60 * 60 * 1000));
-
+  const todayStr = getUtcDateString(new Date());
+  const yesterdayStr = getUtcDateString(new Date(Date.now() - 24 * 60 * 60 * 1000));
   const mostRecentDate = uniqueDates[0];
 
-  // If the most recent active date is neither today nor yesterday, streak is broken
   if (mostRecentDate !== todayStr && mostRecentDate !== yesterdayStr) {
     return 0;
   }
 
   let streak = 1;
-  let currentDate = new Date(mostRecentDate);
+  let currentDate = new Date(`${mostRecentDate}T00:00:00Z`);
 
   for (let i = 1; i < uniqueDates.length; i++) {
-    const prevDate = new Date(uniqueDates[i]);
-    const diffTime = Math.abs(currentDate - prevDate);
-    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+    const prevDate = new Date(`${uniqueDates[i]}T00:00:00Z`);
+    const diffDays = Math.round((currentDate - prevDate) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 1) {
       streak++;
@@ -54,72 +57,145 @@ function calculateStreak(activityDates) {
   return streak;
 }
 
-const getProfileDetails = async (req, res) => {
+function formatPpdtLatestScore(ppdtDoc) {
+  if (!ppdtDoc) return "No attempts logged";
+  if (typeof ppdtDoc.storyScore === "number" && ppdtDoc.storyScore > 0) {
+    return `Story: ${ppdtDoc.storyScore}/10`;
+  }
+  const olqValues = Object.values(ppdtDoc.olqScores || {}).filter(
+    (v) => typeof v === "number" && v > 0
+  );
+  if (olqValues.length > 0) {
+    const avg = Math.round((olqValues.reduce((a, b) => a + b, 0) / olqValues.length) * 10) / 10;
+    return `Avg OLQ: ${avg}/10`;
+  }
+  return "Evaluation Unavailable";
+}
+
+function formatInterviewLatestScore(interviewDoc) {
+  if (!interviewDoc) return "No attempts logged";
+  if (interviewDoc.status === "ongoing") {
+    return "Ongoing session";
+  }
+  const evalObj = interviewDoc.evaluation;
+  if (!evalObj || evalObj.evaluationUnavailable || evalObj.overallScore == null) {
+    return "Evaluation Unavailable";
+  }
+  return `Score: ${evalObj.overallScore}/100`;
+}
+
+const getProfileDetails = async (req, res, next) => {
   try {
     const userId = req.user._id;
-
-    // 1. Fetch user data (excluding password)
     const user = await User.findById(userId).select("-password");
     if (!user) {
       return res.status(404).json({ message: "User not found." });
     }
 
-    // 2. Fetch user's assessment history across modules
-    const interviewAttempts = await Interview.find({ user: userId }).sort({ createdAt: -1 });
-    const ppdtAttempts = await PPDTReport.find({ user: userId }).sort({ createdAt: -1 });
-    const oirAttempts = await OIRAttempt.find({ user: userId }).sort({ createdAt: -1 });
+    const [interviewAttempts, ppdtAttempts, oirAttempts, subscriptionSummary] = await Promise.all([
+      Interview.find({ user: userId }).sort({ createdAt: -1 }).select("-questionBank -piqSnapshot"),
+      PPDTReport.find({ user: userId }).sort({ createdAt: -1 }),
+      OIRAttempt.find({ user: userId }).sort({ createdAt: -1 }).select("-answers"),
+      getDailyUsageSummary(user),
+    ]);
 
-    // 3. Compile list of activity timestamps
     const activityDates = [];
-    interviewAttempts.forEach(item => activityDates.push(item.createdAt));
-    ppdtAttempts.forEach(item => activityDates.push(item.createdAt));
-    oirAttempts.forEach(item => activityDates.push(item.createdAt));
+    interviewAttempts.forEach((item) => activityDates.push(item.createdAt));
+    ppdtAttempts.forEach((item) => activityDates.push(item.createdAt));
+    oirAttempts.forEach((item) => activityDates.push(item.createdAt));
     if (user.lastLogin) {
       activityDates.push(user.lastLogin);
     }
 
-    // 4. Calculate usage streak
     const streak = calculateStreak(activityDates);
-
-    // 5. Aggregate overall metrics
     const totalTests = interviewAttempts.length + ppdtAttempts.length + oirAttempts.length;
 
-    // 6. Compile individual module history with type-safe checks
     const testHistory = [
       {
         test: "Officer Intelligence Rating (OIR)",
         attempts: oirAttempts.length,
         lastAttempt: oirAttempts[0] ? oirAttempts[0].createdAt : null,
-        score: oirAttempts[0] ? `Accuracy: ${oirAttempts[0].accuracy}%` : "No attempts logged"
+        score: oirAttempts[0] ? `Accuracy: ${oirAttempts[0].accuracy}%` : "No attempts logged",
       },
       {
         test: "PPDT Screening Evaluator",
         attempts: ppdtAttempts.length,
         lastAttempt: ppdtAttempts[0] ? ppdtAttempts[0].createdAt : null,
-        score: ppdtAttempts[0] ? `Story score: ${ppdtAttempts[0].olqScores ? (ppdtAttempts[0].olqScores.effectiveIntelligence || 5) : 5}/10` : "No attempts logged"
+        score: formatPpdtLatestScore(ppdtAttempts[0]),
       },
       {
         test: "AI Interviewing Officer",
         attempts: interviewAttempts.length,
         lastAttempt: interviewAttempts[0] ? interviewAttempts[0].createdAt : null,
-        score: interviewAttempts[0] && interviewAttempts[0].evaluation?.overallScore 
-          ? `Score: ${interviewAttempts[0].evaluation.overallScore}/10` 
-          : "No overall score evaluated"
-      }
+        score: formatInterviewLatestScore(interviewAttempts[0]),
+      },
     ];
 
-    res.json({
-      user,
+    return res.json({
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        avatarUrl: user.avatarUrl || "",
+        authProvider: user.authProvider || "local",
+        role: user.role,
+        subscription: subscriptionSummary.tier,
+        subscriptionExpiresAt: subscriptionSummary.subscriptionExpiresAt,
+        lastLogin: user.lastLogin,
+        createdAt: user.createdAt,
+      },
+      subscriptionSummary,
       totalTests,
       streak,
-      testHistory
+      testHistory,
     });
   } catch (err) {
-    console.error("Profile compilation error:", err);
-    res.status(500).json({ message: "Failed to compile candidate profile." });
+    if (isDatabaseError(err)) return next(err);
+    console.error("Profile compilation error:", err.message);
+    return res.status(500).json({ message: "Failed to compile candidate profile." });
+  }
+};
+
+const updateProfileDetails = async (req, res, next) => {
+  try {
+    const parsed = updateProfileSchema.safeParse(req.body || {});
+    if (!parsed.success) {
+      return res.status(400).json({
+        message: parsed.error.issues[0]?.message || "Invalid profile update payload.",
+      });
+    }
+
+    const updated = await User.findByIdAndUpdate(
+      req.user._id,
+      { $set: { name: parsed.data.name } },
+      { new: true }
+    ).select("-password");
+
+    if (!updated) {
+      return res.status(404).json({ message: "User not found." });
+    }
+
+    return res.json({
+      message: "Profile updated successfully.",
+      user: {
+        id: updated._id,
+        name: updated.name,
+        email: updated.email,
+        avatarUrl: updated.avatarUrl || "",
+        authProvider: updated.authProvider || "local",
+        role: updated.role,
+        subscription: updated.subscription,
+        subscriptionExpiresAt: updated.subscriptionExpiresAt,
+      },
+    });
+  } catch (err) {
+    if (isDatabaseError(err)) return next(err);
+    console.error("Update profile error:", err.message);
+    return res.status(500).json({ message: "Failed to update profile details." });
   }
 };
 
 module.exports = {
-  getProfileDetails // Exported as a destructurable object
+  getProfileDetails,
+  updateProfileDetails,
 };

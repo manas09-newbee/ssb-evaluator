@@ -1,14 +1,10 @@
-const { GoogleGenAI } = require("@google/genai");
 const fs = require("fs");
 const path = require("path");
+const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
+const { questionBankSchema } = require("../../services/aiSchemas");
 
-// Write database to the root directory outside /server so nodemon never triggers a restart
 const dbPath = path.join(__dirname, "../../../collectedQuestions.json");
-
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash",
-});
 
 const defaultQuestionBank = {
   introduction: [
@@ -18,7 +14,7 @@ const defaultQuestionBank = {
   ],
   family: [
     "Describe your relationship with your parents and who among them is your go-to person in crisis.",
-    "How do you contribute to your family income or assist in managing household expenses?"
+    "How do you contribute to your family or assist in managing household responsibilities?"
   ],
   familyRapidFire: [
     "Tell me your father's occupation, mother's occupation, number of siblings, family income and responsibilities at home."
@@ -28,7 +24,7 @@ const defaultQuestionBank = {
     "Compare your academic performance in 10th standard with 12th standard and explain any fluctuations."
   ],
   educationRapidFire: [
-    "Tell me the name of your school, your favorite and least favorite subjects, your percentage in 10th and 12th, and best friends."
+    "Tell me the name of your school, your favorite and least favorite subjects, your percentage in 10th and 12th, and your closest friends."
   ],
   responsibilities: [
     "As a student, what are the most significant responsibilities you have undertaken either in school or at home?"
@@ -60,10 +56,6 @@ const defaultQuestionBank = {
   ]
 };
 
-/**
- * Parses and appends new unique questions to a local JSON file database
- * to preserve data for future fine-tuning or training.
- */
 const saveUniqueQuestions = (questionBank) => {
   try {
     const dir = path.dirname(dbPath);
@@ -76,13 +68,13 @@ const saveUniqueQuestions = (questionBank) => {
       const raw = fs.readFileSync(dbPath, "utf-8");
       try {
         existingQuestions = JSON.parse(raw || "[]");
-      } catch (e) {
+      } catch {
         existingQuestions = [];
       }
     }
 
     const normalizedExisting = new Set(
-      existingQuestions.map((q) => q.toLowerCase().trim())
+      existingQuestions.map((q) => String(q).toLowerCase().trim())
     );
     const newlyCollected = [];
 
@@ -104,119 +96,70 @@ const saveUniqueQuestions = (questionBank) => {
     if (newlyCollected.length > 0) {
       const updated = [...existingQuestions, ...newlyCollected];
       fs.writeFileSync(dbPath, JSON.stringify(updated, null, 2), "utf-8");
-      console.log(
-        `[Database] Saved ${newlyCollected.length} new unique questions. Total stored: ${updated.length}`
-      );
     }
   } catch (err) {
-    console.error("Database Save Error:", err);
+    console.warn("[PIQ Question Bank] Failed to append unique questions:", err.message);
   }
 };
 
-/**
- * Generates a dynamic question bank based on candidate's real PIQ details.
- */
 const generateQuestionBank = async (piq) => {
   const prompt = `
 You are an experienced SSB Interviewing Officer.
 
-Based on the candidate PIQ below,
-generate interview questions.
+Based on the candidate PIQ below, generate interview questions.
 
 PIQ:
 ${JSON.stringify(piq)}
 
-Return ONLY valid JSON.
-Return ONLY a valid JSON object.
-
-No markdown.
-No explanations.
-No code blocks.
-
-Generate realistic SSB Interview questions.
+Return ONLY a valid JSON object. No markdown, no explanations, no code blocks.
 
 Structure:
-
 {
   "introduction": [],
   "family": [],
   "familyRapidFire": [],
-
   "education": [],
   "educationRapidFire": [],
-
   "responsibilities": [],
   "achievements": [],
   "failures": [],
-
   "leadership": [],
   "hobbies": [],
-
   "defenceMotivation": [],
-
   "currentAffairs": [],
-
   "situational": [],
-
   "closing": []
 }
 
 Rules:
-
-1. Generate exactly 3 questions per normal section.
-
-2. Generate exactly 1 rapid-fire question for:
-   - familyRapidFire
-   - educationRapidFire
-
-3. Rapid fire should contain 5-8 related questions in one sentence.
-
-Example:
-
-"Tell me your father's occupation, mother's occupation, number of siblings, family income and responsibilities at home."
-
-4. Questions must be based on the PIQ.
-
-5. Questions should feel like a real SSB Interviewing Officer.
-
-6. Avoid generic HR interview questions.
-
-7. Return JSON only.
+1. Generate 3 realistic SSB Interview questions per normal section.
+2. Generate 1 rapid-fire question for familyRapidFire and 1 for educationRapidFire containing 5-8 related questions in one sentence.
+3. Questions must be personalized to the PIQ.
+4. Avoid generic corporate HR interview questions.
+5. Return valid JSON only.
 `;
 
   try {
-    // Process via standard fallback flow with 15-second timeout
-    const text = await callWithFallback(
-      async () => {
-        const result = await ai.models.generateContent({
-          model: "gemini-3-flash-preview",
-          contents: prompt,
-        });
-        return result.text;
-      },
+    const { data: validatedBank, provider } = await callWithFallback({
+      geminiCall: () => generateWithGemini(prompt),
       prompt,
-      null,
-      15000 
-    );
+      timeoutMs: 15000,
+      schema: questionBankSchema,
+      returnMetadata: true,
+    });
 
-    const cleaned = text
-      .replace(/<think>[\s\S]*?<\/think>/gi, "") // Strip reasoning blocks
-      .replace(/```json/g, "")
-      .replace(/```/g, "")
-      .trim();
-
-    const parsedBank = JSON.parse(cleaned);
-
-    // Log the generated questions into the database
-    saveUniqueQuestions(parsedBank);
-
-    return parsedBank;
+    saveUniqueQuestions(validatedBank);
+    return { questionBank: validatedBank, aiGenerated: true, provider };
   } catch (error) {
-    console.warn("AI Question Bank Generation failed. Activating fallback bank:", error.message);
-    return defaultQuestionBank;
+    console.warn(
+      "[PIQ Service] AI Question Bank generation unavailable, using curated SSB question bank:",
+      error.message
+    );
+    return { questionBank: defaultQuestionBank, aiGenerated: false, provider: "curated-blueprint" };
   }
 };
 
 module.exports = {
   generateQuestionBank,
+  defaultQuestionBank,
 };

@@ -13,27 +13,48 @@ const ppdtReportSchema = new mongoose.Schema(
       required: false,
       default: null
     },
-    // imageUrl is marked optional to let you wipe the bulky URL string after test completion.
-    imageUrl: {
-      type: String,
-      validate: {
-        validator: function(v) {
-          if (!v) return true; // Allows unsetting/clearing the string representation
-          return /^(https?:\/\/)/.test(v);
-        },
-        message: "Invalid image destination format. Direct HTTP/HTTPS URLs only."
-      }
-    },
     extractedText: {
       type: String,
-      default: "" 
+      default: ""
     },
     handwrittenStory: {
       type: String,
-      default: "" 
+      default: ""
+    },
+    handwritingScore: {
+      type: Number,
+      default: 0
+    },
+    grammarScore: {
+      type: Number,
+      default: 0
+    },
+    storyScore: {
+      type: Number,
+      default: 0
+    },
+    positiveIndicators: {
+      type: [String],
+      default: []
+    },
+    negativeIndicators: {
+      type: [String],
+      default: []
+    },
+    strengths: {
+      type: [String],
+      default: []
+    },
+    weaknesses: {
+      type: [String],
+      default: []
+    },
+    recommendations: {
+      type: [String],
+      default: []
     },
     evaluation: {
-      aiEvaluation: { type: String, default: "" }, 
+      aiEvaluation: { type: String, default: "" },
       narration: { type: String, default: "" },
       imagination: { type: String, default: "" },
       positivity: { type: String, default: "" },
@@ -48,20 +69,20 @@ const ppdtReportSchema = new mongoose.Schema(
       cooperation: { type: Number, default: 0 },
       communication: { type: Number, default: 0 },
       responsibility: { type: Number, default: 0 },
+      courage: { type: Number, default: 0 },
       selfConfidence: { type: Number, default: 0 }
+    },
+    provider: {
+      type: String,
+      default: null
     },
     pictureId: {
       type: String,
-      required: true 
+      required: true
     },
     attemptNumber: {
       type: Number,
       default: 1
-    },
-    // DYNAMIC TTL: Fallback cleanup after 24 hours if unsubmitted
-    expiresAt: {
-      type: Date,
-      default: () => new Date(Date.now() + 24 * 60 * 60 * 1000)
     }
   },
   {
@@ -69,24 +90,6 @@ const ppdtReportSchema = new mongoose.Schema(
   }
 );
 
-ppdtReportSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 ppdtReportSchema.index({ user: 1, createdAt: -1 });
-
-/**
- * STATIC HELPERS:
- * 
- * 1. Wipe everything for a user (Call on Logout):
- *    await mongoose.model("PPDTReport").cleanupUserPPDT(req.user._id, true);
- * 
- * 2. Wipe ONLY the bulky picture references immediately after test evaluation:
- *    await mongoose.model("PPDTReport").cleanupUserPPDT(req.user._id, false);
- */
-ppdtReportSchema.statics.cleanupUserPPDT = async function(userId, deleteFullReport = false) {
-  if (deleteFullReport) {
-    return this.deleteMany({ user: userId });
-  }
-  // Strip the image property from database records to save memory while keeping text analytics
-  return this.updateMany({ user: userId }, { $unset: { imageUrl: "" } });
-};
 
 module.exports = mongoose.models.PPDTReport || mongoose.model("PPDTReport", ppdtReportSchema);
