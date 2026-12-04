@@ -1,14 +1,8 @@
-const {
-  GoogleGenerativeAI,
-} = require("@google/generative-ai");
+const { GoogleGenAI } = require("@google/genai");
 const { callWithFallback } = require("../../services/groqService");
 
-const genAI = new GoogleGenerativeAI(
-  process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash"
-);
-
-const model = genAI.getGenerativeModel({
-  model: "gemini-3-flash-preview",
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash",
 });
 
 console.log(
@@ -37,8 +31,11 @@ Return only the next question.
   // Process via standard fallback flow with a 6-second timeout
   const result = await callWithFallback(
     async () => {
-      const res = await model.generateContent(prompt);
-      return res.response.text().trim();
+      const res = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: prompt,
+      });
+      return res.text.trim();
     },
     prompt,
     null,

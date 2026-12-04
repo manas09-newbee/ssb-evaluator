@@ -1,7 +1,6 @@
 import axios from "axios";
 
-// Fall back safely to port 5000 in local development if environment variables are not set
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const BASE_URL = import.meta.env.VITE_API_URL || "";
 const API = `${BASE_URL}/api/ppdt`;
 
 const getHeaders = () => {

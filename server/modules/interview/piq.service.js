@@ -1,6 +1,4 @@
-const {
-  GoogleGenerativeAI,
-} = require("@google/generative-ai");
+const { GoogleGenAI } = require("@google/genai");
 const fs = require("fs");
 const path = require("path");
 const { callWithFallback } = require("../../services/groqService");
@@ -8,12 +6,8 @@ const { callWithFallback } = require("../../services/groqService");
 // Write database to the root directory outside /server so nodemon never triggers a restart
 const dbPath = path.join(__dirname, "../../../collectedQuestions.json");
 
-const genAI = new GoogleGenerativeAI(
-  process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash"
-);
-
-const model = genAI.getGenerativeModel({
-  model: "gemini-3-flash-preview",
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash",
 });
 
 const defaultQuestionBank = {
@@ -194,8 +188,11 @@ Example:
     // Process via standard fallback flow with 15-second timeout
     const text = await callWithFallback(
       async () => {
-        const result = await model.generateContent(prompt);
-        return result.response.text();
+        const result = await ai.models.generateContent({
+          model: "gemini-3-flash-preview",
+          contents: prompt,
+        });
+        return result.text;
       },
       prompt,
       null,

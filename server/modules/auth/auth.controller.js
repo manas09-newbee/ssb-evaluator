@@ -2,12 +2,12 @@ const User = require("../../models/User");
 const jwt = require("jsonwebtoken");
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET , {
+  return jwt.sign({ id }, process.env.JWT_SECRET || "olqinsight-dev-secret", {
     expiresIn: "15d", // Align token lifetime with database TTL
   });
 };
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
     if (!name || !email || !password) {
@@ -34,6 +34,9 @@ const registerUser = async (req, res) => {
       token: generateToken(user._id),
     });
   } catch (err) {
+    if (err.name === "MongooseError" || err.name === "MongoNetworkError" || (err.message && err.message.includes("buffering timed out"))) {
+      return next(err);
+    }
     console.error("[Registration Error]:", err);
 
     // Extract Mongoose schema validation constraints dynamically to show detailed client feedback
@@ -46,7 +49,7 @@ const registerUser = async (req, res) => {
   }
 };
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) {
@@ -66,6 +69,9 @@ const loginUser = async (req, res) => {
       res.status(401).json({ message: "Invalid email or password." });
     }
   } catch (err) {
+    if (err.name === "MongooseError" || err.name === "MongoNetworkError" || (err.message && err.message.includes("buffering timed out"))) {
+      return next(err);
+    }
     console.error(err);
     res.status(500).json({ message: "Server error during login." });
   }

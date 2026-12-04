@@ -2,12 +2,11 @@ const sessions = require("./sessionStore");
 const crypto = require("crypto");
 const { generateQuestionBank } = require("./piq.service");
 
-// Import Google Generative AI components for the contradiction analysis
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+// Import Google Gen AI components for the contradiction analysis
+const { GoogleGenAI } = require("@google/genai");
 const { callWithFallback } = require("../../services/groqService");
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash");
-const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" });
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash" });
 
 // Load database models to persist candidate sessions
 const User = require("../../models/User");
@@ -313,8 +312,11 @@ Expected Structure:
   try {
     const text = await callWithFallback(
       async () => {
-        const result = await model.generateContent(prompt);
-        return result.response.text();
+        const result = await ai.models.generateContent({
+          model: "gemini-3-flash-preview",
+          contents: prompt,
+        });
+        return result.text;
       },
       prompt,
       null,

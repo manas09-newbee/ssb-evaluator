@@ -2,9 +2,7 @@ const ppdtServices = require("./ppdt.services");
 const PPDTReport = require("../../models/PPDTReport"); // Import PPDTReport model
 const PIQ = require("../../models/PIQ");
 
-const BASE_URL =
-  process.env.BASE_URL ||
-  `http://localhost:${process.env.PORT || 5000}`;
+const BASE_URL = process.env.BASE_URL || "";
 
 const clampScore = (n, min = 0, max = 10) => Math.min(max, Math.max(min, Number(n) || 0));
 

@@ -11,7 +11,7 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false); // Visibility state
 
-  const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+  const BASE_URL = import.meta.env.VITE_API_URL || "";
 
   // Retain original intent route destination to redirect back upon login completion
   const from = location.state?.from?.pathname || "/";
@@ -25,6 +25,7 @@ function LoginPage() {
 
   // Robust, React 18-compatible Google Identity Services script loader
   useEffect(() => {
+    if (!import.meta.env.VITE_GOOGLE_CLIENT_ID) return;
     const renderGoogleButton = () => {
       /* global google */
       if (window.google) {

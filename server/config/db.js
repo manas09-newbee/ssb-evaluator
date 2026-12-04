@@ -7,12 +7,21 @@ const Interview = require("../models/Interview");
 const PPDTReport = require("../models/PPDTReport");
 const OIRAttempt = require("../models/OIRAttempt"); // Initialize OIR tracking collection
 
+mongoose.set("bufferCommands", false); // CRITICAL: fail fast, don't hang
+
 const connectDB = async () => {
   try {
+    if (!process.env.MONGODB_URI) {
+      console.warn("MongoDB not connected (MONGODB_URI not set) — some features may not work");
+      return;
+    }
+
     console.log("Connecting to MongoDB...");
 
     // Connect using your existing MONGODB_URI environment variable
-    await mongoose.connect(process.env.MONGODB_URI);
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 3000
+    });
 
     console.log("✅ MongoDB Connected");
 
@@ -36,9 +45,7 @@ const connectDB = async () => {
 
     console.log("✅ Database Indexes Synchronized (TTL, Unique Sparse OAuth)");
   } catch (err) {
-    console.error("❌ MongoDB Connection or Indexing Failed");
-    console.error(err);
-    process.exit(1);
+    console.warn("MongoDB not connected — some features may not work:", err.message);
   }
 };
 

@@ -3,6 +3,7 @@ const cors = require("cors");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
 
 const ppdtRoutes = require("./modules/ppdt/ppdt.routes");
 const interviewRoutes = require("./modules/interview/interview.routes");
@@ -25,14 +26,31 @@ console.log("[RateLimiter] publicLimiter:", typeof publicLimiter);
 console.log("[RateLimiter] authRouteLimiter:", typeof authRouteLimiter);
 console.log("==============================================");
 
-// Configure restricted CORS policy
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").filter(Boolean);
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error("Not allowed by CORS"));
-  },
-  credentials: true
+// Configure CORS policy (always allow same-origin, localhost, and AI Studio preview domains)
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+app.use(cors((req, callback) => {
+  const origin = req.header("Origin");
+  const requestHost = req.header("X-Forwarded-Host") || req.header("Host");
+
+  let isSameOrigin = false;
+  let isAllowedPreview = false;
+  if (origin) {
+    try {
+      const parsed = new URL(origin);
+      isSameOrigin = Boolean(requestHost && parsed.host === requestHost);
+      isAllowedPreview =
+        parsed.hostname === "localhost" ||
+        parsed.hostname === "127.0.0.1" ||
+        parsed.hostname.endsWith(".run.app");
+    } catch {
+      isSameOrigin = false;
+    }
+  }
+
+  if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin) || isSameOrigin || isAllowedPreview) {
+    return callback(null, { origin: true, credentials: true });
+  }
+  return callback(new Error("Not allowed by CORS"));
 }));
 
 // Configure standard IP payload sizes
@@ -80,6 +98,32 @@ app.post("/api/logout", protect, authRouteLimiter, async (req, res) => {
     console.error("Logout DB cleanup failed:", err);
     res.status(500).json({ message: "Failed to execute database session purge." });
   }
+});
+
+// Serve built frontend static files
+const clientDistPath = path.join(__dirname, "../client/dist");
+app.use(express.static(clientDistPath));
+
+// SPA fallback for non-API GET routes
+app.use((req, res, next) => {
+  if (req.method === "GET" && !req.path.startsWith("/api") && !req.path.startsWith("/ppdt_images")) {
+    return res.sendFile(path.join(clientDistPath, "index.html"), (err) => {
+      if (err) next();
+    });
+  }
+  next();
+});
+
+// CRITICAL route-level fallback: Handle database queries failing gracefully when MongoDB is offline
+app.use((err, req, res, next) => {
+  if (err && (err.name === "MongooseError" || err.name === "MongoNetworkError" || (err.message && err.message.includes("buffering timed out")))) {
+    console.warn("[AI Studio] Database offline — returning mock empty response");
+    if (req.method === "GET") {
+      return res.json(req.path.endsWith("s") || req.path.endsWith("s/") ? [] : {});
+    }
+    return res.status(503).json({ error: "Service temporarily unavailable (database offline)" });
+  }
+  next(err);
 });
 
 module.exports = app;

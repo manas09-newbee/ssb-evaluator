@@ -1,13 +1,8 @@
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { GoogleGenAI } = require("@google/genai");
 const { callWithFallback } = require("../../services/groqService");
 
-const genAI = new GoogleGenerativeAI(
-  process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash"
-);
-
-// Changed model to 3-flash-preview for high-accuracy parsing
-const model = genAI.getGenerativeModel({
-  model: "gemini-3-flash-preview",
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash",
 });
 
 /**
@@ -74,8 +69,11 @@ Expected JSON Structure:
   try {
     const text = await callWithFallback(
       async () => {
-        const result = await model.generateContent(prompt);
-        return result.response.text();
+        const result = await ai.models.generateContent({
+          model: "gemini-3-flash-preview",
+          contents: prompt,
+        });
+        return result.text;
       },
       prompt
     );

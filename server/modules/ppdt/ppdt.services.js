@@ -1,12 +1,7 @@
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { GoogleGenAI } = require("@google/genai");
 const { callWithFallback } = require("../../services/groqService");
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash");
-
-// Use Gemini 3 Flash Preview as requested
-const model = genAI.getGenerativeModel({
-  model: "gemini-3-flash-preview",
-});
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "placeholder-key-to-avoid-startup-crash" });
 
 const clampScore = (n, min = 0, max = 10) => Math.min(max, Math.max(min, Number(n) || 0));
 
@@ -96,8 +91,11 @@ Expected JSON Structure:
       async () => {
         // Run image translation safely inside the handler scope
         const imagePart = prepareImageForGemini(base64Image);
-        const result = await model.generateContent([prompt, imagePart]);
-        return result.response.text();
+        const result = await ai.models.generateContent({
+          model: "gemini-3-flash-preview",
+          contents: [prompt, imagePart],
+        });
+        return result.text;
       },
       prompt,
       base64Image,

@@ -10,7 +10,7 @@ const protect = async (req, res, next) => {
   ) {
     try {
       token = req.headers.authorization.split(" ")[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET );
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || "olqinsight-dev-secret");
       
       req.user = await User.findById(decoded.id).select("-password");
       if (!req.user) {
@@ -18,6 +18,9 @@ const protect = async (req, res, next) => {
       }
       return next();
     } catch (err) {
+      if (err.name === "MongooseError" || err.name === "MongoNetworkError" || (err.message && err.message.includes("buffering timed out"))) {
+        return next(err);
+      }
       console.error("[Auth Middleware Error]:", err.message);
       return res.status(401).json({ message: "Not authorized, token validation failed." });
     }

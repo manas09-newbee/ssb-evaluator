@@ -10,7 +10,7 @@ function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false); // Visibility state
 
-  const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+  const BASE_URL = import.meta.env.VITE_API_URL || "";
 
   // Retain original intent route destination to redirect back upon registration completion
   const from = location.state?.from?.pathname || "/";
