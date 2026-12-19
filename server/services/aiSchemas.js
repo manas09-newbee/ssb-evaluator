@@ -127,24 +127,143 @@ const answerStudioReviewSchema = z.object({
   followUpQuestions: stringList.default([]),
 });
 
+function extractBalancedJsonObject(text) {
+  const start = text.indexOf("{");
+  if (start === -1) return { candidate: null, balanced: false, truncated: false };
+
+  let depth = 0;
+  let squareDepth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return {
+          candidate: text.slice(start, i + 1),
+          balanced: squareDepth === 0,
+          truncated: false,
+        };
+      }
+    } else if (ch === "[") {
+      squareDepth += 1;
+    } else if (ch === "]") {
+      squareDepth -= 1;
+    }
+  }
+
+  return {
+    candidate: text.slice(start),
+    balanced: false,
+    truncated: depth > 0 || squareDepth > 0 || inString,
+  };
+}
+
+function stripTrailingCommasOutsideStrings(jsonText) {
+  let out = "";
+  let inString = false;
+  let escaped = false;
+
+  for (let i = 0; i < jsonText.length; i++) {
+    const ch = jsonText[i];
+    if (inString) {
+      out += ch;
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+      out += ch;
+      continue;
+    }
+
+    if (ch === ",") {
+      let j = i + 1;
+      while (j < jsonText.length && /\s/.test(jsonText[j])) j++;
+      if (jsonText[j] === "}" || jsonText[j] === "]") {
+        continue;
+      }
+    }
+    out += ch;
+  }
+
+  return out;
+}
+
+function makeJsonError(message, code = "AI_INVALID_JSON") {
+  const err = new Error(message);
+  err.code = code;
+  return err;
+}
+
 function parseCleanJSON(text) {
   if (!text || typeof text !== "string") {
-    throw new Error("AI response was empty.");
+    throw makeJsonError("AI response was empty.", "AI_EMPTY_RESPONSE");
   }
   const stripped = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
   const cleaned = stripped
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
     .replace(/```json/gi, "")
     .replace(/```/g, "")
     .trim();
 
+  if (!cleaned) {
+    throw makeJsonError("AI response was empty.", "AI_EMPTY_RESPONSE");
+  }
+
   try {
     return JSON.parse(cleaned);
-  } catch {
-    const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      return JSON.parse(jsonMatch[0]);
+  } catch (directErr) {
+    const { candidate, balanced, truncated } = extractBalancedJsonObject(cleaned);
+    if (!candidate) {
+      throw makeJsonError("AI output did not contain valid JSON.", "AI_INVALID_JSON");
     }
-    throw new Error("AI output did not contain valid JSON.");
+
+    if (truncated || !balanced) {
+      throw makeJsonError(
+        "AI output JSON appears truncated or incomplete.",
+        "AI_TRUNCATED"
+      );
+    }
+
+    try {
+      return JSON.parse(candidate);
+    } catch {
+      const noTrailingCommas = stripTrailingCommasOutsideStrings(candidate);
+      try {
+        return JSON.parse(noTrailingCommas);
+      } catch (repairErr) {
+        throw makeJsonError(
+          `AI output contained malformed JSON (${repairErr.message || directErr.message}).`,
+          "AI_INVALID_JSON"
+        );
+      }
+    }
   }
 }
 
@@ -155,7 +274,10 @@ function validateWithSchema(text, schema) {
     const details = result.error.issues
       .map((i) => `${i.path.join(".") || "root"}: ${i.message}`)
       .join("; ");
-    throw new Error(`AI response schema validation failed (${details})`);
+    throw makeJsonError(
+      `AI response schema validation failed (${details})`,
+      "AI_SCHEMA_INVALID"
+    );
   }
   return result.data;
 }

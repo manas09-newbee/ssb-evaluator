@@ -29,7 +29,7 @@ const CATEGORIES = [
     key: "hobbies_interests",
     label: "Hobbies and interests",
     target: 3,
-    batch: 1,
+    batch: 2,
     piqFields: ["hobbies", "sports", "extracurricular"],
   },
   {
@@ -43,7 +43,7 @@ const CATEGORIES = [
     key: "friends_social",
     label: "Friends and social behaviour",
     target: 2,
-    batch: 2,
+    batch: 1,
     piqFields: ["presentResidence", "education_graduation", "hobbies", "sports", "extracurricular"],
   },
   {
@@ -344,52 +344,47 @@ function sanitizePiqSummaryForPrompt(flatPiq = {}) {
   return summary;
 }
 
+const ANSWER_STUDIO_SYSTEM_PROMPT =
+  "You are a veteran Indian Armed Forces SSB Interviewing Officer creating PIQ Answer Studio preparation guides. Return ONLY a single valid RFC 8259 JSON object matching the requested schema. Escape all double quotes inside strings, omit trailing commas, and never invent missing candidate facts.";
+
+function parseBoundedTimeoutMs(envValue, fallback, min = 10000, max = 60000) {
+  const parsed = Number.parseInt(String(envValue || ""), 10);
+  if (!Number.isFinite(parsed) || parsed <= 0) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
 function buildBatchPrompt(batchNumber, categoriesInBatch, piqSummary) {
   const categorySpec = categoriesInBatch
-    .map((c) => `- "${c.key}" (${c.label}): generate EXACTLY ${c.target} questions`)
+    .map((c) => `- "${c.key}": EXACTLY ${c.target}`)
     .join("\n");
   const totalInBatch = categoriesInBatch.reduce((acc, c) => acc + c.target, 0);
 
-  return `
-You are a veteran Indian Armed Forces SSB Interviewing Officer helping a candidate prepare authentically for their personal interview through **PIQ Answer Studio**.
+  return `Generate EXACTLY ${totalInBatch} realistic, non-repetitive SSB personal interview questions with concise preparation model answers for batch ${batchNumber}.
 
-Generate EXACTLY ${totalInBatch} realistic, non-repetitive SSB interview questions and illustrative preparation model answers based ONLY on the candidate's supplied PIQ below.
-
-Required category distribution:
+Category counts:
 ${categorySpec}
 
-Supplied PIQ (ONLY use facts explicitly present here; blank/omitted fields mean UNAVAILABLE):
+Supplied PIQ (only explicit facts exist; missing fields are unavailable):
 ${JSON.stringify(piqSummary)}
 
-CRITICAL HONESTY & ANTI-FABRICATION RULES:
-1. Classify EVERY question's "answerSource" strictly as one of:
-   - "piq_based": ONLY when the supplied PIQ contains clear relevant facts that directly shape the answer. Include those exact facts in "piqDetailsUsed".
-   - "partially_personalized": When only partial facts exist. Use the known facts AND insert bracketed prompts like "[Add a genuine example from your college experience]" for missing specifics. List what is missing in "missingDetails".
-   - "illustrative": When the supplied PIQ does NOT contain relevant information for that question. Do NOT invent a family background, achievement, experience, hobby, friend story, previous attempt, or motivation. Instead provide a structured first-person answer framework with bracketed placeholders, leave "piqDetailsUsed" empty ([]), put 1–2 reflection questions in "reflectionQuestions", and explain in "modelAnswerRationale" how to personalize it honestly.
-2. Keep language natural, plain, grounded, and authentic to an SSB interview — NO corporate HR buzzwords, NO exaggerated heroics, NO memorized patriotic clichés.
-3. Avoid generic or artificially stuffed questions. Ask practical follow-up-worthy questions (e.g., routine, academic dips, hobby depth, actual responsibilities, family dynamics, previous attempts if mentioned, defence branch knowledge).
-4. Include 2–3 realistic potential follow-up questions in "suggestedFollowUps" for every item.
-5. Make every model answer an illustrative preparation example, NOT a claim about unverified events.
+Honesty rules:
+- answerSource="piq_based": ONLY when supplied PIQ facts directly support the answer; list them in piqDetailsUsed.
+- answerSource="partially_personalized": Partial facts exist; use bracketed placeholders like [Add real example] for missing specifics.
+- answerSource="illustrative": No relevant PIQ facts; NEVER fabricate family/friends/achievements/attempts/hobbies; leave piqDetailsUsed=[] and use bracketed placeholders.
 
-Return ONLY valid JSON (no markdown fences, no commentary) with this exact structure:
-{
-  "questions": [
-    {
-      "category": "one_of_the_exact_category_keys",
-      "question": "string",
-      "whyGenerated": "concise reason linked to PIQ or standard SSB interview structure",
-      "answerSource": "piq_based | partially_personalized | illustrative",
-      "modelAnswer": "natural first-person illustrative answer or placeholder framework",
-      "modelAnswerRationale": "why this answer structure works and how it stays authentic",
-      "piqDetailsUsed": ["exact facts used from PIQ, empty if illustrative"],
-      "missingDetails": ["details the candidate should add themselves"],
-      "personalizationTips": ["practical tips for making the answer genuinely theirs"],
-      "reflectionQuestions": ["1-2 questions to help candidate think of their real answer"],
-      "suggestedFollowUps": ["2-3 likely IO follow-up questions"]
-    }
-  ]
+Conciseness rules (keep every required item complete and valid JSON):
+- modelAnswer: 2-4 plain spoken first-person sentences (no clichés, no corporate jargon).
+- whyGenerated & modelAnswerRationale: 1 concise sentence each.
+- missingDetails, personalizationTips, reflectionQuestions: 1-2 short items each.
+- suggestedFollowUps: 2 realistic IO follow-up questions each.
+
+Return ONLY valid JSON:
+{"questions":[{"category":"category_key","question":"string","whyGenerated":"string","answerSource":"piq_based|partially_personalized|illustrative","modelAnswer":"string","modelAnswerRationale":"string","piqDetailsUsed":[],"missingDetails":[],"personalizationTips":[],"reflectionQuestions":[],"suggestedFollowUps":[]}]}`;
 }
-`;
+
+function buildBatchRepairPrompt(batchNumber, categoriesInBatch, piqSummary, errorReason) {
+  const base = buildBatchPrompt(batchNumber, categoriesInBatch, piqSummary);
+  return `${base}\n\nPREVIOUS OUTPUT ERROR: ${errorReason}\nRegenerate the complete valid JSON object for ALL requested categories. Keep each text field brief so the JSON completes cleanly without truncation. No markdown fences or extra text.`;
 }
 
 function enforceHonestClassification(item, flatPiq) {
@@ -544,36 +539,67 @@ function assembleExactlyTwentyQuestions(rawItems, flatPiq) {
   return ordered;
 }
 
+async function generateBatchWithMetrics(batchNumber, categoriesInBatch, piqSummary, { userId, hashSuffix }) {
+  const prompt = buildBatchPrompt(batchNumber, categoriesInBatch, piqSummary);
+  const geminiTimeoutMs = parseBoundedTimeoutMs(process.env.ANSWER_STUDIO_GEMINI_TIMEOUT_MS, 40000);
+  const groqTimeoutMs = parseBoundedTimeoutMs(process.env.ANSWER_STUDIO_GROQ_TIMEOUT_MS, 30000);
+  const maxOutputTokens = parseBoundedTimeoutMs(
+    process.env.ANSWER_STUDIO_MAX_OUTPUT_TOKENS,
+    6144,
+    2048,
+    16384
+  );
+
+  const startedAt = Date.now();
+  const result = await callWithFallback({
+    label: `AnswerStudio-B${batchNumber}`,
+    geminiCall: (signal) =>
+      generateWithGemini(prompt, {
+        signal,
+        responseMimeType: "application/json",
+        maxOutputTokens,
+        temperature: 0.2,
+        thinkingLevel: "minimal",
+        systemInstruction: ANSWER_STUDIO_SYSTEM_PROMPT,
+      }),
+    prompt,
+    timeoutMs: geminiTimeoutMs,
+    groqTimeoutMs,
+    groqOptions: {
+      jsonMode: true,
+      maxCompletionTokens: maxOutputTokens,
+      temperature: 0.1,
+      systemPrompt: ANSWER_STUDIO_SYSTEM_PROMPT,
+    },
+    repairPromptBuilder: (_invalidRaw, errReason) =>
+      buildBatchRepairPrompt(batchNumber, categoriesInBatch, piqSummary, errReason),
+    schema: answerStudioBatchSchema,
+    returnMetadata: true,
+    dedupeKey: userId ? `as-gen-b${batchNumber}:${userId}:${hashSuffix}` : null,
+  });
+
+  const elapsedMs = Date.now() - startedAt;
+  const itemCount = result.data?.questions?.length || 0;
+  console.info(
+    `[Answer Studio Batch ${batchNumber}] provider=${result.provider || "unknown"} elapsedMs=${elapsedMs} items=${itemCount} retryUsed=${Boolean(result.retryUsed)}`
+  );
+
+  return result;
+}
+
 async function generateTwentyQuestions(flatPiq, { userId, piqHash } = {}) {
   const piqSummary = sanitizePiqSummaryForPrompt(flatPiq);
   const batch1Categories = CATEGORIES.filter((c) => c.batch === 1);
   const batch2Categories = CATEGORIES.filter((c) => c.batch === 2);
 
-  const batch1Prompt = buildBatchPrompt(1, batch1Categories, piqSummary);
-  const batch2Prompt = buildBatchPrompt(2, batch2Categories, piqSummary);
-
   const hashSuffix = piqHash
     ? piqHash.slice(0, 16)
     : crypto.createHash("sha256").update(JSON.stringify(piqSummary)).digest("hex").slice(0, 16);
 
-  // Cost-optimized 2 structured AI calls instead of 20 individual calls
+  // Cost-optimized 2 balanced structured AI calls (11 + 9 questions)
   const [batch1Result, batch2Result] = await Promise.all([
-    callWithFallback({
-      geminiCall: (signal) => generateWithGemini(batch1Prompt, { signal }),
-      prompt: batch1Prompt,
-      timeoutMs: 35000,
-      schema: answerStudioBatchSchema,
-      returnMetadata: true,
-      dedupeKey: userId ? `as-gen-b1:${userId}:${hashSuffix}` : null,
-    }),
-    callWithFallback({
-      geminiCall: (signal) => generateWithGemini(batch2Prompt, { signal }),
-      prompt: batch2Prompt,
-      timeoutMs: 35000,
-      schema: answerStudioBatchSchema,
-      returnMetadata: true,
-      dedupeKey: userId ? `as-gen-b2:${userId}:${hashSuffix}` : null,
-    }),
+    generateBatchWithMetrics(1, batch1Categories, piqSummary, { userId, hashSuffix }),
+    generateBatchWithMetrics(2, batch2Categories, piqSummary, { userId, hashSuffix }),
   ]);
 
   const combinedRaw = [

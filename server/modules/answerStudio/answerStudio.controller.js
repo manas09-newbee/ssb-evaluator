@@ -29,6 +29,15 @@ function handleServiceError(error, res, next, fallbackMessage) {
     return res.status(504).json({
       code: "AI_TIMEOUT",
       message: "AI request timed out. Your saved PIQ and drafts are safe — please retry.",
+      ...(error.diagnostics ? { diagnostics: error.diagnostics } : {}),
+    });
+  }
+
+  if (error.code === "AI_TRUNCATED") {
+    return res.status(502).json({
+      code: "AI_TRUNCATED",
+      message: "AI response was truncated before completing. Your saved PIQ and drafts are safe — please retry.",
+      ...(error.diagnostics ? { diagnostics: error.diagnostics } : {}),
     });
   }
 
@@ -36,6 +45,7 @@ function handleServiceError(error, res, next, fallbackMessage) {
     return res.status(502).json({
       code: "AI_EVALUATION_FAILED",
       message: "AI providers could not complete the request. Your data has been preserved.",
+      ...(error.diagnostics ? { diagnostics: error.diagnostics } : {}),
     });
   }
 
