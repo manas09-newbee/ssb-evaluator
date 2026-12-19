@@ -7,6 +7,12 @@ const { parseCleanJSON, answerStudioBatchSchema } = require("../services/aiSchem
 const {
   generateTwentyQuestions,
   CATEGORIES,
+  FALLBACK_TEMPLATES,
+  hasPlaceholderPrompt,
+  buildBatchPrompt,
+  sanitizePiqSummaryForPrompt,
+  enforceHonestClassification,
+  assembleExactlyTwentyQuestions,
 } = require("../modules/answerStudio/answerGeneration.service");
 const { aiSemaphore } = require("../services/aiLimiter");
 
@@ -118,7 +124,7 @@ describe("Answer Studio generation pipeline reliability", () => {
     for (const call of capturedOptions) {
       assert.equal(call.opts.responseMimeType, "application/json");
       assert.equal(call.opts.thinkingLevel, "minimal");
-      assert.equal(call.opts.maxOutputTokens, 6144);
+      assert.equal(call.opts.maxOutputTokens, 8192);
       assert.ok(call.opts.systemInstruction.includes("RFC 8259 JSON"));
     }
 
@@ -199,7 +205,7 @@ describe("Answer Studio generation pipeline reliability", () => {
     };
     groqService.generateWithGroq = async (prompt, _img, opts) => {
       assert.equal(opts.jsonMode, true);
-      assert.equal(opts.maxCompletionTokens, 6144);
+      assert.equal(opts.maxCompletionTokens, 8192);
       return makeItemsForBatch(String(prompt));
     };
 
@@ -456,5 +462,116 @@ describe("Answer Studio generation pipeline reliability", () => {
     // Restore env
     process.env.GEMINI_API_KEY = origEnv.GEMINI_API_KEY;
     process.env.GROQ_API_KEY = origEnv.GROQ_API_KEY;
+  });
+
+  // 8. Model answer depth, prompt rules, and anti-fabrication across multiple PIQ profiles
+  it("Model answer quality: enforces 120-200 word coaching guidance, rich fallback templates, and strict non-fabrication across profiles", () => {
+    const countWords = (text) => String(text || "").trim().split(/\s+/).filter(Boolean).length;
+
+    // 8a. All 20 fallback templates meet realistic depth & anti-cliché rules
+    const allFallbacks = Object.values(FALLBACK_TEMPLATES).flat();
+    assert.equal(allFallbacks.length, 20);
+    for (const tpl of allFallbacks) {
+      const wc = countWords(tpl.modelAnswer);
+      assert.ok(wc >= 105 && wc <= 210, `Expected 105-210 words for "${tpl.question}", got ${wc}`);
+      assert.ok(hasPlaceholderPrompt(tpl.modelAnswer), `Fallback must prompt candidate to fill real facts: "${tpl.question}"`);
+      assert.ok(tpl.missingDetails.length >= 2, `Expected specific missingDetails prompts for "${tpl.question}"`);
+      assert.ok(!/i am hardworking,\s*disciplined,\s*and honest/i.test(tpl.modelAnswer));
+      assert.ok(!/i am a perfectionist/i.test(tpl.modelAnswer));
+    }
+
+    // 8b. Batch prompt encodes 120-200 word target, cross-section personalization, and anti-fabrication rules
+    const batch1Cats = CATEGORIES.filter((c) => c.batch === 1);
+    const batch2Cats = CATEGORIES.filter((c) => c.batch === 2);
+    const richPrompt = buildBatchPrompt(1, batch1Cats, sanitizePiqSummaryForPrompt(SECRET_PIQ));
+    assert.ok(richPrompt.includes("120-200 words"));
+    assert.ok(richPrompt.includes("NEVER invent personal experiences"));
+    assert.ok(richPrompt.includes("OLQ jargon"));
+    assert.ok(richPrompt.includes("SECRET_CITY_9981"));
+
+    // 8c. Profile 1: Rich PIQ with placeholder inside supposed piq_based answer -> downgraded to partially_personalized
+    const downgraded = enforceHonestClassification(
+      {
+        category: "achievements_responsibilities",
+        question: "Describe a challenge you handled as Sports Captain.",
+        whyGenerated: "Assesses practical leadership.",
+        answerSource: "piq_based",
+        modelAnswer:
+          "As Sports Captain, I had to coordinate practices and match schedules across departments. During one tough tournament week, [Add one specific incident where the team fell behind or disagreed] and I worked with my teammates to keep communication calm and clear.",
+        modelAnswerRationale: "Specific leadership grounded in real duties.",
+        piqDetailsUsed: ["Sports Captain"],
+        missingDetails: [],
+      },
+      SECRET_PIQ
+    );
+    assert.equal(downgraded.answerSource, "partially_personalized");
+    assert.ok(downgraded.missingDetails.length >= 1);
+
+    // 8d. Profile 2: Incomplete PIQ (only name + entry) -> categories with no facts forced to illustrative & piqDetailsUsed=[]
+    const incompletePiq = { name: "Aarav Verma", entry: "AFCAT" };
+    const incompleteSummary = sanitizePiqSummaryForPrompt(incompletePiq);
+    assert.deepEqual(Object.keys(incompleteSummary).sort(), ["entry", "name"]);
+    const incompletePrompt = buildBatchPrompt(2, batch2Cats, incompleteSummary);
+    assert.ok(incompletePrompt.includes('{"entry":"AFCAT","name":"Aarav Verma"}'));
+    const assembledIncomplete = assembleExactlyTwentyQuestions(
+      [
+        {
+          category: "hobbies_interests",
+          question: "Tell me about your hobbies.",
+          whyGenerated: "Explores interests outside academics.",
+          answerSource: "piq_based",
+          modelAnswer: "I love photography and cycling every weekend.",
+          modelAnswerRationale: "Shows active hobbies.",
+          piqDetailsUsed: ["Photography", "Cycling"],
+          missingDetails: [],
+        },
+        {
+          category: "family_relationships",
+          question: "Tell me about your family.",
+          whyGenerated: "Explores family context.",
+          answerSource: "piq_based",
+          modelAnswer: "My father is an engineer and my mother is a teacher.",
+          modelAnswerRationale: "Concrete family background.",
+          piqDetailsUsed: ["Father: engineer"],
+          missingDetails: [],
+        },
+      ],
+      incompletePiq
+    );
+    assertExactTwentyDistribution(assembledIncomplete);
+    const hobbyQs = assembledIncomplete.filter((q) => q.category === "hobbies_interests");
+    const familyQs = assembledIncomplete.filter((q) => q.category === "family_relationships");
+    for (const q of [...hobbyQs, ...familyQs]) {
+      assert.equal(q.answerSource, "illustrative");
+      assert.deepEqual(q.piqDetailsUsed, []);
+      assert.ok(q.missingDetails.length >= 1);
+    }
+
+    // 8e. Profile 3: Non-traditional career / repeater PIQ preserves real facts cleanly without placeholders
+    const repeaterPiq = {
+      name: "Meera Nair",
+      presentOccupation: "Software Engineer, 2 years",
+      education_graduation: "B.Tech IT 2023, 8.1 CGPA",
+      hobbies: "Badminton, reading biographies",
+      entry: "CDS OTA",
+      attempts: "2",
+      previousSsbDetails: "22 SSB Bhopal, Conference Out",
+    };
+    const groundedDefence = enforceHonestClassification(
+      {
+        category: "defence_motivation",
+        question: "Why shift from software engineering to CDS OTA?",
+        whyGenerated: "Checks realistic motivation across work experience and attempts.",
+        answerSource: "piq_based",
+        modelAnswer:
+          "Over two years as a software engineer after completing my B.Tech in IT, I appreciated the problem-solving side of my work, yet I realized I want a career with wider human responsibility and outdoor leadership. My two earlier preparations, including reaching Conference at 22 SSB Bhopal, taught me to reflect honestly instead of taking shortcuts, and I am applying again through CDS OTA with a grounded understanding of academy training and service demands.",
+        modelAnswerRationale: "Links career experience and past attempt honestly.",
+        piqDetailsUsed: ["Software Engineer, 2 years", "B.Tech IT 2023", "CDS OTA", "22 SSB Bhopal, Conference Out"],
+        missingDetails: ["One specific learning from your Bhopal conference"],
+      },
+      repeaterPiq
+    );
+    assert.equal(groundedDefence.answerSource, "piq_based");
+    assert.equal(groundedDefence.piqDetailsUsed.length, 4);
   });
 });

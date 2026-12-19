@@ -505,11 +505,11 @@ function AnswerStudioPage() {
               aria-expanded={mobileNavOpen}
               aria-controls="studio-question-sidebar"
             >
-              <span>
-                Questions · {completedCount}/{totalCount} completed
+              <span className="studio-mobile-nav-left">
+                Question {activeQuestion.number || activeIndex + 1} of {totalCount}
               </span>
-              <span style={{ color: "var(--st-text-muted)", fontVariantNumeric: "tabular-nums" }}>
-                Q{activeQuestion.number || activeIndex + 1} {mobileNavOpen ? "▴" : "▾"}
+              <span className="studio-mobile-nav-right">
+                {completedCount}/{totalCount} done {mobileNavOpen ? "▴" : "▾"}
               </span>
             </button>
 
@@ -620,6 +620,7 @@ function AnswerStudioPage() {
 
             {showModelAnswer && (
               <ModelAnswerPanel
+                key={`model-${activeQuestion.questionId}`}
                 question={activeQuestion}
                 onCollapse={() => setShowModelAnswer(false)}
               />

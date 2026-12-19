@@ -63,34 +63,34 @@ const FALLBACK_TEMPLATES = {
       question: "Tell me about yourself, your place of maximum residence, and your daily routine.",
       whyGenerated: "Standard SSB opening question to assess self-awareness, clarity, and routine discipline.",
       modelAnswer:
-        "Sir/Ma'am, I am from [Add your city/district and one notable factual detail about it]. Currently, I am [Add your study/work status]. My day follows a structured routine: [Add your actual morning, study/work, fitness, and evening habits]. One habit I am actively working to improve is [Add one honest habit].",
-      modelAnswerRationale: "A crisp, chronological introduction shows structured thinking and lets the Interviewing Officer follow up on real habits.",
-      missingDetails: ["Your hometown details", "Your actual daily schedule", "One genuine habit you are improving"],
-      personalizationTips: ["Keep your introduction under 60–90 seconds.", "Name facts you can defend if cross-questioned."],
-      reflectionQuestions: ["What are two practical strengths you have demonstrated in daily life?", "What is one genuine weakness you are actively working on?"],
-      suggestedFollowUps: ["What two civic issues in your hometown need improvement?", "How do you plan your weekends differently from weekdays?"],
+        "Sir/Ma'am, I am [Add your name] and I have spent most of my life in [Add your city/district], a place known for [Add one genuine factual detail, such as its main industry, geography, or culture]. I completed my schooling from [Add your school/board] and am currently [Add your actual study, work, or preparation status]. On a typical weekday, my day begins around [Add wake-up time] with [Add your morning habit or fitness routine]. I dedicate the core hours between [Add time block] to [Add classes, work, or focused study], take a short break in the evening for [Add genuine hobby or physical activity], and spend some time before sleep reviewing the next day's priorities. One practical area I have been consciously improving is [Add one honest habit, such as starting earlier on less-preferred tasks or cutting phone distractions], and keeping a simple daily plan has helped me stay steadier.",
+      modelAnswerRationale: "A crisp, chronological introduction grounded in real habits lets the Interviewing Officer follow up smoothly and signals organized everyday living.",
+      missingDetails: ["Your hometown name and one factual detail about it", "Your current study/work status", "Your actual weekday schedule and one habit you are improving"],
+      personalizationTips: ["Aim to speak this naturally in about 60–75 seconds.", "Mention only facts about your city and routine that you can comfortably expand on if cross-questioned."],
+      reflectionQuestions: ["What are two practical habits from your routine that you rarely skip?", "What civic or local issue in your hometown genuinely bothers you, and why?"],
+      suggestedFollowUps: ["What two civic issues in your hometown need improvement?", "How do you spend your weekends differently from your weekdays?"],
     },
     {
       question: "What are your honest strengths and two areas you are actively working to improve?",
-      whyGenerated: "SSB officers evaluate self-awareness and honesty about personal limitations.",
+      whyGenerated: "SSB officers evaluate self-awareness, humility, and honesty about personal limitations.",
       modelAnswer:
-        "My key strength is [Add one specific strength, e.g. consistency in deadlines], which I demonstrated when [Add a real incident from academics, home, or college]. An area I am improving is [Add an honest weakness, e.g. overthinking before delegating tasks], and I am addressing it by [Add a concrete step you are currently taking].",
-      modelAnswerRationale: "Linking every strength to an incident and every weakness to an active corrective step signals maturity.",
-      missingDetails: ["A real incident backing your strength", "An honest weakness and corrective action"],
-      personalizationTips: ["Avoid cliché weaknesses like 'I am a perfectionist'.", "Show measurable effort toward improvement."],
-      reflectionQuestions: ["Which situation recently tested your patience or adaptability?", "What feedback do close friends or mentors give you most often?"],
-      suggestedFollowUps: ["Give me an example where that weakness affected your work.", "How do you measure whether you are improving on it?"],
+        "When I look honestly at how I handle day-to-day commitments, one strength I rely on is [Add one specific, grounded strength, e.g. staying organized when several deadlines overlap]. I noticed this clearly during [Add a real academic, home, or workplace period], when [Add what happened and the specific step you took to keep things on track]. On the other hand, there are two areas I am actively working on. First, I sometimes [Add an honest weakness, e.g. take too long comparing options before making a routine decision]. To counter that, I now [Add a concrete corrective habit you actually practice]. Second, [Add a second realistic area, e.g. speaking up quickly in unfamiliar groups or keeping consistency during busy weeks], which I am addressing by [Add practical step]. I know these are ongoing habits rather than finished traits, and noticing them early has made me much steadier.",
+      modelAnswerRationale: "Anchoring each strength to a real incident and each weakness to an active habit shows genuine self-reflection instead of rehearsed buzzwords.",
+      missingDetails: ["One specific strength with a real incident backing it", "Two genuine weaknesses you actually recognize", "Practical steps you are currently taking to improve them"],
+      personalizationTips: ["Skip cliché answers like 'I am a perfectionist' or 'I work too hard'.", "Choose weaknesses that are real yet clearly addressable through daily effort."],
+      reflectionQuestions: ["Which situation recently tested your patience or adaptability?", "What honest feedback do close friends or mentors give you most often?"],
+      suggestedFollowUps: ["Give me an example where that weakness actually caused a delay or mistake.", "How do you check whether you are genuinely improving on it?"],
     },
     {
       question: "Describe a recent personal setback and explain how you responded to it.",
-      whyGenerated: "Evaluates emotional balance, accountability, and ability to learn from failure.",
+      whyGenerated: "Evaluates emotional balance, personal accountability, and ability to learn from failure.",
       modelAnswer:
-        "In [Add timeframe], I faced a setback when [Describe the real academic, sports, or personal disappointment without blaming others]. Initially I felt [brief honest reflection], then I analyzed what went wrong: [Add 1–2 concrete causes]. I changed my approach by [Add specific steps], which resulted in [Add actual outcome or current progress].",
-      modelAnswerRationale: "Ownership without excuses is closely watched in SSB interviews.",
-      missingDetails: ["A real setback from your life", "Specific root causes and corrective action"],
-      personalizationTips: ["Take responsibility for your own mistakes rather than blaming circumstances.", "Focus most of the answer on recovery steps."],
-      reflectionQuestions: ["What decision would you handle differently if you faced that situation again?", "Who helped you keep perspective during that phase?"],
-      suggestedFollowUps: ["What did you change permanently after that experience?", "How do you keep calm when plans fail?"],
+        "A setback that genuinely stayed with me happened during [Add timeframe, e.g. my third semester / last year's exam or selection attempt], when [Describe the real academic, sports, work, or personal disappointment plainly]. At first, I was frustrated because [Add an honest brief reaction without blaming anyone else]. After a couple of days, I sat down and looked closely at what was actually within my control. I realized two specific gaps: [Add concrete cause 1, e.g. inconsistent revision or ignoring basics] and [Add concrete cause 2, e.g. not seeking feedback early enough]. Instead of waiting for motivation to return, I changed my routine by [Add 2–3 exact corrective actions you took]. The outcome was [Add what actually happened—improvement, partial recovery, or ongoing effort]. More than the result itself, that experience taught me to separate disappointment from excuses and rebuild from fundamentals.",
+      modelAnswerRationale: "Owning mistakes plainly and spending most of the answer on concrete recovery steps demonstrates emotional maturity and resilience.",
+      missingDetails: ["A real setback from your own life", "Two concrete causes you were responsible for", "Specific changes you made and the honest outcome"],
+      personalizationTips: ["Take ownership of your role rather than blaming teachers, teammates, or luck.", "It is completely fine if the recovery is still in progress—honesty carries more weight than a dramatic comeback."],
+      reflectionQuestions: ["What decision would you handle differently if you faced that phase again?", "Who helped you keep perspective while you worked through it?"],
+      suggestedFollowUps: ["What habit changed permanently after that experience?", "How do you keep your head clear right after a plan falls apart?"],
     },
   ],
   family_relationships: [
@@ -98,104 +98,104 @@ const FALLBACK_TEMPLATES = {
       question: "Tell me about your family members, what they do, and how you contribute at home.",
       whyGenerated: "Family background forms a core rapid-fire segment in SSB personal interviews.",
       modelAnswer:
-        "My family consists of [Add number of family members, parents' occupations, and siblings' current status]. At home, I take responsibility for [Add real household chores, budgeting, errands, or mentoring siblings]. Staying with/close to them has taught me [Add one real value backed by family context].",
-      modelAnswerRationale: "Officers check whether you genuinely understand and contribute to your family's day-to-day responsibilities.",
-      missingDetails: ["Actual family members' occupations and status", "Specific responsibilities you handle at home"],
-      personalizationTips: ["Know basic facts about your parents' work and approximate income.", "State practical chores rather than vague statements like 'I support my parents emotionally'."],
-      reflectionQuestions: ["Which specific household task do you own every week?", "How do family decisions get made at your home?"],
-      suggestedFollowUps: ["Who manages family finances and major decisions?", "What is one challenge your parents faced that shaped you?"],
+        "There are [Add exact number] members in my family: my father, [Add his actual occupation and a short factual detail], my mother, [Add her actual occupation or homemaking role], and [Add siblings' actual status, or note if you are an only child]. At home, I make sure I am not just a guest focusing on my own studies or work. I regularly handle [Add 2–3 real household responsibilities, e.g. grocery errands, utility bills, helping a younger sibling with studies, or managing maintenance tasks]. Growing up around [Add a real family dynamic or value you observed—without idealizing] taught me to stay practical about money, time, and mutual respect. Even when I am busy, checking in on my share of work at home keeps me grounded and mindful of the effort my parents put in every day.",
+      modelAnswerRationale: "Knowing practical facts about your family's day-to-day life and naming concrete chores proves genuine involvement rather than surface-level answers.",
+      missingDetails: ["Exact occupations and status of parents and siblings", "Real household tasks you consistently handle", "One genuine habit or value shaped by your family"],
+      personalizationTips: ["Know basic factual details about your parents' work, daily schedule, and approximate income.", "Name practical chores you actually do rather than vague phrases like 'I support my parents emotionally'."],
+      reflectionQuestions: ["Which specific household task would get delayed if you stopped doing it for a week?", "How are big financial or practical decisions usually discussed at home?"],
+      suggestedFollowUps: ["Who manages family finances and monthly budgeting at your home?", "What is one difficult phase your parents handled that influenced how you view responsibility?"],
     },
     {
       question: "Whom do you approach first in your family during a difficult decision, and why?",
-      whyGenerated: "Explores emotional openness, trust, and decision-making maturity within the family.",
+      whyGenerated: "Explores emotional openness, trust, and independent judgment within the family.",
       modelAnswer:
-        "When facing a difficult decision, I usually speak first with [Add the actual family member you trust most] because [Add a genuine quality, e.g. practical perspective or calm listening]. Before speaking to them, I try to [Add how you think through options yourself]. For example, when [Add a brief real situation], their advice helped me [Add outcome].",
-      modelAnswerRationale: "Balanced candidates seek perspective while still owning the final decision.",
-      missingDetails: ["Which family member you turn to", "A real decision example"],
-      personalizationTips: ["Show respect for elders while demonstrating independent thinking.", "Prepare a concrete example before the interview."],
-      reflectionQuestions: ["When did you last disagree with your parents, and how was it resolved?", "What quality do you admire most in your mother and father respectively?"],
-      suggestedFollowUps: ["Have you ever taken a decision against their initial advice?", "Who in the family comes to you for help?"],
+        "When I am facing a difficult decision, I usually speak first with [Add the actual family member you trust most] because [Add a genuine quality, e.g. they stay calm under pressure and ask practical questions instead of reacting emotionally]. Before I bring it to them, though, I try to think through the options on my own—what I am trying to achieve, what the risks are, and what I can realistically handle. For example, when I had to decide about [Add a brief real situation, such as choosing a stream, moving cities, or handling a career setback], I shared my rough plan with them. They pointed out [Add the useful perspective or concern they raised], which helped me adjust my approach and commit to [Add the decision and outcome]. I value their guidance deeply, while still remembering that the final accountability for the choice stays with me.",
+      modelAnswerRationale: "Seeking grounded perspective from family while still doing your own thinking reflects healthy balance between respect and independence.",
+      missingDetails: ["The actual family member you confide in", "A real decision example and the advice you received"],
+      personalizationTips: ["Keep the tone respectful and realistic rather than overly sentimental.", "Avoid saying 'I ask nobody' or 'I do whatever they say'—show thoughtful dialogue."],
+      reflectionQuestions: ["When did you last take a decision where you had to convince your family first?", "What different strengths do you admire in each parent?"],
+      suggestedFollowUps: ["Have you ever proceeded with a decision against their initial advice?", "Who in your family usually comes to you when they need practical help?"],
     },
     {
       question: "Tell me about a time you disagreed with a family member and how you resolved it.",
-      whyGenerated: "Tests maturity, respect, and conflict-resolution ability in close relationships.",
+      whyGenerated: "Tests composure, empathy, and conflict-resolution ability in close relationships.",
       modelAnswer:
-        "A disagreement came up regarding [Add a real, everyday topic such as career path, study plan, or household routine]. I listened to their concern, which was [Add their perspective fairly], and explained my reasoning clearly using [Add facts or plan]. We reached a middle ground by [Add actual resolution].",
-      modelAnswerRationale: "Healthy disagreement resolved constructively shows emotional poise and communication clarity.",
-      missingDetails: ["A genuine disagreement topic", "How the conversation ended constructively"],
-      personalizationTips: ["Avoid portraying family members negatively.", "Keep the focus on calm dialogue and mutual understanding."],
-      reflectionQuestions: ["What did you learn about your family member's perspective?", "How do you react when a conversation turns heated?"],
-      suggestedFollowUps: ["Would you handle that disagreement differently today?", "How do you balance family expectations with personal goals?"],
+        "A real disagreement at home came up when [Add a genuine, everyday topic—such as a career option, spending decision, study timeline, or household arrangement]. At the start, both sides had strong reasons: I felt [Add your honest reasoning plainly], while my [Add family member] was worried about [Add their concern fairly, without making them sound unreasonable]. Instead of continuing the argument right when voices could rise, we paused and revisited it with clearer facts. I laid out [Add what concrete plan, timeline, or comparison you shared] and also listened to what adjustment would give them confidence. We settled on [Add the actual resolution or middle ground]. Looking back, that conversation reminded me that disagreements at home usually come from different priorities rather than bad intentions, and staying patient makes it much easier to reach a workable answer.",
+      modelAnswerRationale: "Fairly representing the other person's viewpoint and reaching a calm middle ground shows emotional poise and mature communication.",
+      missingDetails: ["A genuine disagreement topic at home", "Your family member's real concern", "How the conversation actually ended"],
+      personalizationTips: ["Never portray family members harshly or make yourself look purely right.", "Stick to an everyday, believable incident you remember clearly."],
+      reflectionQuestions: ["What did you understand about their perspective only after the disagreement settled?", "How do you usually handle yourself when a conversation gets heated?"],
+      suggestedFollowUps: ["Would you approach that same disagreement differently today?", "How do you balance your parents' expectations with your own long-term goals?"],
     },
   ],
   education_academics: [
     {
       question: "Walk me through your academic journey from Class 10 onwards and explain any variations in your marks.",
-      whyGenerated: "SSB officers check consistency, effort, and honest accountability for academic trends.",
+      whyGenerated: "SSB officers check consistency, self-awareness, and honest accountability for academic trends.",
       modelAnswer:
-        "In Class 10 I scored [Add actual %/board/year], in Class 12 [Add actual %/stream/year], and in graduation [Add actual degree/% or CGPA]. Wherever there was a dip/rise, the practical reason was [Add honest reason such as transition to hostel, subject difficulty, or improved study routine]. That phase taught me [Add lesson].",
-      modelAnswerRationale: "Straightforward numbers with honest explanations prevent contradictions during rapid-fire questioning.",
-      missingDetails: ["Exact Class 10, Class 12, and graduation percentages/years", "Honest reason for any fluctuation"],
-      personalizationTips: ["Memorize your exact marks, passing years, and board names.", "Never make excuses—state what happened and what you adjusted."],
-      reflectionQuestions: ["Which academic period are you most proud of, and why?", "Were there subjects where you had to work unusually hard?"],
-      suggestedFollowUps: ["Which subjects did you enjoy most and least?", "Why did you choose your current stream or degree?"],
+        "I completed Class 10 from [Add school/board and year] with [Add exact percentage], followed by Class 12 in [Add stream/board and year] with [Add exact percentage], and then [Add graduation/diploma degree, institution, year, and CGPA or percentage]. Looking at the trend honestly, [Explain any dip or rise—e.g. a dip in Class 12 during the jump in syllabus or a steady rise once I fixed my study habits]. The main reason for that variation was [Add candid personal cause without blaming teachers or papers]. To get back on track, I adjusted by [Add concrete study change such as weekly revision, focusing on core concepts, or limiting distractions]. Overall, my academic record reflects both phases where I worked consistently and phases where I had to learn better self-discipline—and I now keep much closer track of fundamentals.",
+      modelAnswerRationale: "Accurate numbers paired with candid, excuse-free explanations keep your story consistent during rapid-fire questioning.",
+      missingDetails: ["Exact Class 10, Class 12, and graduation marks, boards, and passing years", "Honest reason behind any dip or jump in scores"],
+      personalizationTips: ["Double-check every percentage, year, and board name against your PIQ form.", "If your marks stayed steady, explain how you balanced academics with your other commitments."],
+      reflectionQuestions: ["Which academic phase are you genuinely most satisfied with, and why?", "Was there a semester or subject where you had to rebuild your confidence from scratch?"],
+      suggestedFollowUps: ["Which subjects did you enjoy the most and the least during graduation?", "Why did you choose your particular stream or degree after Class 12?"],
     },
     {
       question: "Which subject have you liked the most and which the least, and how did you handle the difficult one?",
-      whyGenerated: "Tests intellectual curiosity and persistence when dealing with less-preferred tasks.",
+      whyGenerated: "Tests intellectual curiosity and persistence when dealing with less-preferred work.",
       modelAnswer:
-        "My favorite subject was [Add real subject] because [Add practical reason linked to how you learned or applied it]. My toughest subject was [Add real subject] due to [Add specific difficulty]. To clear it well, I [Add concrete method such as daily practice problems, peer study, or faculty office hours] and achieved [Add actual result].",
-      modelAnswerRationale: "A future officer must stay effective even on work that does not come naturally.",
-      missingDetails: ["Favorite and least favorite subjects", "Study tactic used on the weaker subject"],
-      personalizationTips: ["Refresh fundamental concepts from your favorite subject—IOs often ask basic technical questions.", "Mention real steps taken to improve in the weaker subject."],
-      reflectionQuestions: ["Can you explain one core concept from your favorite subject in 30 seconds?", "How does your education help you in day-to-day problem solving?"],
-      suggestedFollowUps: ["Explain one practical application of your favorite subject.", "Who was your most influential teacher and why?"],
+        "The subject I enjoyed most was [Add real subject] because [Add practical reason—how it connects to real problems or why it clicked for you]. For example, [Add one concept, assignment, or practical lab you genuinely remember]. On the other hand, my toughest subject was [Add real subject], mostly because [Add specific hurdle, e.g. heavy theory retention, fast pace, or weak basics from earlier]. Rather than leaving it for the last week, I changed how I approached it: I [Add 2 concrete steps—breaking chapters into smaller targets, practicing past questions, or clarifying doubts with a friend or faculty member]. As a result, I [Add honest outcome, such as clearing it comfortably or improving my internal scores]. That taught me that disliking a subject doesn't excuse neglecting it—a practical system usually beats waiting for interest to appear.",
+      modelAnswerRationale: "Staying steady and systematic on work you do not naturally enjoy is directly relevant to everyday officer responsibilities.",
+      missingDetails: ["Your actual favorite and least-favorite subjects", "One concept/project you enjoyed and the study tactic used on the tough subject"],
+      personalizationTips: ["Brush up on core basics of your favorite subject—Interviewing Officers routinely ask simple applied questions from it.", "Keep the explanation of your weaker subject honest and matter-of-fact."],
+      reflectionQuestions: ["Can you explain one basic concept from your favorite subject in plain everyday words?", "Who was one teacher whose method actually changed how you studied?"],
+      suggestedFollowUps: ["Give me one practical real-world use of your favorite subject.", "How did you prepare differently for practical exams versus theory exams?"],
     },
     {
       question: "How have you spent your time since finishing your last qualification (or alongside current studies)?",
       whyGenerated: "Examines initiative, time utilization, and accountability during transition or preparation phases.",
       modelAnswer:
-        "Since [Add graduation/current semester], I have structured my time around [Add primary focus: exam prep, job, internship, or family work]. Alongside that, I maintain [Add real skill-building, reading, or fitness habit]. My measurable progress so far includes [Add concrete milestone].",
-      modelAnswerRationale: "Productive use of unstructured time is a strong indicator of self-discipline.",
-      missingDetails: ["Exact timeline of your current occupation/gap", "Concrete milestones or skills built"],
-      personalizationTips: ["Prepare honest specifics if you have a gap year.", "Highlight disciplined habits rather than generic claims."],
-      reflectionQuestions: ["What new skill or habit have you built in the last 6 months?", "If you are not selected in this attempt, what is your backup plan?"],
-      suggestedFollowUps: ["Why didn't you take up a full-time job during preparation?", "What is your realistic Plan B career path?"],
+        "Since [Add graduation date or current semester], my primary focus has been [Add real commitment—exam preparation, job, internship, higher studies, or helping at home]. Because unstructured time can easily slip away, I keep a predictable framework: [Add how you divide your hours across main work, reading/current affairs, and physical fitness]. Alongside that primary focus, I have been working on [Add one real practical skill, project, or steady habit] so that I keep growing beyond a single exam outcome. The tangible progress I can point to so far is [Add honest milestone—completed syllabus, project, work responsibility, or fitness benchmark]. Even on days when results feel slow, staying accountable to a clear routine keeps me purposeful and ready for what comes next.",
+      modelAnswerRationale: "Productive, honest use of unstructured time shows self-direction and guards against looking aimless during gap or transition periods.",
+      missingDetails: ["Exact timeline since your last qualification", "Your actual daily focus and one tangible milestone achieved"],
+      personalizationTips: ["If you have a gap period, address it plainly and factually—never feel defensive.", "Back claims of productivity with measurable habits or milestones."],
+      reflectionQuestions: ["What specific skill or habit have you built over the past six months?", "What is your practical timeline if you are not selected in this attempt?"],
+      suggestedFollowUps: ["Why did you choose this path instead of taking up a different job or course?", "What does your realistic Plan B look like over the next two years?"],
     },
   ],
   hobbies_interests: [
     {
       question: "What are your hobbies, how often do you practice them, and what practical depth have you built?",
-      whyGenerated: "SSB officers frequently probe hobbies to distinguish genuine interests from resume fillers.",
+      whyGenerated: "SSB officers frequently probe hobbies to distinguish genuine interests from casual fillers.",
       modelAnswer:
-        "My main hobby is [Add genuine hobby from your life]. I practice it [Add real frequency, e.g. 4 times a week for 45 minutes]. Over time I have learned [Add 1–2 concrete technical or practical facts about it], and I enjoy it because [Add honest reason].",
-      modelAnswerRationale: "Genuine hobbies show balanced personality and real curiosity beyond exam books.",
-      missingDetails: ["Specific genuine hobbies", "Frequency and practical knowledge gained"],
-      personalizationTips: ["Only list hobbies you actively practice and can answer factual questions about.", "Know basic terminology, rules, or gear related to your hobby."],
-      reflectionQuestions: ["When was the last time you practiced your hobby?", "What specific challenge or technique are you currently learning in it?"],
-      suggestedFollowUps: ["Who is a notable practitioner or benchmark in your hobby?", "How much time/budget do you allocate to it each month?"],
+        "The hobby I genuinely spend time on is [Add your real hobby]. It started when [Add briefly how you got into it], and now I practice it roughly [Add honest frequency, e.g. 3–4 evenings a week or on weekends]. What keeps me interested is [Add a concrete aspect—technique, discipline, creativity, or curiosity], not just passing time. Over the last year or so, I have learned [Add 1–2 genuine factual or technical details about it, such as a method, rule, tool, or recent piece you finished]. Honestly, I am still improving on [Add one aspect you want to get better at], which is part of why I stick with it. Having something outside exams and work also helps me reset my focus and stay curious in a practical way.",
+      modelAnswerRationale: "Demonstrating real frequency, basic technical knowledge, and honest limits proves your hobby is authentic rather than padded onto the form.",
+      missingDetails: ["Your actual active hobby", "Realistic frequency and 1–2 specific facts or skills learned from it"],
+      personalizationTips: ["Only claim hobbies you currently pursue and can answer basic factual questions about.", "Know common terminology, benchmarks, tools, or notable figures connected to your hobby."],
+      reflectionQuestions: ["When was the exact last time you practiced this hobby?", "What concrete technique or piece of knowledge in it took you the longest to learn?"],
+      suggestedFollowUps: ["Ask yourself: who is a respected practitioner or milestone in this field?", "Roughly how much time and budget do you put into it each month?"],
     },
     {
-      question: "Which sports or physical fitness activities do you pursue regularly, and what has team play taught you?",
-      whyGenerated: "Checks physical stamina, sportsmanship, and teamwork habits.",
+      question: "Which sports or physical fitness activities do you pursue regularly, and what has training taught you?",
+      whyGenerated: "Checks physical stamina, consistency, sportsmanship, and teamwork habits.",
       modelAnswer:
-        "For physical fitness and sports, I do [Add actual sport or fitness routine such as running, football, bodyweight training]. I train [Add honest days/week]. Playing/training regularly has taught me [Add practical takeaway backed by a real match or training moment].",
-      modelAnswerRationale: "Consistent fitness reflects discipline and readiness for academy training.",
-      missingDetails: ["Actual sport/fitness routine", "Frequency and real example"],
-      personalizationTips: ["Know basic rules, court/field dimensions, and current events of any sport you list.", "Be honest about your current fitness level."],
-      reflectionQuestions: ["What are your current timings or benchmarks (e.g. running distance/push-ups)?", "Describe a tense match or workout moment you handled well."],
-      suggestedFollowUps: ["What are two key rules or positions in your sport?", "How do you maintain fitness during busy exam weeks?"],
+        "To stay fit, I regularly [Add actual sport or fitness routine—e.g. play badminton, run, cycle, or do bodyweight workouts], usually about [Add honest number of days per week and session length]. Right now, my realistic level is [Add an honest current benchmark, e.g. 5 km run pace, match level, or workout consistency], and I am working gradually to improve [Add one clear physical target]. Beyond physical stamina, regular training taught me something simple during [Add a real match, rough training week, or comeback after a break]: staying consistent when you don't feel sharp matters far more than one intense session. On tough days, showing up and finishing the planned work has carried over directly into how I handle study or work pressure as well.",
+      modelAnswerRationale: "Balanced honesty about current fitness plus a steady habit speaks louder than exaggerated athletic claims.",
+      missingDetails: ["Your actual sport or fitness routine", "Honest frequency, current benchmark, and one real moment from training/play"],
+      personalizationTips: ["Revise standard rules, field/court dimensions, and basic tournaments of any sport listed on your PIQ.", "Be completely truthful about injuries, breaks, or current fitness level."],
+      reflectionQuestions: ["What happens to your fitness routine during heavy exam or work weeks?", "What did a close loss or difficult training day teach you about staying composed?"],
+      suggestedFollowUps: ["Explain two key rules or tactical positions in your sport.", "How do you recover or stay motivated after missing a week of training?"],
     },
     {
       question: "Tell me about an extra-curricular activity or skill you pursued outside compulsory academics.",
-      whyGenerated: "Explores initiative, breadth of interest, and social engagement.",
+      whyGenerated: "Explores self-starting initiative, breadth of interest, and practical teamwork.",
       modelAnswer:
-        "Outside academics, I got involved in [Add real activity: club, volunteering, event, coding, music, debate]. My specific role was [Add what you personally did]. The main challenge was [Add real obstacle] and we managed it by [Add concrete action].",
-      modelAnswerRationale: "Voluntary participation shows self-starter attitude and willingness to contribute to a group.",
-      missingDetails: ["Actual extra-curricular activity", "Your specific contribution"],
-      personalizationTips: ["Use 'I' for your exact tasks and 'we' for team outcomes.", "Stay grounded and accurate."],
-      reflectionQuestions: ["What skill from that activity still helps you today?", "Why did you pick that activity over others?"],
-      suggestedFollowUps: ["How did you manage studies alongside this activity?", "What would you improve if you organized it again?"],
+        "Outside compulsory academics, I chose to get involved in [Add real activity—such as a college club, community volunteering, event organizing, coding project, debate, or music]. What drew me to it was [Add simple honest reason]. My specific contribution was [Add clearly what YOU personally handled—tasks, coordination, preparation, or troubleshooting] rather than speaking only in general terms. One real challenge we ran into was [Add practical obstacle, e.g. low turnout, tight deadline, or coordination slip], and I helped resolve it by [Add concrete step you took]. Even though it wasn't graded, staying reliable for the group taught me how to balance commitments alongside studies and follow through on promises when nobody is forcing me to.",
+      modelAnswerRationale: "Distinguishing your exact personal role inside voluntary work highlights practical ownership and genuine initiative.",
+      missingDetails: ["Your actual extra-curricular activity", "Your specific personal role and one obstacle you helped handle"],
+      personalizationTips: ["Use 'I' strictly for your own tasks and 'we' for the team outcome.", "Stay modest and specific—small genuine contributions beat inflated titles."],
+      reflectionQuestions: ["What practical habit from that activity still shows up in your routine today?", "If you had to do it again, what one step would you change early on?"],
+      suggestedFollowUps: ["How did you prevent this activity from pulling down your academics?", "Did anyone disagree with how you handled your part of the task?"],
     },
   ],
   achievements_responsibilities: [
@@ -203,93 +203,93 @@ const FALLBACK_TEMPLATES = {
       question: "What positions of responsibility have you held, and what concrete challenge did you handle in one of them?",
       whyGenerated: "Directly explores organizing ability, ownership, and practical leadership.",
       modelAnswer:
-        "I held the role of [Add actual role in school, college, NCC, or home]. During [Add specific event or period], we faced [Add real problem]. I organized [Add 2–3 concrete actions you took], coordinated with [Add who you worked with], and achieved [Add real measurable outcome].",
-      modelAnswerRationale: "Leadership in SSB is assessed through everyday problem-solving rather than big titles.",
-      missingDetails: ["Actual position or informal responsibility", "One concrete challenge and your steps"],
-      personalizationTips: ["If you held no formal title, talk honestly about an informal responsibility at home or college.", "Avoid exaggerating small duties."],
-      reflectionQuestions: ["How were you chosen for that responsibility?", "What mistake did you make in that role and correct later?"],
-      suggestedFollowUps: ["How did you handle a team member who wasn't contributing?", "What resources or budget did you have to manage?"],
+        "I held the responsibility of [Add actual formal title—or an honest informal role at home, college, or work]. While handling it during [Add specific period or event], one practical problem came up: [Add the real issue, e.g. mismatched schedules, uneven participation, shortage of resources, or delays]. Rather than doing everything myself or pointing fingers, I first [Add step 1—clarifying the priority or checking facts with everyone involved]. Then I [Add step 2—splitting tasks fairly, setting simple check-ins, or solving the bottleneck], while staying available for the harder parts myself. We managed to [Add honest outcome, including anything that stayed imperfect]. Looking back, I learned that handling responsibility is less about giving directions and more about removing friction early so people know what is expected.",
+      modelAnswerRationale: "Leadership in an SSB interview is best demonstrated through calm, practical problem-solving rather than big titles or speeches.",
+      missingDetails: ["Your actual formal or informal responsibility", "One concrete challenge, the steps you took, and the real outcome"],
+      personalizationTips: ["If you held no formal title, talk candidly about an informal duty at home, in a project team, or in your neighborhood.", "Include one small mistake or adjustment you made—it makes the story much more believable."],
+      reflectionQuestions: ["How were you given or chosen for that role?", "What did you learn about handling a teammate who wasn't pulling their weight?"],
+      suggestedFollowUps: ["How did you deal with someone who disagreed with your plan?", "What resources, timing, or coordination limits did you have to work within?"],
     },
     {
       question: "What do you consider your most meaningful achievement so far, and why?",
-      whyGenerated: "Highlights what the candidate values and how much sustained effort they can put in.",
+      whyGenerated: "Highlights what the candidate values and the sustained effort behind their milestones.",
       modelAnswer:
-        "My most meaningful achievement is [Add a genuine achievement—academic, sporting, personal, or community]. What made it tough was [Add actual hurdle]. I worked toward it by [Add consistent effort over time]. Achieving it showed me [Add honest personal insight].",
-      modelAnswerRationale: "Officers care about effort and growth behind an achievement, not just the trophy.",
-      missingDetails: ["A genuine personal achievement", "Specific effort and obstacle overcome"],
-      personalizationTips: ["Pick an achievement you genuinely earned and can describe step-by-step.", "Keep the tone humble and factual."],
-      reflectionQuestions: ["Who supported you while working toward this goal?", "What goal are you working toward next?"],
-      suggestedFollowUps: ["How did that achievement change your routine or confidence?", "Would you have achieved it without peer or mentor support?"],
+        "The achievement that means the most to me personally is [Add a genuine achievement—academic, sporting, workplace, financial, or personal milestone]. It may not be the flashiest thing on paper, but it mattered to me because [Add why it felt hard or meaningful in your context]. Early on, I struggled with [Add real hurdle or early setback]. What eventually moved things forward was [Add consistent effort, habit change, or support you accepted and used well]. When it finally came together, the result was [Add actual factual outcome]. More than the recognition itself, it gave me quiet confidence that steady, unglamorous work over months can close gaps that look intimidating at the start—and I carry that same approach into bigger goals now.",
+      modelAnswerRationale: "Focusing on sustained effort and personal meaning rather than bragging shows grounded confidence and realistic self-worth.",
+      missingDetails: ["One genuine achievement you personally earned", "The real hurdle you faced and the sustained effort behind it"],
+      personalizationTips: ["Choose an achievement you can walk through step-by-step without hesitation.", "Acknowledge anyone who helped or guided you along the way."],
+      reflectionQuestions: ["What exact moment made you realize your approach was starting to work?", "Which goal are you putting that same quiet effort into right now?"],
+      suggestedFollowUps: ["Would you have achieved it without support from peers or family?", "How did achieving that change your daily standards afterward?"],
     },
     {
       question: "Describe a situation where a group task was falling behind schedule and you stepped in.",
       whyGenerated: "Tests practical initiative, cooperation, and calm execution under time pressure.",
       modelAnswer:
-        "During [Add real group project, college fest, or family task], we fell behind because [Add actual bottleneck]. I took initiative to [Add concrete plan: split tasks, clarify priorities, check progress], kept the tone supportive rather than blaming anyone, and we completed [Add honest outcome].",
-      modelAnswerRationale: "Clear task prioritization and steady cooperation reflect officer-like functioning.",
-      missingDetails: ["A real group situation", "Exact actions you personally took"],
-      personalizationTips: ["Focus on concrete steps, timelines, and teamwork.", "Mention what you learned about coordinating different personalities."],
-      reflectionQuestions: ["How did your teammates respond to your suggestions?", "What would you do earlier next time to prevent delays?"],
-      suggestedFollowUps: ["Did anyone disagree with your plan?", "How do you decide who gets which task in a team?"],
+        "During [Add real group project, college event, workplace task, or family effort], we fell behind our original timeline because [Add honest bottleneck—unclear task split, missing information, or competing deadlines]. Everyone was getting tense, which was slowing progress even further. I suggested pausing briefly to list only what had to finish first and what could wait. After checking what each person could realistically handle, I took up [Add your concrete share] and helped set simple progress checkpoints so nobody had to guess where things stood. When a small snag came up on [Add detail if applicable, or describe how you kept momentum], I stayed calm and focused on solving the task rather than assigning blame. We delivered [Add real outcome—completed on time, slightly trimmed, or learned what went wrong]. It reinforced how steady coordination helps a group regain control fast.",
+      modelAnswerRationale: "Calm prioritization, fair task division, and zero blame directly reflect dependable teamwork under pressure.",
+      missingDetails: ["A real group situation that slipped behind schedule", "The exact steps you personally took and how the group responded"],
+      personalizationTips: ["Avoid sounding like the lone hero who rescued an incompetent team—stay respectful of teammates.", "Stick to measurable tasks and realistic outcomes."],
+      reflectionQuestions: ["How did your teammates initially react when you suggested resetting the plan?", "What single change at the start would have prevented the delay altogether?"],
+      suggestedFollowUps: ["Did anyone push back on the revised plan?", "How do you decide who gets which task when time is short?"],
     },
   ],
   friends_social: [
     {
       question: "Describe your closest friends—what qualities do you appreciate in them, and what do they appreciate in you?",
-      whyGenerated: "Reveals peer adaptability, social values, and how the candidate functions in groups.",
+      whyGenerated: "Reveals peer adaptability, social values, and how the candidate functions in everyday groups.",
       modelAnswer:
-        "My closest friends are [Add general context, e.g. 2–3 friends from school/college/neighbourhood without unnecessary personal details]. What I appreciate most in them is [Add genuine qualities like honesty or reliability]. They generally rely on me for [Add honest role you play in the group].",
-      modelAnswerRationale: "Your friendships and honest awareness of them reflect social adaptability and loyalty.",
-      missingDetails: ["Real qualities you value in friends", "Your honest role among peers"],
-      personalizationTips: ["Avoid overly idealized descriptions of friends or yourself.", "Be ready to name one quality you dislike in a friend too."],
-      reflectionQuestions: ["What habit in people makes it hard for you to work with them?", "How quickly do you adjust when meeting a new group of people?"],
-      suggestedFollowUps: ["Tell me about a time you stood by a friend during a tough phase.", "How do you handle a friend whose habits conflict with your goals?"],
+        "My closest circle consists of a few friends from [Add general context, e.g. school, college, hostel, or neighborhood—no unnecessary full names]. What I genuinely appreciate in them is [Add 2 real qualities, e.g. being straightforward with feedback, keeping a sense of humor under stress, or showing up reliably when needed]. They aren't all similar to me—one is [Add brief honest contrast if applicable]—which keeps our conversations balanced. On the other hand, they usually turn to me when [Add your honest role in the group, e.g. organizing plans, listening calmly before reacting, or helping break down a practical task]. At the same time, they tease me honestly about [Add one mild real quirk or flaw], which keeps things grounded and reminds me not to take myself too seriously.",
+      modelAnswerRationale: "Balanced, un-idealized descriptions of friendships reveal genuine social awareness and self-deprecation without fake perfection.",
+      missingDetails: ["The real context of your closest friend circle", "What you genuinely value in them and your actual role in the group"],
+      personalizationTips: ["Keep descriptions realistic—avoid calling friends 'perfect' or listing generic adjectives.", "Be prepared to mention one habit you dislike in a friend and how you handle it."],
+      reflectionQuestions: ["What kind of behavior in a peer makes it difficult for you to collaborate with them?", "How quickly do you settle in when placed in an unfamiliar group?"],
+      suggestedFollowUps: ["Tell me about a time you supported a friend through a difficult phase.", "How do you handle it when a close friend's habits start clashing with your own goals?"],
     },
     {
       question: "How do you handle disagreements inside a peer group or when working with someone whose style differs from yours?",
       whyGenerated: "Assesses cooperation, empathy, and composure in team environments.",
       modelAnswer:
-        "When my approach differs from a teammate's, I first listen to understand their objective rather than reacting immediately. In [Add a real college/sports/work example], we compared both options on [Add practical criterion like time or fairness] and agreed on [Add actual compromise/outcome].",
-      modelAnswerRationale: "SSB looks closely at whether candidates can unite diverse peers around a common task.",
-      missingDetails: ["A real peer disagreement example", "Practical compromise reached"],
-      personalizationTips: ["Show firmness on the goal and flexibility on approach.", "Keep the example realistic and modest."],
-      reflectionQuestions: ["When is it better to adapt versus stand firm on your point?", "How do you keep communication open after a disagreement?"],
-      suggestedFollowUps: ["Have you ever had to say no to a close friend?", "What kind of people do you find easiest to lead?"],
+        "When my way of doing something clashes with a teammate's, my first check is whether we actually disagree on the goal or just on the method. Usually it's the method. For instance, during [Add a real college, sports, or work example], I preferred [Add your approach plainly] while my teammate favored [Add their approach fairly]. Rather than turning it into a personal contest, we laid out both approaches against [Add practical factor—time left, effort needed, or end quality]. We ended up [Add honest resolution—blending both, testing one first, or agreeing to their point]. Even after stepping back on a point, I make sure I still contribute fully to the agreed plan. Working with different personalities has taught me that staying clear on the outcome matters more than winning the argument.",
+      modelAnswerRationale: "Separating ego from the shared goal and committing to the final decision shows practical maturity in group settings.",
+      missingDetails: ["A real disagreement with a peer or teammate", "What practical standard helped you reach a decision"],
+      personalizationTips: ["Show firmness on shared standards and flexibility on personal preference.", "Use a modest everyday example rather than a dramatic story."],
+      reflectionQuestions: ["When do you feel it is necessary to stand firm rather than compromise?", "How do you keep communication comfortable the day after a disagreement?"],
+      suggestedFollowUps: ["Have you ever had to say no directly to a close friend?", "What kind of people do you find most challenging to work alongside?"],
     },
   ],
   defence_motivation: [
     {
-      question: "Why do you want to join the Indian Armed Forces specifically, and which branch/arm interests you most?",
+      question: "Why do you want to join the Indian Armed Forces specifically, and which branch or arm interests you most?",
       whyGenerated: "Core motivation question for every SSB entry to check informed commitment versus surface attraction.",
       modelAnswer:
-        "My motivation comes from [Add your honest personal reason—values, family influence, NCC exposure, or desire for purposeful service]. Specifically, I am drawn to [Add your target service/arm and entry] because [Add 1–2 factual reasons about its role and day-to-day responsibilities]. I also understand the demands of [Add realistic aspect like postings, discipline, or adaptability].",
-      modelAnswerRationale: "Officers value genuine, well-informed motivation grounded in realistic awareness of military life.",
-      missingDetails: ["Your honest personal reason for choosing Defence", "Your preferred service/arm/corps and why"],
-      personalizationTips: ["Research the structure, ranks, recent modernization, and role of your chosen arm.", "Avoid memorized patriotic slogans; speak plainly and sincerely."],
-      reflectionQuestions: ["What realistic hardship of Armed Forces life are you most prepared for?", "Which specific arm/branch suits your educational background best?"],
-      suggestedFollowUps: ["Name two major operational roles or equipment of your preferred branch.", "What distinguishes Armed Forces leadership from corporate management?"],
+        "My interest in joining the Indian Armed Forces developed gradually from [Add your honest personal reason—e.g. exposure through family/NCC, respect for purposeful work, wanting responsibility beyond a desk routine, or a specific turning point]. What draws me specifically to [Add your target service, entry, and preferred arm/branch] is [Add 1–2 factual reasons linking its actual role with your background, education, or strengths]. I also try to look at the choice realistically rather than romantically: it brings frequent transfers, tough postings, strict accountability, and long stretches away from home. Knowing those demands upfront, I still find the combination of meaningful service, constant learning, and leading real teams under responsibility far more compelling than a purely commercial career. That is why I am preparing seriously for [Add entry name] rather than treating it as a casual option.",
+      modelAnswerRationale: "Realistic awareness of military demands paired with personal, non-slogan motivation signals mature and informed commitment.",
+      missingDetails: ["Your honest personal starting point for considering Defence", "Your preferred service/arm/corps and factual reasons linking it to your background"],
+      personalizationTips: ["Revise the core role, rank structure, training academy, and recent updates of your chosen service and arm.", "Skip memorized patriotic slogans; speak plainly and sincerely about why this life suits you."],
+      reflectionQuestions: ["Which realistic hardship of Armed Forces life have you thought about most honestly?", "How does your educational or personal background connect to your preferred branch?"],
+      suggestedFollowUps: ["Name two key operational roles or equipment of your preferred branch.", "How is leadership in the Armed Forces different from leadership in a corporate team?"],
     },
     {
       question: "How have you prepared for this entry, and what did you learn from any previous attempts (if applicable)?",
       whyGenerated: "Examines persistence, self-reflection, and disciplined preparation habits.",
       modelAnswer:
-        "For this entry, I focused on [Add real preparation steps: academics, physical fitness, current affairs, communication]. [If repeater: From my previous SSB attempt(s), I reflected on specific gaps such as ____ and worked on ____.] My focus today is bringing honest, structured responses backed by real habits.",
-      modelAnswerRationale: "Sincere reflection and steady self-improvement indicate trainability and resilience.",
-      missingDetails: ["Exact preparation steps you took", "Previous SSB learnings if you are a repeater"],
-      personalizationTips: ["Never blame previous SSB assessors or boards if you are a repeater.", "Keep notes on recent national/defence affairs."],
-      reflectionQuestions: ["If this is your first attempt, how did you plan your preparation?", "What current defence news item caught your attention recently?"],
-      suggestedFollowUps: ["Tell me about two recent geopolitical events affecting India's security.", "What is your honest Plan B if you do not get recommended?"],
+        "To prepare seriously for [Add your target entry], I divided my preparation into three steady parts: building clarity on my own life and PIQ basics, staying updated on current national and defence developments, and keeping up a regular physical routine of [Add your actual workout or sport]. I also practiced expressing my thoughts clearly without memorizing scripted replies. [If you have attended an SSB before: From my earlier attempt at ____, I noticed specific areas to sharpen such as ____, and I adjusted my routine by ____ rather than blaming external factors. If this is your first attempt, remove this bracketed part and mention how you planned your first serious preparation.] My aim going into the board is simply to present myself honestly, stay attentive to the process, and learn from whatever feedback the experience brings.",
+      modelAnswerRationale: "Consistent, grounded preparation and blame-free reflection on past attempts indicate trainability and steadiness.",
+      missingDetails: ["Specific preparation habits you actually followed", "Previous SSB lessons honestly stated (if repeater)"],
+      personalizationTips: ["Never blame previous assessors or board conditions if you are a repeater.", "Keep brief notes on recent national, neighbourhood, and defence current affairs."],
+      reflectionQuestions: ["What single gap in your preparation did you fix most deliberately this time?", "Which recent national or defence news story made you think carefully?"],
+      suggestedFollowUps: ["Tell me about two recent geopolitical developments affecting India's security.", "What did you change in your daily routine over the last three months?"],
     },
     {
       question: "What are your medium-term career goals if selected—and what is your practical alternative plan if not?",
-      whyGenerated: "Tests pragmatic planning, ambition, and emotional steadiness.",
+      whyGenerated: "Tests pragmatic planning, grounded ambition, and emotional steadiness.",
       modelAnswer:
-        "If recommended, my focus will be completing academy training sincerely, building strong technical and field fundamentals in [Add preferred arm/branch], and earning the trust of the troops I lead. Alongside preparing seriously, my practical fallback plan is [Add real backup path based on your education/skills] so I stay productive and independent.",
-      modelAnswerRationale: "Having a realistic backup plan does not reduce commitment—it proves clear judgment and maturity.",
-      missingDetails: ["Your realistic career backup plan based on your degree/experience", "Specific arm/branch preference"],
-      personalizationTips: ["Name a concrete, actionable fallback rather than 'I'll keep trying forever'.", "Align your fallback with skills you already possess."],
-      reflectionQuestions: ["What step have you taken to keep your fallback career viable?", "How do you define success five years from now?"],
-      suggestedFollowUps: ["Why would you still choose Defence over a higher-paying civilian role?", "What quality of a junior officer matters most in the first two years?"],
+        "If recommended, my first goal is straightforward: complete academy training earnestly, build strong fundamentals in [Add preferred service/arm or technical role], and earn the trust of the people I work with through competence and consistency rather than rushing ahead. Over the next few years, I want to become an officer who stays calm under pressure and understands his responsibilities thoroughly from the ground up. At the same time, I stay realistic about selection being competitive. If I do not make it in this entry, my practical alternative plan is [Add a concrete, actionable Plan B linked to your actual degree, job skills, or exams], and I am keeping that path viable by [Add real step you take or plan]. Having a clear Plan B doesn't weaken my commitment—it keeps me steady, responsible, and independent.",
+      modelAnswerRationale: "Balancing earnest military ambition with a concrete civilian fallback proves realistic judgment and emotional maturity.",
+      missingDetails: ["Your preferred arm/branch focus during early service", "A specific, actionable Plan B aligned with your education or work experience"],
+      personalizationTips: ["Avoid saying 'I have no Plan B' or 'I will keep trying endlessly'.", "Name a realistic career path you already have the qualifications to pursue."],
+      reflectionQuestions: ["What step have you taken so far to keep your fallback career realistic?", "How do you define meaningful progress five years from now, in either path?"],
+      suggestedFollowUps: ["If your Plan B offers higher pay or comfort, why would you still prefer Defence?", "What habit of a newly commissioned officer matters most in the first two years?"],
     },
   ],
 };
@@ -344,8 +344,15 @@ function sanitizePiqSummaryForPrompt(flatPiq = {}) {
   return summary;
 }
 
+const PLACEHOLDER_PROMPT_REGEX =
+  /\[[^\]]*(?:\badd\b|\binsert\b|\bdescribe\b|\byour\b|\bmention\b|\bname\b|\bspecify\b|\bexplain\b|\bgive\b|\bexample\b|\breal\b|\bexact\b|\bif you\b|\b____)[^\]]*\]/i;
+
+function hasPlaceholderPrompt(text) {
+  return typeof text === "string" && PLACEHOLDER_PROMPT_REGEX.test(text);
+}
+
 const ANSWER_STUDIO_SYSTEM_PROMPT =
-  "You are a veteran Indian Armed Forces SSB Interviewing Officer creating PIQ Answer Studio preparation guides. Return ONLY a single valid RFC 8259 JSON object matching the requested schema. Escape all double quotes inside strings, omit trailing commas, and never invent missing candidate facts.";
+  "You are a veteran Indian Armed Forces SSB Interviewing Officer and personal interview coach creating PIQ Answer Studio preparation guides. Write realistic, detailed, conversational first-person model answers that genuinely help candidates speak maturely in an actual SSB interview. Return ONLY a single valid RFC 8259 JSON object matching the requested schema. Escape all double quotes inside strings, omit trailing commas, and never invent missing candidate facts, achievements, incidents, certificates, or activities.";
 
 function parseBoundedTimeoutMs(envValue, fallback, min = 10000, max = 60000) {
   const parsed = Number.parseInt(String(envValue || ""), 10);
@@ -359,24 +366,54 @@ function buildBatchPrompt(batchNumber, categoriesInBatch, piqSummary) {
     .join("\n");
   const totalInBatch = categoriesInBatch.reduce((acc, c) => acc + c.target, 0);
 
-  return `Generate EXACTLY ${totalInBatch} realistic, non-repetitive SSB personal interview questions with concise preparation model answers for batch ${batchNumber}.
+  return `Generate EXACTLY ${totalInBatch} realistic, non-repetitive SSB personal interview questions with genuinely useful, detailed preparation model answers for batch ${batchNumber}.
 
 Category counts:
 ${categorySpec}
 
-Supplied PIQ (only explicit facts exist; missing fields are unavailable):
+Supplied PIQ (ONLY these explicit facts exist; missing fields are unavailable):
 ${JSON.stringify(piqSummary)}
 
-Honesty rules:
-- answerSource="piq_based": ONLY when supplied PIQ facts directly support the answer; list them in piqDetailsUsed.
-- answerSource="partially_personalized": Partial facts exist; use bracketed placeholders like [Add real example] for missing specifics.
-- answerSource="illustrative": No relevant PIQ facts; NEVER fabricate family/friends/achievements/attempts/hobbies; leave piqDetailsUsed=[] and use bracketed placeholders.
+A. MODEL ANSWER DEPTH (120-200 words target):
+- Target roughly 120-200 words per modelAnswer calibrated by question complexity.
+- Simple factual/routine questions may be ~95-135 words so they stay crisp and natural.
+- Questions on failures/setbacks, leadership, responsibilities, disagreements, motivation, or personal turning points MUST receive fuller ~150-200 word treatment with substance and reflection.
+- Never pad with repetitive or filler sentences.
 
-Conciseness rules (keep every required item complete and valid JSON):
-- modelAnswer: 2-4 plain spoken first-person sentences (no clichés, no corporate jargon).
-- whyGenerated & modelAnswerRationale: 1 concise sentence each.
-- missingDetails, personalizationTips, reflectionQuestions: 1-2 short items each.
-- suggestedFollowUps: 2 realistic IO follow-up questions each.
+B. PERSONALIZATION & CROSS-SECTION SYNTHESIS:
+- Use supplied PIQ details as the primary source and connect relevant sections naturally (e.g., education + present occupation + hobbies + sports + positionsOfResponsibility + residence + family context + entry/attempts).
+- Explain what the candidate actually did or plans, what happened, what they learned, and how it shaped their approach.
+- Make each answer sound like something a real, mature candidate would naturally say aloud to an Interviewing Officer.
+
+C. AUTHENTICITY & ANTI-FABRICATION (STRICT):
+- NEVER invent personal experiences, incidents, awards, certificates, scores, ranks, timings, hostel stays, NCC camps, volunteering, clubs, or responsibilities not explicitly present in the PIQ.
+- NEVER assume an activity just because it is common among SSB aspirants.
+- answerSource="piq_based": ONLY when explicit supplied PIQ facts fully support the answer with NO bracketed placeholders; list exact facts in piqDetailsUsed.
+- answerSource="partially_personalized": When real PIQ facts apply but specific incidents/lessons/reflections are missing. Use the supplied PIQ facts AND insert clear bracketed prompts like [Add one specific incident where ...] so the candidate fills in truth instead of fiction.
+- answerSource="illustrative": When relevant PIQ facts are missing. Leave piqDetailsUsed=[], NEVER pretend an illustrative example is the candidate's real life, use bracketed prompts clearly, and list specific details to fill in inside missingDetails.
+
+D. NATURAL SPOKEN STRUCTURE (use organically, never force on every question):
+Where appropriate, flow naturally through:
+1. Direct response to the question
+2. Relevant PIQ-grounded situation or personal example prompt
+3. What the candidate did, adjusted, or learned
+4. Balanced reflection connecting back to the question
+
+E. SSB INTERVIEW QUALITY:
+- Conversational, calm, confident, mature first-person voice.
+- NO memorized textbook or coaching-academy clichés.
+- NO excessive OLQ jargon (avoid stuffing terms like "effective intelligence", "social adaptability", "organizing ability", "dynamism" into spoken answers).
+- NO generic unbacked claims like "I am hardworking, disciplined, and honest" or "I am a perfectionist".
+- Include balanced self-reflection, honest limitations/weaknesses, and realistic lessons—avoid artificially perfect answers.
+
+F. METADATA (concise so JSON completes cleanly):
+- whyGenerated: 1 crisp sentence explaining what the IO evaluates.
+- modelAnswerRationale: 1-2 concise sentences explaining why this structure and tone work in an SSB interview.
+- piqDetailsUsed: exact supplied PIQ facts referenced ([] if illustrative).
+- missingDetails: 2-3 specific personal details the candidate should add.
+- personalizationTips: 2 practical, non-generic tips.
+- reflectionQuestions: 2 short prompts to help the candidate recall genuine memories.
+- suggestedFollowUps: 2 realistic IO follow-up questions.
 
 Return ONLY valid JSON:
 {"questions":[{"category":"category_key","question":"string","whyGenerated":"string","answerSource":"piq_based|partially_personalized|illustrative","modelAnswer":"string","modelAnswerRationale":"string","piqDetailsUsed":[],"missingDetails":[],"personalizationTips":[],"reflectionQuestions":[],"suggestedFollowUps":[]}]}`;
@@ -384,16 +421,23 @@ Return ONLY valid JSON:
 
 function buildBatchRepairPrompt(batchNumber, categoriesInBatch, piqSummary, errorReason) {
   const base = buildBatchPrompt(batchNumber, categoriesInBatch, piqSummary);
-  return `${base}\n\nPREVIOUS OUTPUT ERROR: ${errorReason}\nRegenerate the complete valid JSON object for ALL requested categories. Keep each text field brief so the JSON completes cleanly without truncation. No markdown fences or extra text.`;
+  return `${base}\n\nPREVIOUS OUTPUT ERROR: ${errorReason}\nRegenerate the complete valid JSON object for ALL requested categories. Keep modelAnswer rich and realistic (~110-165 words, never fabricating facts), while keeping each metadata array to 1-2 crisp items so the JSON finishes completely without truncation. No markdown fences or extra text.`;
 }
 
 function enforceHonestClassification(item, flatPiq) {
   const support = getCategorySupportLevel(item.category, flatPiq);
+  const modelAnswer = String(item.modelAnswer || "").trim();
+  const containsPlaceholders = hasPlaceholderPrompt(modelAnswer);
+
   let answerSource = item.answerSource;
-  let piqDetailsUsed = Array.isArray(item.piqDetailsUsed) ? item.piqDetailsUsed.slice(0, 6) : [];
-  let missingDetails = Array.isArray(item.missingDetails) ? item.missingDetails.slice(0, 6) : [];
+  let piqDetailsUsed = Array.isArray(item.piqDetailsUsed)
+    ? item.piqDetailsUsed.map((s) => String(s || "").trim()).filter(Boolean).slice(0, 6)
+    : [];
+  let missingDetails = Array.isArray(item.missingDetails)
+    ? item.missingDetails.map((s) => String(s || "").trim()).filter(Boolean).slice(0, 6)
+    : [];
   let reflectionQuestions = Array.isArray(item.reflectionQuestions)
-    ? item.reflectionQuestions.slice(0, 3)
+    ? item.reflectionQuestions.map((s) => String(s || "").trim()).filter(Boolean).slice(0, 3)
     : [];
 
   if (support.level === "none") {
@@ -413,8 +457,17 @@ function enforceHonestClassification(item, flatPiq) {
     if (missingDetails.length === 0) {
       missingDetails = ["Add one concrete real-life incident to support the facts listed in your PIQ."];
     }
+  } else if (answerSource === "piq_based" && containsPlaceholders) {
+    // An answer containing bracketed prompts still needs candidate specifics and cannot be claimed fully PIQ-based
+    answerSource = "partially_personalized";
+    if (missingDetails.length === 0) {
+      missingDetails = ["Fill in the bracketed prompts in the model answer using your real experiences."];
+    }
   } else if (answerSource === "illustrative") {
     piqDetailsUsed = [];
+    if (missingDetails.length === 0) {
+      missingDetails = ["Add your own real experiences to replace the illustrative framing."];
+    }
     if (reflectionQuestions.length === 0) {
       reflectionQuestions = [
         "Which real example from your own experience fits this question best?",
@@ -429,16 +482,16 @@ function enforceHonestClassification(item, flatPiq) {
     question: String(item.question || "").trim(),
     whyGenerated: String(item.whyGenerated || "").trim(),
     answerSource,
-    modelAnswer: String(item.modelAnswer || "").trim(),
+    modelAnswer,
     modelAnswerRationale: String(item.modelAnswerRationale || "").trim(),
     piqDetailsUsed,
     missingDetails,
     personalizationTips: Array.isArray(item.personalizationTips)
-      ? item.personalizationTips.slice(0, 5)
+      ? item.personalizationTips.map((s) => String(s || "").trim()).filter(Boolean).slice(0, 5)
       : [],
     reflectionQuestions,
     suggestedFollowUps: Array.isArray(item.suggestedFollowUps)
-      ? item.suggestedFollowUps.slice(0, 4)
+      ? item.suggestedFollowUps.map((s) => String(s || "").trim()).filter(Boolean).slice(0, 4)
       : [],
   };
 }
@@ -541,11 +594,11 @@ function assembleExactlyTwentyQuestions(rawItems, flatPiq) {
 
 async function generateBatchWithMetrics(batchNumber, categoriesInBatch, piqSummary, { userId, hashSuffix }) {
   const prompt = buildBatchPrompt(batchNumber, categoriesInBatch, piqSummary);
-  const geminiTimeoutMs = parseBoundedTimeoutMs(process.env.ANSWER_STUDIO_GEMINI_TIMEOUT_MS, 40000);
-  const groqTimeoutMs = parseBoundedTimeoutMs(process.env.ANSWER_STUDIO_GROQ_TIMEOUT_MS, 30000);
+  const geminiTimeoutMs = parseBoundedTimeoutMs(process.env.ANSWER_STUDIO_GEMINI_TIMEOUT_MS, 45000);
+  const groqTimeoutMs = parseBoundedTimeoutMs(process.env.ANSWER_STUDIO_GROQ_TIMEOUT_MS, 40000);
   const maxOutputTokens = parseBoundedTimeoutMs(
     process.env.ANSWER_STUDIO_MAX_OUTPUT_TOKENS,
-    6144,
+    8192,
     2048,
     16384
   );
@@ -558,7 +611,7 @@ async function generateBatchWithMetrics(batchNumber, categoriesInBatch, piqSumma
         signal,
         responseMimeType: "application/json",
         maxOutputTokens,
-        temperature: 0.2,
+        temperature: 0.25,
         thinkingLevel: "minimal",
         systemInstruction: ANSWER_STUDIO_SYSTEM_PROMPT,
       }),
@@ -568,7 +621,7 @@ async function generateBatchWithMetrics(batchNumber, categoriesInBatch, piqSumma
     groqOptions: {
       jsonMode: true,
       maxCompletionTokens: maxOutputTokens,
-      temperature: 0.1,
+      temperature: 0.15,
       systemPrompt: ANSWER_STUDIO_SYSTEM_PROMPT,
     },
     repairPromptBuilder: (_invalidRaw, errReason) =>
@@ -627,6 +680,10 @@ async function generateTwentyQuestions(flatPiq, { userId, piqHash } = {}) {
 module.exports = {
   CATEGORIES,
   CATEGORY_MAP,
+  FALLBACK_TEMPLATES,
+  hasPlaceholderPrompt,
+  buildBatchPrompt,
+  buildBatchRepairPrompt,
   getCategorySupportLevel,
   sanitizePiqSummaryForPrompt,
   enforceHonestClassification,
