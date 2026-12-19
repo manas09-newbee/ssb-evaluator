@@ -7,10 +7,10 @@ function countWords(text) {
 }
 
 const AI_ACTIONS = [
-  { key: "correct", label: "Correct", hint: "Fix grammar, spelling & clarity only" },
-  { key: "improve", label: "Improve", hint: "Make flow sharper & more structured" },
-  { key: "strengthen", label: "Strengthen", hint: "Deepen reflection & honest specifics" },
-  { key: "evaluate", label: "Evaluate", hint: "Review strengths, gaps & follow-ups" },
+  { key: "correct", label: "Correct", hint: "Fix grammar, spelling, and clarity" },
+  { key: "improve", label: "Improve", hint: "Sharpen flow and structure" },
+  { key: "strengthen", label: "Strengthen", hint: "Deepen reflection and specifics" },
+  { key: "evaluate", label: "Evaluate", hint: "Review strengths, gaps, and follow-ups" },
 ];
 
 function CandidateAnswerEditor({
@@ -44,153 +44,166 @@ function CandidateAnswerEditor({
       ? "is-unsaved"
       : "is-saved";
 
-  const statusLabel = {
-    idle: hasSavedFinal ? "Final answer saved" : "Ready to write",
-    unsaved: "Unsaved draft changes",
-    saving: "Saving draft...",
-    saved_draft: "Draft saved",
-    saved_final: "Final answer saved",
-    conflict: "Conflict — reload latest version",
-    error: saveError || "Could not save draft",
-  }[saveStatus] || "Ready";
+  const statusLabel =
+    {
+      idle: hasSavedFinal ? "Final saved" : "Auto-saves draft",
+      unsaved: "Unsaved changes",
+      saving: "Saving…",
+      saved_draft: "Draft saved",
+      saved_final: "Final answer saved",
+      conflict: "Reload latest version to save",
+      error: saveError || "Could not save draft",
+    }[saveStatus] || "Ready";
 
   return (
-    <section className="studio-panel studio-editor-panel" aria-label="Your answer editor">
-      <div className="studio-panel-header">
-        <div>
-          <span className="tech-text" style={{ fontSize: "11px", color: "var(--color-primary)", fontWeight: 700 }}>
-            CANDIDATE WORKSPACE
-          </span>
-          <h3 style={{ margin: "2px 0 0", fontSize: "var(--font-size-md)" }}>
-            Write Your Own Answer
-          </h3>
-        </div>
-        <div className={`studio-editor-status ${statusClass}`} role="status" aria-live="polite">
-          <span>{statusLabel}</span>
-        </div>
+    <section className="studio-card" aria-label="Your answer editor">
+      <div className="studio-card-head">
+        <h3 className="studio-card-title">Your answer</h3>
+        <span
+          className={`studio-save-status ${statusClass}`}
+          role="status"
+          aria-live="polite"
+        >
+          {statusLabel}
+        </span>
       </div>
 
-      <div className="studio-panel-body">
+      <div className="studio-editor-wrap">
         <textarea
           ref={textareaRef}
           className="studio-textarea"
           value={draftText}
           onChange={(e) => onChangeText(e.target.value)}
-          placeholder="Draft your honest answer here in your own words. Drafts auto-save without overwriting your saved final answer."
+          placeholder="Write your honest answer in your own words. Drafts auto-save without overwriting your saved final answer."
           maxLength={5000}
           aria-label="Your answer"
         />
 
-        <div className="studio-editor-footer">
-          <div className="studio-word-count">
-            {wordCount} {wordCount === 1 ? "word" : "words"} • {draftText.length} / 5000 chars
-          </div>
-
-          <div className="studio-save-actions">
+        <div className="studio-editor-bar">
+          <div className="studio-editor-counts">
+            <span>
+              {wordCount} {wordCount === 1 ? "word" : "words"}
+            </span>
+            <span className="studio-sep">·</span>
+            <span>{draftText.length} / 5000</span>
+            <span className="studio-sep">·</span>
             <button
               type="button"
-              className="btn btn-outline btn-sm"
+              className="st-btn-link"
               onClick={() => setShowCompare((v) => !v)}
+              aria-expanded={showCompare}
             >
-              {showCompare ? "Hide Comparison" : "Compare with Model"}
+              {showCompare ? "Hide comparison" : "Compare with model"}
             </button>
             {draftDiffersFromFinal && (
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => setShowSavedFinal((v) => !v)}
-              >
-                {showSavedFinal ? "Hide Saved Final" : "View Saved Final"}
-              </button>
+              <>
+                <span className="studio-sep">·</span>
+                <button
+                  type="button"
+                  className="st-btn-link"
+                  onClick={() => setShowSavedFinal((v) => !v)}
+                  aria-expanded={showSavedFinal}
+                >
+                  {showSavedFinal ? "Hide saved final" : "Saved final"}
+                </button>
+              </>
             )}
+          </div>
+
+          <div className="studio-editor-actions">
             <button
               type="button"
-              className="btn btn-outline btn-sm"
+              className="st-btn st-btn-secondary"
               onClick={onSaveDraft}
               disabled={saveStatus === "saving"}
             >
-              Save Draft
+              Save draft
             </button>
             <button
               type="button"
-              className="btn btn-primary btn-sm"
+              className="st-btn st-btn-primary"
               onClick={onSaveFinal}
               disabled={saveStatus === "saving" || draftText.trim().length === 0}
             >
-              Save Final Answer
+              Save final answer
             </button>
           </div>
         </div>
 
         {showSavedFinal && draftDiffersFromFinal && (
-          <div className="studio-saved-final-box">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-sm)", flexWrap: "wrap", marginBottom: "var(--space-xs)" }}>
-              <h4 style={{ margin: 0 }}>Previously Saved Final Answer</h4>
+          <div className="studio-drawer">
+            <div className="studio-drawer-head">
+              <h4>Previously saved final answer</h4>
               <button
                 type="button"
-                className="btn btn-outline btn-sm"
+                className="st-btn st-btn-secondary st-btn-sm"
                 onClick={() => {
                   onRestoreFinal();
                   setShowSavedFinal(false);
                 }}
               >
-                Restore to Editor
+                Restore to editor
               </button>
             </div>
-            <p className="studio-compare-text">{savedFinalText}</p>
+            <p className="studio-compare-col" style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
+              {savedFinalText}
+            </p>
           </div>
         )}
 
         {showCompare && (
-          <div className="studio-compare-grid">
-            <div className="studio-compare-card">
-              <h4>Your Current Draft</h4>
-              <p className="studio-compare-text">
-                {draftText.trim() || "Nothing written yet."}
-              </p>
-            </div>
-            <div className="studio-compare-card">
-              <h4>Illustrative Model Answer</h4>
-              <p className="studio-compare-text">{question.modelAnswer}</p>
+          <div className="studio-drawer">
+            <div className="studio-compare-cols">
+              <div className="studio-compare-col">
+                <h5>Your current draft</h5>
+                <p>{draftText.trim() || "Nothing written yet."}</p>
+              </div>
+              <div className="studio-compare-col">
+                <h5>Model answer</h5>
+                <p>{question.modelAnswer}</p>
+              </div>
             </div>
           </div>
         )}
+      </div>
 
-        <div className="studio-ai-toolbar">
-          <span className="studio-ai-toolbar-label">
-            AI Answer Improvement Assistant (never auto-replaces your text)
-          </span>
-          <div className="studio-ai-btn-group">
+      <div className="studio-ai-strip">
+        <div className="studio-ai-controls">
+          <span className="studio-ai-label">AI assistant</span>
+          <div className="studio-segmented" role="group" aria-label="AI review actions">
             {AI_ACTIONS.map((item) => {
               const isLoading = reviewLoadingAction === item.key;
               return (
                 <button
                   key={item.key}
                   type="button"
-                  className="studio-ai-btn"
+                  className={`studio-seg-btn${isLoading ? " is-loading" : ""}`}
                   title={item.hint}
                   disabled={!canRequestAI}
                   onClick={() => onRequestReview(item.key)}
                 >
-                  {isLoading ? `Running ${item.label}...` : item.label}
+                  {isLoading ? `${item.label}…` : item.label}
                 </button>
               );
             })}
           </div>
-          {draftText.trim().length < 5 && (
-            <div style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", marginTop: "6px" }}>
-              Write at least a short response before requesting AI assistance.
-            </div>
-          )}
-          {reviewError && (
-            <div
-              className="studio-banner studio-banner-danger"
-              style={{ marginTop: "var(--space-sm)", marginBottom: 0, padding: "var(--space-sm) var(--space-md)" }}
-            >
-              <div className="studio-banner-body">{reviewError}</div>
-            </div>
-          )}
         </div>
+
+        <span className="studio-ai-hint">
+          {draftText.trim().length < 5
+            ? "Write a short answer first to enable AI feedback."
+            : "AI suggests edits below and never replaces your text automatically."}
+        </span>
+
+        {reviewError && (
+          <div
+            className="studio-inline-notice is-danger"
+            role="alert"
+            style={{ width: "100%", marginTop: "4px" }}
+          >
+            <span>{reviewError}</span>
+          </div>
+        )}
       </div>
     </section>
   );

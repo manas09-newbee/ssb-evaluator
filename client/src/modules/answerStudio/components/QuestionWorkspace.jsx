@@ -1,15 +1,17 @@
-const SOURCE_META = {
+import { useState } from "react";
+
+const SOURCE_LABELS = {
   piq_based: {
-    label: "PIQ-Based",
-    hint: "Grounded directly in the details you supplied in your PIQ.",
+    label: "PIQ-based",
+    hint: "Grounded directly in details you provided in your PIQ.",
   },
   partially_personalized: {
-    label: "Partially Personalized",
-    hint: "Combines your PIQ facts with illustrative framing — add your own specifics.",
+    label: "Partially personalized",
+    hint: "Combines your PIQ details with framing prompts — add your own specifics.",
   },
   illustrative: {
-    label: "Illustrative Example",
-    hint: "No specific PIQ detail was supplied for this area — adapt with your real experiences.",
+    label: "Illustrative",
+    hint: "No specific PIQ detail was supplied — adapt with your real experiences.",
   },
 };
 
@@ -22,71 +24,76 @@ function QuestionWorkspace({
   onPrev,
   onNext,
 }) {
-  const source = SOURCE_META[question.answerSource] || SOURCE_META.illustrative;
-  const formattedNum = String(question.number || index + 1).padStart(2, "0");
-  const formattedTotal = String(total || 20).padStart(2, "0");
+  const [showWhy, setShowWhy] = useState(false);
+
+  const source = SOURCE_LABELS[question.answerSource] || SOURCE_LABELS.illustrative;
+  const num = question.number || index + 1;
 
   return (
-    <article className="studio-panel">
-      <div className="studio-panel-header">
-        <div className="studio-question-meta">
-          <span className="studio-question-num">
-            Question {formattedNum} of {formattedTotal}
-          </span>
-          <span className="badge badge-secondary" style={{ fontSize: "11px" }}>
-            {question.categoryLabel}
-          </span>
-          <span
-            className={`studio-source-badge studio-source-${question.answerSource}`}
-            title={source.hint}
-          >
-            {source.label}
-          </span>
-          {question.isCompleted && (
-            <span className="badge badge-success" style={{ fontSize: "11px" }}>
-              Final Saved
-            </span>
-          )}
-        </div>
+    <article className="studio-question-block" aria-label={`Question ${num}`}>
+      <div className="studio-question-meta">
+        <span className="is-index">
+          Question {num} of {total || 20}
+        </span>
+        <span className="studio-sep">·</span>
+        <span>{question.categoryLabel}</span>
+        <span className="studio-sep">·</span>
+        <span title={source.hint}>{source.label}</span>
+        {question.isCompleted && (
+          <>
+            <span className="studio-sep">·</span>
+            <span className="is-saved-text">Saved</span>
+          </>
+        )}
       </div>
 
-      <div className="studio-panel-body">
-        <h2 className="studio-question-text">{question.question}</h2>
+      <h2 className="studio-question-heading">{question.question}</h2>
 
-        {question.whyGenerated && (
-          <div className="studio-why-box">
-            <strong>Why this question was generated:</strong> {question.whyGenerated}
-          </div>
-        )}
-
-        <div className="studio-nav-row">
+      {question.whyGenerated && (
+        <div className="studio-why-toggle">
           <button
             type="button"
-            className={`btn btn-sm ${showModelAnswer ? "btn-outline" : "btn-accent"}`}
-            onClick={onToggleModelAnswer}
+            className="st-btn-link"
+            onClick={() => setShowWhy((v) => !v)}
+            aria-expanded={showWhy}
           >
-            {showModelAnswer ? "Hide Model Answer" : "Reveal Model Answer"}
+            <span>Why this question matters</span>
+            <span aria-hidden="true">{showWhy ? "▾" : "▸"}</span>
           </button>
-
-          <div style={{ display: "flex", gap: "var(--space-xs)" }}>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={onPrev}
-              disabled={index <= 0}
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={onNext}
-              disabled={index >= total - 1}
-            >
-              Next Question
-            </button>
-          </div>
+          {showWhy && (
+            <div className="studio-why-content">{question.whyGenerated}</div>
+          )}
         </div>
+      )}
+
+      <div className="studio-question-actions">
+        <button
+          type="button"
+          className="st-btn st-btn-secondary"
+          onClick={onToggleModelAnswer}
+          aria-expanded={showModelAnswer}
+        >
+          {showModelAnswer ? "Hide model answer" : "Reveal model answer"}
+        </button>
+
+        <nav className="studio-prev-next" aria-label="Question navigation">
+          <button
+            type="button"
+            className="st-btn st-btn-ghost"
+            onClick={onPrev}
+            disabled={index <= 0}
+          >
+            ← Previous
+          </button>
+          <button
+            type="button"
+            className="st-btn st-btn-ghost"
+            onClick={onNext}
+            disabled={index >= total - 1}
+          >
+            Next →
+          </button>
+        </nav>
       </div>
     </article>
   );

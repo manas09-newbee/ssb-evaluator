@@ -1,8 +1,8 @@
 const ACTION_LABELS = {
-  correct: "Grammar & Clarity Correction",
-  improve: "Structure & Expression Improvement",
-  strengthen: "Depth & Specificity Strengthening",
-  evaluate: "Descriptive Answer Evaluation",
+  correct: "Grammar & clarity correction",
+  improve: "Structure & expression",
+  strengthen: "Depth & specificity",
+  evaluate: "Answer evaluation",
 };
 
 const CRITERIA_LABELS = {
@@ -12,7 +12,7 @@ const CRITERIA_LABELS = {
   completeness: "Completeness",
   specificity: "Specificity",
   communication: "Communication",
-  followUpRisk: "Follow-Up Risk",
+  followUpRisk: "Follow-up risk",
 };
 
 function AIReviewPanel({
@@ -34,93 +34,92 @@ function AIReviewPanel({
     ([, val]) => typeof val === "string" && val.trim().length > 0
   );
 
+  const hasFeedbackLists =
+    (Array.isArray(review.strengths) && review.strengths.length > 0) ||
+    (Array.isArray(review.improvements) && review.improvements.length > 0) ||
+    (Array.isArray(review.missingInformation) && review.missingInformation.length > 0) ||
+    Boolean(review.consistencyNotes);
+
   return (
-    <section className="studio-panel studio-review-panel" aria-label="AI review feedback">
-      <div className="studio-panel-header">
-        <div>
-          <span className="tech-text" style={{ fontSize: "11px", color: "var(--color-info)", fontWeight: 700 }}>
-            AI ASSISTANCE REVIEW
-          </span>
-          <h3 style={{ margin: "2px 0 0", fontSize: "var(--font-size-md)" }}>
-            {ACTION_LABELS[review.action] || "Answer Review"}
-          </h3>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)" }}>
+    <section className="studio-card" aria-label="AI review feedback">
+      <div className="studio-card-head">
+        <h3 className="studio-card-title">
+          {ACTION_LABELS[review.action] || "AI feedback"}
+        </h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           {cached && (
-            <span className="badge badge-info" style={{ fontSize: "11px" }}>
-              Cached Result
+            <span style={{ fontSize: "12px", color: "var(--st-text-muted)" }}>
+              Cached
             </span>
           )}
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={onDismiss}
-          >
+          <button type="button" className="st-btn-link" onClick={onDismiss}>
             Dismiss
           </button>
         </div>
       </div>
 
-      <div className="studio-panel-body">
+      <div className="studio-card-body">
         {isStale && (
           <div
-            className="studio-banner studio-banner-warning"
-            style={{ padding: "var(--space-xs) var(--space-md)", marginBottom: "var(--space-md)" }}
+            className="studio-inline-notice is-warning"
+            role="status"
+            style={{ marginTop: 0, marginBottom: "16px" }}
           >
-            <div className="studio-banner-body">
-              You edited your answer after this review was generated. Run an AI action again whenever you want updated feedback.
-            </div>
+            <span>
+              You edited your answer after this review. Run an AI action again
+              for updated feedback.
+            </span>
           </div>
         )}
 
         {hasSuggestion && (
           <>
             <div className="studio-diff-grid">
-              <div className="studio-diff-card is-original">
-                <h4>Your Original Answer</h4>
-                <p className="studio-compare-text">{review.originalAnswer}</p>
+              <div className="studio-diff-col">
+                <h4>Original</h4>
+                <p>{review.originalAnswer}</p>
               </div>
-              <div className="studio-diff-card is-suggested">
-                <h4>Suggested Revision</h4>
-                <p className="studio-compare-text">{review.suggestedAnswer}</p>
+              <div className="studio-diff-col is-suggested">
+                <h4>Suggested</h4>
+                <p>{review.suggestedAnswer}</p>
               </div>
             </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-xs)", marginBottom: "var(--space-md)" }}>
+            <div className="studio-decision-row">
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="st-btn st-btn-primary st-btn-sm"
                 onClick={() => onAcceptSuggestion(review.suggestedAnswer)}
               >
-                Accept Suggestion
+                Accept suggestion
               </button>
               <button
                 type="button"
-                className="btn btn-outline btn-sm"
+                className="st-btn st-btn-secondary st-btn-sm"
                 onClick={onEditManually}
               >
-                Edit Manually
+                Edit manually
               </button>
               <button
                 type="button"
-                className="btn btn-outline btn-sm"
+                className="st-btn st-btn-ghost st-btn-sm"
                 onClick={onDismiss}
               >
-                Keep My Original
+                Keep original
               </button>
             </div>
           </>
         )}
 
         {review.explanationOfChanges && (
-          <div className="studio-why-box" style={{ borderLeftColor: "var(--color-info)" }}>
+          <p className="studio-model-rationale" style={{ marginTop: 0, paddingTop: 0, borderTop: "none" }}>
             <strong>Explanation:</strong> {review.explanationOfChanges}
-          </div>
+          </p>
         )}
 
         {Array.isArray(review.changesSummary) && review.changesSummary.length > 0 && (
-          <div className="studio-detail-box" style={{ marginBottom: "var(--space-md)" }}>
-            <h4>Summary of Changes</h4>
+          <div className="studio-open-full studio-open-section">
+            <h4>Summary of changes</h4>
             <ul>
               {review.changesSummary.map((item, idx) => (
                 <li key={idx}>{item}</li>
@@ -129,56 +128,59 @@ function AIReviewPanel({
           </div>
         )}
 
-        <div className="studio-detail-grid">
-          {Array.isArray(review.strengths) && review.strengths.length > 0 && (
-            <div className="studio-detail-box">
-              <h4>Strengths</h4>
-              <ul>
-                {review.strengths.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+        {hasFeedbackLists && (
+          <div className="studio-open-grid">
+            {Array.isArray(review.strengths) && review.strengths.length > 0 && (
+              <div className="studio-open-section">
+                <h4>Strengths</h4>
+                <ul>
+                  {review.strengths.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-          {Array.isArray(review.improvements) && review.improvements.length > 0 && (
-            <div className="studio-detail-box">
-              <h4>Areas to Improve</h4>
-              <ul>
-                {review.improvements.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+            {Array.isArray(review.improvements) && review.improvements.length > 0 && (
+              <div className="studio-open-section">
+                <h4>Areas to improve</h4>
+                <ul>
+                  {review.improvements.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-          {Array.isArray(review.missingInformation) && review.missingInformation.length > 0 && (
-            <div className="studio-detail-box">
-              <h4>Missing Information</h4>
-              <ul>
-                {review.missingInformation.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+            {Array.isArray(review.missingInformation) &&
+              review.missingInformation.length > 0 && (
+                <div className="studio-open-section">
+                  <h4>Missing information</h4>
+                  <ul>
+                    {review.missingInformation.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-          {review.consistencyNotes && (
-            <div className="studio-detail-box">
-              <h4>PIQ Consistency Note</h4>
-              <p style={{ margin: 0, fontSize: "var(--font-size-sm)", lineHeight: 1.5 }}>
-                {review.consistencyNotes}
-              </p>
-            </div>
-          )}
-        </div>
+            {review.consistencyNotes && (
+              <div className="studio-open-section">
+                <h4>PIQ consistency note</h4>
+                <p style={{ color: "var(--st-text-secondary)" }}>
+                  {review.consistencyNotes}
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
         {criteriaEntries.length > 0 && (
-          <div style={{ marginTop: "var(--space-md)" }}>
-            <span className="studio-ai-toolbar-label">Descriptive Evaluation Criteria</span>
-            <div className="studio-criteria-grid">
+          <div className="studio-open-full studio-open-section">
+            <h4>Descriptive criteria</h4>
+            <div className="studio-criteria-list">
               {criteriaEntries.map(([key, text]) => (
-                <div className="studio-criteria-item" key={key}>
+                <div className="studio-criteria-row" key={key}>
                   <strong>{CRITERIA_LABELS[key] || key}</strong>
                   <span>{text}</span>
                 </div>
@@ -187,21 +189,22 @@ function AIReviewPanel({
           </div>
         )}
 
-        {Array.isArray(review.followUpQuestions) && review.followUpQuestions.length > 0 && (
-          <div className="studio-detail-box" style={{ marginTop: "var(--space-md)", borderLeft: "3px solid var(--color-secondary)" }}>
-            <h4>Follow-Up Questions Based on Your Answer</h4>
-            <ul>
-              {review.followUpQuestions.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {Array.isArray(review.followUpQuestions) &&
+          review.followUpQuestions.length > 0 && (
+            <div className="studio-open-full studio-open-section">
+              <h4>Follow-up questions to prepare for</h4>
+              <ul>
+                {review.followUpQuestions.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-        <div className="studio-disclaimer" style={{ marginTop: "var(--space-md)", marginBottom: 0 }}>
+        <p className="studio-review-disclaimer">
           {review.assessmentNote ||
             "AI feedback is preparation guidance only and not an official or scientifically validated SSB assessment."}
-        </div>
+        </p>
       </div>
     </section>
   );

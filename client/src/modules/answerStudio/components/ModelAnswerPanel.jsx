@@ -1,7 +1,13 @@
 function ModelAnswerPanel({ question, onCollapse }) {
-  const detailsUsed = Array.isArray(question.piqDetailsUsed) ? question.piqDetailsUsed : [];
-  const missingDetails = Array.isArray(question.missingDetails) ? question.missingDetails : [];
-  const tips = Array.isArray(question.personalizationTips) ? question.personalizationTips : [];
+  const detailsUsed = Array.isArray(question.piqDetailsUsed)
+    ? question.piqDetailsUsed
+    : [];
+  const missingDetails = Array.isArray(question.missingDetails)
+    ? question.missingDetails
+    : [];
+  const tips = Array.isArray(question.personalizationTips)
+    ? question.personalizationTips
+    : [];
   const reflections = Array.isArray(question.reflectionQuestions)
     ? question.reflectionQuestions
     : [];
@@ -10,41 +16,31 @@ function ModelAnswerPanel({ question, onCollapse }) {
     : [];
 
   return (
-    <section className="studio-panel studio-model-panel" aria-label="Model answer guide">
-      <div className="studio-panel-header">
-        <div>
-          <span className="tech-text" style={{ fontSize: "11px", color: "var(--color-accent-hover)", fontWeight: 700 }}>
-            PREPARATION EXAMPLE & STRUCTURE GUIDE
-          </span>
-          <h3 style={{ margin: "2px 0 0", fontSize: "var(--font-size-md)" }}>
-            Suggested Model Answer
-          </h3>
-        </div>
-        <button
-          type="button"
-          className="btn btn-outline btn-sm"
-          onClick={onCollapse}
-        >
-          Collapse While Writing
+    <section className="studio-card" aria-label="Model answer guide">
+      <div className="studio-card-head">
+        <h3 className="studio-card-title">Model answer</h3>
+        <button type="button" className="st-btn-link" onClick={onCollapse}>
+          Hide
         </button>
       </div>
 
-      <div className="studio-panel-body">
-        <div className="studio-disclaimer">
-          <strong>Preparation example only — do not memorize verbatim.</strong> Use the structure below to draft an authentic answer grounded in your own life, facts, and decisions.
-        </div>
+      <div className="studio-card-body">
+        <p className="studio-model-note">
+          Structure guide only — adapt with your own facts and phrasing rather
+          than memorizing verbatim.
+        </p>
 
-        <div className="studio-model-text">{question.modelAnswer}</div>
+        <p className="studio-model-prose">{question.modelAnswer}</p>
 
         {question.modelAnswerRationale && (
-          <div className="studio-why-box" style={{ borderLeftColor: "var(--color-accent)" }}>
-            <strong>Why this answer works:</strong> {question.modelAnswerRationale}
-          </div>
+          <p className="studio-model-rationale">
+            <strong>Why this works:</strong> {question.modelAnswerRationale}
+          </p>
         )}
 
-        <div className="studio-detail-grid">
-          <div className="studio-detail-box">
-            <h4>PIQ Details Used</h4>
+        <div className="studio-open-grid">
+          <div className="studio-open-section">
+            <h4>PIQ details used</h4>
             {detailsUsed.length > 0 ? (
               <ul>
                 {detailsUsed.map((item, idx) => (
@@ -52,14 +48,15 @@ function ModelAnswerPanel({ question, onCollapse }) {
                 ))}
               </ul>
             ) : (
-              <p style={{ margin: 0, fontSize: "var(--font-size-sm)", color: "var(--color-text-muted)" }}>
-                No specific PIQ entries were supplied for this question — add your real details below.
+              <p>
+                No specific PIQ details were supplied here — add your own real
+                context below.
               </p>
             )}
           </div>
 
-          <div className="studio-detail-box">
-            <h4>Missing Details To Add</h4>
+          <div className="studio-open-section">
+            <h4>Details to add</h4>
             {missingDetails.length > 0 ? (
               <ul>
                 {missingDetails.map((item, idx) => (
@@ -67,15 +64,16 @@ function ModelAnswerPanel({ question, onCollapse }) {
                 ))}
               </ul>
             ) : (
-              <p style={{ margin: 0, fontSize: "var(--font-size-sm)", color: "var(--color-text-muted)" }}>
-                Key baseline details are covered. Personalize with one concrete example.
+              <p>
+                Baseline details are covered. Personalize with one concrete
+                example.
               </p>
             )}
           </div>
 
           {tips.length > 0 && (
-            <div className="studio-detail-box">
-              <h4>Personalization Tips</h4>
+            <div className="studio-open-section">
+              <h4>Personalization tips</h4>
               <ul>
                 {tips.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -85,8 +83,8 @@ function ModelAnswerPanel({ question, onCollapse }) {
           )}
 
           {reflections.length > 0 && (
-            <div className="studio-detail-box">
-              <h4>Reflection Questions</h4>
+            <div className="studio-open-section">
+              <h4>Reflection questions</h4>
               <ul>
                 {reflections.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -97,8 +95,8 @@ function ModelAnswerPanel({ question, onCollapse }) {
         </div>
 
         {followUps.length > 0 && (
-          <div className="studio-detail-box" style={{ marginTop: "var(--space-md)" }}>
-            <h4>Likely Follow-Up Questions to Prepare For</h4>
+          <div className="studio-open-full studio-open-section">
+            <h4>Likely follow-up questions</h4>
             <ul>
               {followUps.map((item, idx) => (
                 <li key={idx}>{item}</li>

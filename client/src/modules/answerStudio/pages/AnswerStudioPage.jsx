@@ -25,6 +25,16 @@ const CATEGORY_ORDER = [
   "defence_motivation",
 ];
 
+const COMPACT_CATEGORY_LABELS = {
+  personal_awareness: "Personal",
+  family_relationships: "Family",
+  education_academics: "Education",
+  hobbies_interests: "Hobbies",
+  achievements_responsibilities: "Responsibilities",
+  friends_social: "Social",
+  defence_motivation: "Defence",
+};
+
 function AnswerStudioPage() {
   const { id: routePrepId } = useParams();
   const navigate = useNavigate();
@@ -35,6 +45,7 @@ function AnswerStudioPage() {
   const [versions, setVersions] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [showModelAnswer, setShowModelAnswer] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Per-question controlled editor state
   const [draftsByQ, setDraftsByQ] = useState({});
@@ -76,6 +87,7 @@ function AnswerStudioPage() {
     setUpdatedAtByQ(initialUpdated);
     setActiveIndex(0);
     setShowModelAnswer(false);
+    setMobileNavOpen(false);
     setSaveStatus("idle");
     setSaveError("");
     setReviewError("");
@@ -254,6 +266,7 @@ function AnswerStudioPage() {
   };
 
   const handleSelectQuestion = (nextIndex) => {
+    setMobileNavOpen(false);
     if (nextIndex === activeIndex || nextIndex < 0 || nextIndex >= questions.length) return;
     if (autoSaveTimerRef.current) {
       clearTimeout(autoSaveTimerRef.current);
@@ -321,7 +334,7 @@ function AnswerStudioPage() {
 
   const handleAcceptSuggestion = (suggestedText) => {
     if (!activeQuestionId || !suggestedText) return;
-    // Moves suggestion into editor as draft (user explicitly clicked Accept Suggestion)
+    // Moves suggestion into editor as draft (user explicitly clicked Accept suggestion)
     setDraftsByQ((prev) => ({ ...prev, [activeQuestionId]: suggestedText }));
     latestDraftRef.current = suggestedText;
     setDismissedReviewByQ((prev) => ({ ...prev, [activeQuestionId]: true }));
@@ -378,14 +391,14 @@ function AnswerStudioPage() {
     }
   };
 
-  // Group questions by category for the sidebar palette
+  // Group questions by category with compact display labels
   const groupedCategories = useMemo(() => {
     const map = new Map();
     questions.forEach((q, idx) => {
       if (!map.has(q.category)) {
         map.set(q.category, {
           category: q.category,
-          label: q.categoryLabel,
+          label: COMPACT_CATEGORY_LABELS[q.category] || q.categoryLabel,
           items: [],
         });
       }
@@ -401,13 +414,13 @@ function AnswerStudioPage() {
 
   if (loading) {
     return (
-      <div className="layout-container">
+      <div className="studio-page">
         <Header />
-        <div className="studio-shell" style={{ textAlign: "center", paddingTop: "var(--space-xxl)" }}>
-          <div className="card" style={{ maxWidth: "480px", margin: "0 auto", padding: "var(--space-xl)" }}>
-            <h2 style={{ margin: "0 0 var(--space-xs)" }}>Loading Workspace...</h2>
-            <p className="tech-text" style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "var(--font-size-xs)" }}>
-              Retrieving your PIQ Answer Studio preparation
+        <div className="studio-shell">
+          <div className="studio-state-card">
+            <h2>Loading workspace…</h2>
+            <p style={{ marginBottom: 0 }}>
+              Retrieving your PIQ Answer Studio preparation.
             </p>
           </div>
         </div>
@@ -417,18 +430,15 @@ function AnswerStudioPage() {
 
   if (loadError) {
     return (
-      <div className="layout-container">
+      <div className="studio-page">
         <Header />
         <div className="studio-shell">
-          <div className="studio-banner studio-banner-danger">
-            <div className="studio-banner-body">
-              <strong>Unable to open workspace:</strong> {loadError}
-            </div>
-            <div className="studio-banner-actions">
-              <Link to="/piq" className="btn btn-outline btn-sm">
-                Return to PIQ Form
-              </Link>
-            </div>
+          <div className="studio-state-card">
+            <h2>Unable to open workspace</h2>
+            <p>{loadError}</p>
+            <Link to="/piq" className="st-btn st-btn-secondary">
+              Return to PIQ form
+            </Link>
           </div>
         </div>
       </div>
@@ -437,47 +447,41 @@ function AnswerStudioPage() {
 
   if (!preparation || !activeQuestion) {
     return (
-      <div className="layout-container">
+      <div className="studio-page">
         <Header />
         <div className="studio-shell">
-          <div className="studio-banner studio-banner-info">
-            <div className="studio-banner-body">
-              No PIQ Answer Studio preparation found yet. Fill your PIQ to generate 20 personalized SSB questions.
-            </div>
-            <div className="studio-banner-actions">
-              <Link to="/piq" className="btn btn-primary btn-sm">
-                Open PIQ Form
-              </Link>
-            </div>
+          <div className="studio-state-card">
+            <h2>No preparation found yet</h2>
+            <p>
+              Fill in your PIQ to generate 20 personalized SSB interview
+              questions.
+            </p>
+            <Link to="/piq" className="st-btn st-btn-primary">
+              Open PIQ form
+            </Link>
           </div>
         </div>
       </div>
     );
   }
 
+  const totalCount = preparation.totalQuestions || questions.length || 20;
+  const completedCount = preparation.completedCount || 0;
   const activeReview =
     !dismissedReviewByQ[activeQuestionId] && activeQuestion.latestReview
       ? activeQuestion.latestReview
       : null;
 
   return (
-    <div className="layout-container">
+    <div className="studio-page">
       <Header />
       <div className="studio-shell">
         <div className="studio-topbar">
           <nav className="studio-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Dashboard</Link>
-            <span>/</span>
-            <Link to="/piq">PIQ Dossier</Link>
-            <span>/</span>
+            <span className="studio-sep">/</span>
             <span>Answer Studio</span>
           </nav>
-
-          <div className="studio-topbar-actions">
-            <Link to="/piq" className="btn btn-outline btn-sm">
-              Edit PIQ Form
-            </Link>
-          </div>
         </div>
 
         <PreparationDashboard
@@ -492,80 +496,119 @@ function AnswerStudioPage() {
           piqChangedOnClient={piqChangedOnClient}
         />
 
-        <div className="studio-workspace-grid">
-          <aside className="studio-sidebar" aria-label="Question navigator">
-            <div className="studio-sidebar-header">
-              <h2>20-Question Index</h2>
-              <span className="tech-text" style={{ fontSize: "11px", color: "var(--color-text-muted)" }}>
-                {preparation.completedCount || 0}/20
+        <div className="studio-layout">
+          <div>
+            <button
+              type="button"
+              className="studio-mobile-nav-toggle"
+              onClick={() => setMobileNavOpen((open) => !open)}
+              aria-expanded={mobileNavOpen}
+              aria-controls="studio-question-sidebar"
+            >
+              <span>
+                Questions · {completedCount}/{totalCount} completed
               </span>
-            </div>
+              <span style={{ color: "var(--st-text-muted)", fontVariantNumeric: "tabular-nums" }}>
+                Q{activeQuestion.number || activeIndex + 1} {mobileNavOpen ? "▴" : "▾"}
+              </span>
+            </button>
 
-            <div className="studio-cat-filters">
-              {groupedCategories.map((group) => {
-                const groupDone = group.items.filter((item) => item.q.isCompleted).length;
-                return (
-                  <div className="studio-cat-group" key={group.category}>
-                    <div className="studio-cat-group-title">
-                      <span>{group.label}</span>
-                      <span>
-                        {groupDone}/{group.items.length}
-                      </span>
+            <aside
+              id="studio-question-sidebar"
+              className={`studio-sidebar${mobileNavOpen ? " is-open" : ""}`}
+              aria-label="Question navigator"
+            >
+              <div className="studio-sidebar-head">
+                <h2 className="studio-sidebar-title">Questions</h2>
+                <span className="studio-sidebar-count">
+                  {completedCount}/{totalCount}
+                </span>
+              </div>
+
+              <div className="studio-cat-list">
+                {groupedCategories.map((group) => {
+                  const groupDone = group.items.filter((item) => item.q.isCompleted).length;
+                  return (
+                    <div key={group.category}>
+                      <div className="studio-cat-label">
+                        <span>{group.label}</span>
+                        <span>
+                          {groupDone}/{group.items.length}
+                        </span>
+                      </div>
+                      <div className="studio-num-grid">
+                        {group.items.map(({ q, idx }) => {
+                          const num = q.number || idx + 1;
+                          const hasDraft =
+                            !q.isCompleted &&
+                            (draftsByQ[q.questionId] ?? q.candidateAnswer?.draftText ?? "").trim()
+                              .length > 0;
+                          const isActive = idx === activeIndex;
+                          const stateLabel = q.isCompleted
+                            ? "completed"
+                            : hasDraft
+                            ? "draft saved"
+                            : "not started";
+
+                          const classes = [
+                            "studio-num-btn",
+                            isActive ? "is-active" : "",
+                            q.isCompleted ? "is-completed" : "",
+                            hasDraft ? "is-draft" : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ");
+
+                          return (
+                            <button
+                              key={q.questionId}
+                              type="button"
+                              className={classes}
+                              onClick={() => handleSelectQuestion(idx)}
+                              title={`${group.label}: ${q.question}`}
+                              aria-label={`Question ${num}, ${group.label}, ${stateLabel}`}
+                              aria-current={isActive ? "true" : undefined}
+                            >
+                              <span>{num}</span>
+                              {!isActive && q.isCompleted && (
+                                <span className="studio-num-mark" aria-hidden="true">
+                                  ✓
+                                </span>
+                              )}
+                              {!isActive && !q.isCompleted && hasDraft && (
+                                <span className="studio-num-mark" aria-hidden="true">
+                                  •
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="studio-q-grid">
-                      {group.items.map(({ q, idx }) => {
-                        const hasDraft =
-                          !q.isCompleted &&
-                          ((draftsByQ[q.questionId] ?? q.candidateAnswer?.draftText ?? "").trim().length > 0);
-                        const classes = [
-                          "studio-q-chip",
-                          idx === activeIndex ? "is-active" : "",
-                          q.isCompleted ? "is-completed" : "",
-                          hasDraft ? "is-draft" : "",
-                        ]
-                          .filter(Boolean)
-                          .join(" ");
+                  );
+                })}
+              </div>
 
-                        return (
-                          <button
-                            key={q.questionId}
-                            type="button"
-                            className={classes}
-                            onClick={() => handleSelectQuestion(idx)}
-                            title={`${q.categoryLabel}: ${q.question}`}
-                            aria-current={idx === activeIndex ? "true" : undefined}
-                          >
-                            <span>{String(q.number || idx + 1).padStart(2, "0")}</span>
-                            <span className="studio-q-chip-status">
-                              {q.isCompleted ? "Done" : hasDraft ? "Draft" : "Open"}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="studio-legend">
-              <span>
-                <span className="studio-legend-dot" style={{ backgroundColor: "var(--color-success)" }} />
-                Final
-              </span>
-              <span>
-                <span className="studio-legend-dot" style={{ backgroundColor: "var(--color-accent)" }} />
-                Draft
-              </span>
-              <span>
-                <span className="studio-legend-dot" style={{ backgroundColor: "var(--color-secondary)" }} />
-                Active
-              </span>
-            </div>
-          </aside>
+              <div className="studio-nav-legend" aria-hidden="true">
+                <span className="studio-legend-item">
+                  <span className="studio-swatch is-current" />
+                  Current
+                </span>
+                <span className="studio-legend-item">
+                  <span className="studio-swatch is-saved" />
+                  Completed
+                </span>
+                <span className="studio-legend-item">
+                  <span className="studio-swatch is-draft" />
+                  Draft
+                </span>
+              </div>
+            </aside>
+          </div>
 
           <main className="studio-main">
             <QuestionWorkspace
+              key={activeQuestion.questionId}
               question={activeQuestion}
               index={activeIndex}
               total={questions.length}
@@ -583,6 +626,7 @@ function AnswerStudioPage() {
             )}
 
             <CandidateAnswerEditor
+              key={`editor-${activeQuestion.questionId}`}
               question={activeQuestion}
               draftText={activeDraftText}
               onChangeText={handleChangeText}
@@ -611,24 +655,33 @@ function AnswerStudioPage() {
         </div>
 
         {showRegenModal && (
-          <div className="studio-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="regen-modal-title">
+          <div
+            className="studio-modal-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="regen-modal-title"
+          >
             <div className="studio-modal">
-              <h3 id="regen-modal-title">Regenerate 20 New Questions?</h3>
+              <h3 id="regen-modal-title">Regenerate 20 questions?</h3>
               <p>
-                This will generate a fresh set of 20 personalized SSB questions from your latest PIQ. Your current preparation (v{preparation.version || 1}) and all of your saved drafts and final answers will be <strong>archived safely</strong> and remain accessible from the Version switcher.
+                A fresh set of 20 questions will be created from your latest
+                PIQ. Your current preparation (v{preparation.version || 1}) and
+                all saved drafts and final answers stay archived under the
+                version switcher.
               </p>
               {regenError && (
                 <div
-                  className="studio-banner studio-banner-danger"
-                  style={{ padding: "var(--space-xs) var(--space-sm)", marginBottom: "var(--space-md)" }}
+                  className="studio-inline-notice is-danger"
+                  role="alert"
+                  style={{ marginTop: 0, marginBottom: "16px" }}
                 >
-                  <div className="studio-banner-body">{regenError}</div>
+                  <span>{regenError}</span>
                 </div>
               )}
               <div className="studio-modal-actions">
                 <button
                   type="button"
-                  className="btn btn-outline btn-sm"
+                  className="st-btn st-btn-secondary st-btn-sm"
                   onClick={() => setShowRegenModal(false)}
                   disabled={regenerating}
                 >
@@ -636,11 +689,13 @@ function AnswerStudioPage() {
                 </button>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="st-btn st-btn-primary st-btn-sm"
                   onClick={handleConfirmRegenerate}
                   disabled={regenerating}
                 >
-                  {regenerating ? "Generating v" + ((preparation.version || 1) + 1) + "..." : "Confirm & Regenerate"}
+                  {regenerating
+                    ? `Generating v${(preparation.version || 1) + 1}…`
+                    : "Regenerate"}
                 </button>
               </div>
             </div>
