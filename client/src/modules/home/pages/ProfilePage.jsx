@@ -424,10 +424,10 @@ function ProfilePage() {
             <EmptyState
               compact
               title="No completed attempts yet"
-              description="Start with a PIQ Answer Studio preparation, an OIR reasoning run, or a PPDT story evaluation to build your history."
+              description="Start with an SSB Interview Prep workspace, an OIR reasoning run, or a PPDT story evaluation to build your history."
               action={
                 <>
-                  <Link to="/piq" className="btn btn-primary btn-sm">Open Answer Studio</Link>
+                  <Link to="/piq" className="btn btn-primary btn-sm">Open SSB Interview Prep</Link>
                   <Link to="/oir" className="btn btn-outline btn-sm">Start OIR Test</Link>
                   <Link to="/ppdt" className="btn btn-outline btn-sm">Try PPDT</Link>
                 </>

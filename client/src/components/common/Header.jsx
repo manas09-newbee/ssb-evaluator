@@ -1,12 +1,15 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
+import DashboardLink from "./DashboardLink";
 
 // Unified, fully responsive SSB platform portal navbar
 function Header() {
   const { user: currentUser, authStatus, logout } = useAuth();
+  const location = useLocation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const showDashboardLink = location.pathname !== "/";
 
   // Close dropdown if clicking outside
   useEffect(() => {
@@ -43,10 +46,13 @@ function Header() {
         marginLeft: "auto"
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", paddingBottom: "var(--space-md)", borderBottom: "1px solid var(--color-border)" }}>
-        <Link to="/" style={{ textDecoration: "none" }}>
-          <h2 className="tech-text" style={{ margin: 0, fontWeight: "800", color: "var(--color-primary)", letterSpacing: "1px" }}>OLQInsight</h2>
-        </Link>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", gap: "12px", paddingBottom: "var(--space-md)", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="olq-header-left">
+          <Link to="/" style={{ textDecoration: "none", flexShrink: 0 }}>
+            <h2 className="tech-text" style={{ margin: 0, fontWeight: "800", color: "var(--color-primary)", letterSpacing: "1px" }}>OLQInsight</h2>
+          </Link>
+          {showDashboardLink && <DashboardLink />}
+        </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}>
           {authStatus === "loading" ? (
@@ -145,25 +151,27 @@ function Header() {
                       <span style={{ fontWeight: "500" }}>View Profile</span>
                     </Link>
 
-                    <Link
-                      to="/"
-                      onClick={() => setDropdownOpen(false)}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        padding: "10px 16px",
-                        color: "var(--color-text-secondary)",
-                        textDecoration: "none",
-                        transition: "background-color var(--transition-fast)",
-                        fontSize: "13px"
-                      }}
-                      onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "var(--color-bg-muted)"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; }}
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--color-text-muted)" }}><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="14" rx="1"/></svg>
-                      <span style={{ fontWeight: "500" }}>Home Dashboard</span>
-                    </Link>
+                    {!showDashboardLink && (
+                      <Link
+                        to="/"
+                        onClick={() => setDropdownOpen(false)}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          padding: "10px 16px",
+                          color: "var(--color-text-secondary)",
+                          textDecoration: "none",
+                          transition: "background-color var(--transition-fast)",
+                          fontSize: "13px"
+                        }}
+                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "var(--color-bg-muted)"; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; }}
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--color-text-muted)" }}><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="14" rx="1"/></svg>
+                        <span style={{ fontWeight: "500" }}>Dashboard</span>
+                      </Link>
+                    )}
 
                     <div style={{ borderTop: "1px solid var(--color-border)", margin: "4px 0" }} />
 

@@ -146,7 +146,7 @@ function PIQPage() {
         toast.success("Your 20 personalized questions are ready.");
         navigate(`/answer-studio/${encodeURIComponent(data.preparation._id)}`);
       } else {
-        throw new Error("Invalid response from server while preparing Answer Studio.");
+        throw new Error("Invalid response from server while preparing SSB Interview Prep.");
       }
     } catch (error) {
       const msg = getApiErrorMessage(
@@ -251,7 +251,7 @@ function PIQPage() {
               <h2>
                 {loadingMode === "live"
                   ? "Preparing Interview Session…"
-                  : "Building Your PIQ Answer Studio…"}
+                  : "Building Your SSB Interview Prep…"}
               </h2>
               <p
                 className="form-feedback"
@@ -284,7 +284,7 @@ function PIQPage() {
                 >
                   <div className="card-header card-header-accent">
                     <h3 className="card-title" style={{ fontSize: "var(--font-size-md)" }}>
-                      Existing PIQ Answer Studio Workspace (v{latestPrep.version || 1})
+                      Existing SSB Interview Prep Workspace (v{latestPrep.version || 1})
                     </h3>
                     <span
                       className={`badge ${
@@ -311,7 +311,7 @@ function PIQPage() {
                       to={`/answer-studio/${encodeURIComponent(latestPrep._id)}`}
                       className="btn btn-primary"
                     >
-                      Open Answer Studio Workspace
+                      Open SSB Interview Prep Workspace
                     </Link>
                   </div>
                 </div>
@@ -373,7 +373,7 @@ function PIQPage() {
                 <strong>Candidate Instruction:</strong> Only Candidate Name is required; every
                 additional field sharpens personalization. Drafts auto-save in this browser.
                 Submitting generates 20 personalized SSB interview questions inside your{" "}
-                <strong>PIQ Answer Studio</strong> workspace.
+                <strong>SSB Interview Prep</strong> workspace.
               </div>
 
               {/* SSB metadata segment */}

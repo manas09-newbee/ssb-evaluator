@@ -55,11 +55,11 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Card 3: Stage II PIQ Answer Studio */}
+        {/* Card 3: Stage II SSB Interview Prep */}
         <div className="card home-card">
           <div className="home-card-header card-header-stage2">
             <span className="tech-text card-num">STAGE 2 TESTING</span>
-            <h2>PIQ Answer Studio</h2>
+            <h2>SSB Interview Prep</h2>
           </div>
           <div className="home-card-body">
             <p>
@@ -67,7 +67,7 @@ function HomePage() {
             </p>
             <div className="home-card-actions">
               <Link to="/piq" className="btn btn-secondary btn-lg home-btn">
-                Open Answer Studio
+                Open SSB Interview Prep
               </Link>
             </div>
           </div>

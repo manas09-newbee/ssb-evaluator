@@ -26,7 +26,7 @@ function PreparationDashboard({
       <div className="studio-header-main">
         <div>
           <p className="studio-header-kicker">
-            <span>PIQ Answer Studio</span>
+            <span>SSB Interview Prep</span>
             {preparation.status === "archived" && (
               <>
                 <span className="studio-sep">·</span>
@@ -68,7 +68,7 @@ function PreparationDashboard({
           )}
 
           <Link to="/piq" className="st-btn st-btn-ghost st-btn-sm">
-            Edit PIQ
+            Edit PIQ Form
           </Link>
         </div>
       </div>

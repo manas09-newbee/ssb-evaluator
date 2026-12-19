@@ -131,7 +131,7 @@ function AnswerStudioPage() {
           setLoadError(
             getApiErrorMessage(
               err,
-              "Could not load your PIQ Answer Studio preparation. Please try again."
+              "Could not load your SSB Interview Prep workspace. Please try again."
             )
           );
         }
@@ -452,7 +452,7 @@ function AnswerStudioPage() {
       <div className="studio-page">
         <Header />
         <div className="studio-shell">
-          <LoadingSkeleton variant="page" label="Loading your PIQ Answer Studio workspace..." />
+          <LoadingSkeleton variant="page" label="Loading your SSB Interview Prep workspace..." />
         </div>
       </div>
     );
@@ -513,9 +513,9 @@ function AnswerStudioPage() {
       <div className="studio-shell">
         <div className="studio-topbar">
           <nav className="studio-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Dashboard</Link>
+            <Link to="/piq">Edit PIQ Form</Link>
             <span className="studio-sep">/</span>
-            <span>Answer Studio</span>
+            <span>SSB Interview Prep</span>
           </nav>
         </div>
 

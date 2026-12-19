@@ -80,7 +80,7 @@ const generatePreparation = async (req, res, next) => {
       reused: result.reused,
     });
   } catch (error) {
-    return handleServiceError(error, res, next, "Failed to generate PIQ Answer Studio preparation.");
+    return handleServiceError(error, res, next, "Failed to generate SSB Interview Prep workspace.");
   }
 };
 

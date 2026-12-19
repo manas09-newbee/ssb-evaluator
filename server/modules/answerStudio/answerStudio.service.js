@@ -209,7 +209,7 @@ async function loadAuthorizedPreparation(prepId, userId) {
 
   const doc = await InterviewPreparation.findById(prepId);
   if (!doc) {
-    const err = new Error("PIQ Answer Studio preparation not found.");
+    const err = new Error("SSB Interview Prep workspace not found.");
     err.statusCode = 404;
     err.code = "PREPARATION_NOT_FOUND";
     throw err;

@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
 import PIQPage from "./modules/interview/pages/PIQPage";
@@ -16,9 +17,33 @@ import OIRHome from "./modules/oir/pages/OIRHome";
 import OIRTest from "./modules/oir/pages/OIRTest";
 import OIRReport from "./modules/oir/pages/OIRReport";
 
+function getPageTitle(pathname) {
+  if (pathname === "/") return "OLQInsight — SSB Preparation Platform";
+  if (pathname === "/login") return "Sign In — OLQInsight";
+  if (pathname === "/register") return "Create Account — OLQInsight";
+  if (pathname === "/ppdt") return "PPDT Screening Evaluator — OLQInsight";
+  if (pathname === "/piq") return "Edit PIQ Form — SSB Interview Prep | OLQInsight";
+  if (pathname.startsWith("/answer-studio")) return "SSB Interview Prep — OLQInsight";
+  if (pathname === "/interview") return "Live AI Interview — OLQInsight";
+  if (pathname === "/oir") return "OIR Reasoning System — OLQInsight";
+  if (pathname === "/oir/test") return "OIR Test — OLQInsight";
+  if (pathname.startsWith("/oir/report")) return "OIR Report — OLQInsight";
+  if (pathname === "/profile") return "Candidate Profile — OLQInsight";
+  return "OLQInsight";
+}
+
+function RouteTitleSync() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = getPageTitle(pathname);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <RouteTitleSync />
       <ToastProvider>
         <AuthProvider>
           <Routes>
