@@ -79,6 +79,54 @@ const ppdtEvaluationSchema = z.object({
   }),
 });
 
+const answerStudioQuestionItemSchema = z.object({
+  category: z.enum([
+    "personal_awareness",
+    "family_relationships",
+    "education_academics",
+    "hobbies_interests",
+    "achievements_responsibilities",
+    "friends_social",
+    "defence_motivation",
+  ]),
+  question: z.string().trim().min(5),
+  whyGenerated: z.string().trim().default(""),
+  answerSource: z.enum(["piq_based", "partially_personalized", "illustrative"]),
+  modelAnswer: z.string().trim().min(10),
+  modelAnswerRationale: z.string().trim().default(""),
+  piqDetailsUsed: stringList.default([]),
+  missingDetails: stringList.default([]),
+  personalizationTips: stringList.default([]),
+  reflectionQuestions: stringList.default([]),
+  suggestedFollowUps: stringList.default([]),
+});
+
+const answerStudioBatchSchema = z.object({
+  questions: z.array(answerStudioQuestionItemSchema).min(1),
+});
+
+const answerStudioReviewSchema = z.object({
+  suggestedAnswer: z.string().trim().min(1),
+  explanationOfChanges: z.string().trim().default(""),
+  changesSummary: stringList.default([]),
+  strengths: stringList.default([]),
+  improvements: stringList.default([]),
+  missingInformation: stringList.default([]),
+  consistencyNotes: z.string().trim().default(""),
+  criteria: z
+    .object({
+      relevance: z.string().trim().default(""),
+      clarity: z.string().trim().default(""),
+      authenticity: z.string().trim().default(""),
+      completeness: z.string().trim().default(""),
+      specificity: z.string().trim().default(""),
+      communication: z.string().trim().default(""),
+      followUpRisk: z.string().trim().default(""),
+    })
+    .default({}),
+  followUpQuestions: stringList.default([]),
+});
+
 function parseCleanJSON(text) {
   if (!text || typeof text !== "string") {
     throw new Error("AI response was empty.");
@@ -117,6 +165,9 @@ module.exports = {
   contradictionAnalysisSchema,
   interviewReportSchema,
   ppdtEvaluationSchema,
+  answerStudioQuestionItemSchema,
+  answerStudioBatchSchema,
+  answerStudioReviewSchema,
   parseCleanJSON,
   validateWithSchema,
 };

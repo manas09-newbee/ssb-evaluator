@@ -17,7 +17,7 @@ This checklist covers deploying **OLQInsight** across **MongoDB Atlas**, **Rende
 - [ ] Automated daily snapshots / backups enabled on Atlas (verify restore point exists before rollout).
 - [ ] Least-privilege database user (`readWrite` on the `olqinsight` database only).
 - [ ] Network Access allowlist configured for Render outbound IPs (or VPC peering if on paid Render + Atlas).
-- [ ] Verify production indexes exist after initial deploy (`User.email`, `User.googleId`, `Interview.sessionId`, `Interview.expiresAt` TTL, `PPDTReport { user, attemptNumber }`, `OIRAttempt { user, submissionId }`).
+- [ ] Verify production indexes exist after initial deploy (`User.email`, `User.googleId`, `Interview.sessionId`, `Interview.expiresAt` TTL, `InterviewPreparation { user, isLatest, updatedAt }`, `InterviewPreparation { user, piqHash, isLatest }`, `InterviewPreparation { user, generationKey }` sparse unique, `PPDTReport { user, attemptNumber }`, `OIRAttempt { user, submissionId }`).
 
 ### C. Render Backend Environment Variables
 Verify every variable below in Render → Environment (no secrets committed to git):
@@ -38,6 +38,7 @@ Verify every variable below in Render → Environment (no secrets committed to g
 ### D. Vercel Frontend Environment Variables
 - [ ] `VITE_API_URL` — exact Render backend origin (e.g. `https://olqinsight-api.onrender.com`, no trailing slash)
 - [ ] `VITE_GOOGLE_CLIENT_ID` — matches Render `GOOGLE_CLIENT_ID`
+- [ ] `VITE_ENABLE_LIVE_INTERVIEW=false` (optional; set `true` only to expose the preserved experimental 1-v-1 live interview entry buttons on `/piq`)
 - [ ] Build Command: `npm run build`, Output Directory: `dist`, Root Directory: `client`.
 
 ---

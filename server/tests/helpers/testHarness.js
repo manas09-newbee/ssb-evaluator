@@ -54,6 +54,7 @@ OAuth2Client.prototype.verifyIdToken = async function ({ idToken, audience }) {
 const User = require("../../models/User");
 const PIQ = require("../../models/PIQ");
 const Interview = require("../../models/Interview");
+const InterviewPreparation = require("../../models/InterviewPreparation");
 const PPDTReport = require("../../models/PPDTReport");
 const OIRAttempt = require("../../models/OIRAttempt");
 
@@ -61,6 +62,7 @@ const store = {
   users: [],
   piqs: [],
   interviews: [],
+  interviewPreparations: [],
   ppdtReports: [],
   oirAttempts: [],
 };
@@ -297,6 +299,18 @@ function installModelMock(Model, collectionName, hooks = {}) {
       if (!doc) return null;
       return applyMockUpdate(doc, update);
     });
+
+  Model.updateMany = async (filter = {}, update = {}) => {
+    if (dbOutage) throw makeDbError();
+    let modifiedCount = 0;
+    for (const doc of store[collectionName]) {
+      if (matchesFilter(doc, filter)) {
+        applyMockUpdate(doc, update);
+        modifiedCount++;
+      }
+    }
+    return { modifiedCount };
+  };
 }
 
 installModelMock(User, "users", {
@@ -323,6 +337,23 @@ installModelMock(User, "users", {
 
 installModelMock(PIQ, "piqs");
 installModelMock(Interview, "interviews");
+installModelMock(InterviewPreparation, "interviewPreparations", {
+  uniqueCheck: (doc, list) => {
+    if (doc.generationKey) {
+      const dup = list.find(
+        (p) =>
+          String(p._id) !== String(doc._id) &&
+          String(p.user) === String(doc.user) &&
+          p.generationKey === doc.generationKey
+      );
+      if (dup) {
+        const err = new Error("Duplicate InterviewPreparation generationKey");
+        err.code = 11000;
+        throw err;
+      }
+    }
+  },
+});
 installModelMock(PPDTReport, "ppdtReports", {
   uniqueCheck: (doc, list) => {
     const dup = list.find(
@@ -379,6 +410,7 @@ function resetState() {
   store.users.length = 0;
   store.piqs.length = 0;
   store.interviews.length = 0;
+  store.interviewPreparations.length = 0;
   store.ppdtReports.length = 0;
   store.oirAttempts.length = 0;
   dbOutage = false;

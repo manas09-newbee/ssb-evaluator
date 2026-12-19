@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 require("../models/User");
 require("../models/PIQ");
 require("../models/Interview");
+require("../models/InterviewPreparation");
 require("../models/PPDTReport");
 require("../models/OIRAttempt");
 

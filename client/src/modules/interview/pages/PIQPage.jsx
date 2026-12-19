@@ -1,15 +1,28 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, useMemo } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   startInterview,
   getActiveInterviewSession,
 } from "../services/interviewService";
+import {
+  generatePreparation,
+  getLatestPreparation,
+} from "../../answerStudio/services/answerStudioService";
+import { LIVE_INTERVIEW_ENABLED } from "../../../config/features";
 
 function PIQPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const showLiveInterview = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    return LIVE_INTERVIEW_ENABLED || params.get("mode") === "live";
+  }, [location.search]);
+
   const [loading, setLoading] = useState(false);
+  const [loadingMode, setLoadingMode] = useState("studio");
   const [errorMessage, setErrorMessage] = useState("");
   const [activeSession, setActiveSession] = useState(null);
+  const [latestPrep, setLatestPrep] = useState(null);
 
   // Initialize form state from localStorage to persist candidate inputs
   const [piq, setPiq] = useState(() => {
@@ -55,10 +68,23 @@ function PIQPage() {
     localStorage.setItem("ssb_piq_data", JSON.stringify(piq));
   }, [piq]);
 
-  // Check backend for an ongoing interview session so candidates can resume cleanly
+  // Check backend for latest PIQ Answer Studio preparation (and active live session when enabled)
   useEffect(() => {
     let cancelled = false;
+
+    const checkStudioPrep = async () => {
+      try {
+        const data = await getLatestPreparation();
+        if (!cancelled && data?.hasPreparation && data.preparation) {
+          setLatestPrep(data.preparation);
+        }
+      } catch (err) {
+        console.warn("Could not check existing Answer Studio preparation:", err.message);
+      }
+    };
+
     const checkActive = async () => {
+      if (!showLiveInterview) return;
       try {
         const data = await getActiveInterviewSession();
         if (!cancelled && data?.hasActiveSession && data.session) {
@@ -74,11 +100,51 @@ function PIQPage() {
         console.warn("Could not check active interview session:", err.message);
       }
     };
+
+    checkStudioPrep();
     checkActive();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [showLiveInterview]);
+
+  const piqModifiedSincePrep = useMemo(() => {
+    if (!latestPrep?.piqSnapshot) return false;
+    const keys = Object.keys(latestPrep.piqSnapshot);
+    return keys.some((k) => {
+      const a = String(piq[k] || "").trim().toLowerCase();
+      const b = String(latestPrep.piqSnapshot[k] || "").trim().toLowerCase();
+      return a !== b;
+    });
+  }, [latestPrep, piq]);
+
+  const handleGenerateAnswerStudio = async () => {
+    setErrorMessage("");
+    if (!piq.name.trim()) {
+      setErrorMessage("Please enter your candidate name before generating your 20 questions.");
+      return;
+    }
+
+    try {
+      setLoadingMode("studio");
+      setLoading(true);
+      const data = await generatePreparation(piq);
+
+      if (data?.preparation?._id) {
+        navigate(`/answer-studio/${encodeURIComponent(data.preparation._id)}`);
+      } else {
+        throw new Error("Invalid response from server while preparing Answer Studio.");
+      }
+    } catch (error) {
+      console.error("Error generating Answer Studio preparation:", error);
+      setErrorMessage(
+        error.response?.data?.message ||
+          "Could not generate your 20 questions right now. Your PIQ inputs remain saved locally."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleResumeInterview = () => {
     if (!activeSession?.sessionId) return;
@@ -100,6 +166,7 @@ function PIQPage() {
     }
 
     try {
+      setLoadingMode("live");
       setLoading(true);
       const data = await startInterview(piq);
 
@@ -154,7 +221,11 @@ function PIQPage() {
               className="card-body"
               style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}
             >
-              <h2>Preparing Interview Session...</h2>
+              <h2>
+                {loadingMode === "live"
+                  ? "Preparing Interview Session..."
+                  : "Building Your PIQ Answer Studio..."}
+              </h2>
               <p
                 className="form-feedback"
                 style={{
@@ -163,8 +234,9 @@ function PIQPage() {
                   fontSize: "var(--font-size-md)",
                 }}
               >
-                Analyzing your PIQ details using AI and compiling your personalized dynamic
-                stage-based question bank.
+                {loadingMode === "live"
+                  ? "Analyzing your PIQ details using AI and compiling your personalized dynamic stage-based question bank."
+                  : "Analyzing your PIQ and generating 20 personalized SSB questions with illustrative model answers across 7 interview categories."}
               </p>
               <div className="tech-text" style={{ color: "var(--color-text-muted)" }}>
                 Please wait. Do not refresh this page.
@@ -172,18 +244,64 @@ function PIQPage() {
             </div>
           ) : (
             <div className="card-body">
-              {activeSession && (
+              {latestPrep && (
                 <div
                   className="card card-interactive"
                   style={{
-                    marginBottom: "var(--space-xl)",
-                    borderColor: "var(--color-primary)",
+                    marginBottom: "var(--space-lg)",
+                    borderColor: piqModifiedSincePrep
+                      ? "var(--color-accent)"
+                      : "var(--color-primary)",
                     backgroundColor: "var(--color-bg-base)",
                   }}
                 >
                   <div className="card-header card-header-accent">
                     <h3 className="card-title" style={{ fontSize: "var(--font-size-md)" }}>
-                      Ongoing Interview Session Available
+                      Existing PIQ Answer Studio Workspace (v{latestPrep.version || 1})
+                    </h3>
+                    <span
+                      className={`badge ${
+                        piqModifiedSincePrep ? "badge-warning" : "badge-success"
+                      }`}
+                    >
+                      {piqModifiedSincePrep ? "PIQ Edited" : "Saved"}
+                    </span>
+                  </div>
+                  <div className="card-body">
+                    <p style={{ marginBottom: "var(--space-sm)" }}>
+                      Candidate: <strong>{latestPrep.candidateName || "Candidate"}</strong> | Progress:{" "}
+                      <strong>
+                        {latestPrep.completedCount || 0}/{latestPrep.totalQuestions || 20}
+                      </strong>{" "}
+                      final answers saved.
+                      {piqModifiedSincePrep
+                        ? " You edited your PIQ below — submit to generate an updated version while archiving v" +
+                          (latestPrep.version || 1) +
+                          "."
+                        : ""}
+                    </p>
+                    <Link
+                      to={`/answer-studio/${encodeURIComponent(latestPrep._id)}`}
+                      className="btn btn-primary"
+                    >
+                      Open Answer Studio Workspace
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {showLiveInterview && activeSession && (
+                <div
+                  className="card card-interactive"
+                  style={{
+                    marginBottom: "var(--space-xl)",
+                    borderColor: "var(--color-secondary)",
+                    backgroundColor: "var(--color-bg-base)",
+                  }}
+                >
+                  <div className="card-header card-header-accent">
+                    <h3 className="card-title" style={{ fontSize: "var(--font-size-md)" }}>
+                      Ongoing Live Interview Session Available
                     </h3>
                     <span className="badge badge-info">Resumable</span>
                   </div>
@@ -200,10 +318,10 @@ function PIQPage() {
                     </p>
                     <button
                       type="button"
-                      className="btn btn-primary"
+                      className="btn btn-secondary"
                       onClick={handleResumeInterview}
                     >
-                      Resume Ongoing Interview
+                      Resume Ongoing Live Interview
                     </button>
                   </div>
                 </div>
@@ -234,10 +352,10 @@ function PIQPage() {
                   lineHeight: "1.6",
                 }}
               >
-                <strong>Candidate Instruction:</strong> This questionnaire constitutes the
-                foundation of your upcoming dynamic interview. Fill in every parameter with
-                precision. Stored fields are synchronized across dynamic assessment stages in
-                real-time.
+                <strong>Candidate Instruction:</strong> Fill in every parameter with precision.
+                Submitting generates 20 personalized SSB interview questions with honest,
+                illustrative model answers inside your <strong>PIQ Answer Studio</strong> workspace,
+                where you can draft, improve, and save your own responses.
               </div>
 
               {/* SSB metadata segment */}
@@ -592,10 +710,21 @@ function PIQPage() {
                 type="button"
                 className="btn btn-primary btn-lg"
                 style={{ width: "100%", marginTop: "var(--space-xl)" }}
-                onClick={handleStartInterview}
+                onClick={handleGenerateAnswerStudio}
               >
-                Lock Dossier & Start New Interview
+                Save PIQ &amp; Generate 20 Questions
               </button>
+
+              {showLiveInterview && (
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  style={{ width: "100%", marginTop: "var(--space-sm)" }}
+                  onClick={handleStartInterview}
+                >
+                  Start Live AI Mock Interview (Experimental)
+                </button>
+              )}
             </div>
           )}
         </div>

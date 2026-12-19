@@ -128,12 +128,94 @@ const limitPPDTUsage = async (req, res, next) => {
   }
 };
 
+const InterviewPreparation = require("../models/InterviewPreparation");
+
+const FREE_DAILY_ANSWER_STUDIO_GEN_LIMIT = 5;
+const FREE_DAILY_ANSWER_STUDIO_REVIEW_LIMIT = 30;
+
+async function countTodayAnswerStudioGenerations(userId) {
+  const startOfDay = getStartOfUtcDay();
+  return InterviewPreparation.countDocuments({
+    user: userId,
+    createdAt: { $gte: startOfDay },
+  });
+}
+
+async function countTodayAnswerStudioReviews(userId) {
+  const startOfDay = getStartOfUtcDay();
+  const preps = await InterviewPreparation.find({
+    user: userId,
+    updatedAt: { $gte: startOfDay },
+  }).select("questions.latestReview.createdAt");
+
+  let count = 0;
+  for (const prep of preps) {
+    for (const q of prep.questions || []) {
+      const reviewedAt = q.latestReview?.createdAt;
+      if (reviewedAt && new Date(reviewedAt) >= startOfDay) {
+        count += 1;
+      }
+    }
+  }
+  return count;
+}
+
+const limitAnswerStudioGeneration = async (req, res, next) => {
+  try {
+    if (!req.user?._id) {
+      return res.status(401).json({ message: "Authentication required." });
+    }
+    if (isActivePaidSubscription(req.user)) {
+      return next();
+    }
+    const used = await countTodayAnswerStudioGenerations(req.user._id);
+    if (used >= FREE_DAILY_ANSWER_STUDIO_GEN_LIMIT) {
+      return res.status(429).json({
+        code: "ANSWER_STUDIO_GEN_LIMIT",
+        message: `You have reached your daily limit of ${FREE_DAILY_ANSWER_STUDIO_GEN_LIMIT} PIQ Answer Studio generations. Your existing preparations remain accessible.`,
+      });
+    }
+    return next();
+  } catch (err) {
+    if (isDatabaseError(err)) return next(err);
+    console.error("Answer Studio generation usage validation failed:", err.message);
+    return res.status(500).json({ message: "Could not verify Answer Studio generation allowance." });
+  }
+};
+
+const limitAnswerStudioReview = async (req, res, next) => {
+  try {
+    if (!req.user?._id) {
+      return res.status(401).json({ message: "Authentication required." });
+    }
+    if (isActivePaidSubscription(req.user)) {
+      return next();
+    }
+    const used = await countTodayAnswerStudioReviews(req.user._id);
+    if (used >= FREE_DAILY_ANSWER_STUDIO_REVIEW_LIMIT) {
+      return res.status(429).json({
+        code: "ANSWER_STUDIO_REVIEW_LIMIT",
+        message: `You have reached your daily limit of ${FREE_DAILY_ANSWER_STUDIO_REVIEW_LIMIT} AI answer reviews. You can continue drafting and saving answers freely.`,
+      });
+    }
+    return next();
+  } catch (err) {
+    if (isDatabaseError(err)) return next(err);
+    console.error("Answer Studio review usage validation failed:", err.message);
+    return res.status(500).json({ message: "Could not verify Answer Studio review allowance." });
+  }
+};
+
 module.exports = {
   FREE_DAILY_INTERVIEW_LIMIT,
   FREE_DAILY_PPDT_LIMIT,
+  FREE_DAILY_ANSWER_STUDIO_GEN_LIMIT,
+  FREE_DAILY_ANSWER_STUDIO_REVIEW_LIMIT,
   isActivePaidSubscription,
   getEffectiveTier,
   getDailyUsageSummary,
   limitInterviewUsage,
   limitPPDTUsage,
+  limitAnswerStudioGeneration,
+  limitAnswerStudioReview,
 };

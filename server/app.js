@@ -15,6 +15,7 @@ const { logoutUser } = require("./modules/auth/auth.controller");
 
 const ppdtRoutes = require("./modules/ppdt/ppdt.routes");
 const interviewRoutes = require("./modules/interview/interview.routes");
+const answerStudioRoutes = require("./modules/answerStudio/answerStudio.routes");
 const authRoutes = require("./modules/auth/auth.routes");
 const oirRoutes = require("./modules/oir/oir.routes");
 const profileRoutes = require("./modules/profile/profile.routes");
@@ -132,6 +133,7 @@ app.use("/ppdt_images", express.static(path.join(__dirname, "public/ppdt_images"
 app.use("/api/auth", publicLimiter, authRoutes);
 app.use("/api/ppdt", ppdtRoutes);
 app.use("/api/interview", interviewRoutes);
+app.use("/api/answer-studio", answerStudioRoutes);
 app.use("/api/oir", oirRoutes);
 app.use("/api/profile", profileRoutes);
 

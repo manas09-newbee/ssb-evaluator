@@ -4,6 +4,7 @@ import PIQPage from "./modules/interview/pages/PIQPage";
 import HomePage from "./modules/home/pages/HomePage";
 import PPDTPage from "./modules/ppdt/pages/PPDTPage";
 import InterviewPage from "./modules/interview/pages/InterviewPage";
+import AnswerStudioPage from "./modules/answerStudio/pages/AnswerStudioPage";
 import LoginPage from "./modules/home/pages/LoginPage";
 import RegisterPage from "./modules/home/pages/RegisterPage";
 import ProtectedRoute from "./components/common/ProtectedRoute";
@@ -29,6 +30,8 @@ function App() {
           {/* Secured Assessment Flow Endpoints */}
           <Route path="/ppdt" element={<ProtectedRoute><PPDTPage /></ProtectedRoute>} />
           <Route path="/piq" element={<ProtectedRoute><PIQPage /></ProtectedRoute>} />
+          <Route path="/answer-studio" element={<ProtectedRoute><AnswerStudioPage /></ProtectedRoute>} />
+          <Route path="/answer-studio/:id" element={<ProtectedRoute><AnswerStudioPage /></ProtectedRoute>} />
           <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />
 
           {/* Officer Intelligence Rating (OIR) Endpoints */}

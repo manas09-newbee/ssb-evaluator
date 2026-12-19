@@ -55,19 +55,19 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Card 3: Stage II Interview */}
+        {/* Card 3: Stage II PIQ Answer Studio */}
         <div className="card home-card">
           <div className="home-card-header card-header-stage2">
             <span className="tech-text card-num">STAGE 2 TESTING</span>
-            <h2>AI Interviewing Officer</h2>
+            <h2>PIQ Answer Studio</h2>
           </div>
           <div className="home-card-body">
             <p>
-              Undergo a customized interactive session. Input personal history into a formal PIQ form to generate a targeted questions stack. Use real-time audio transcription with continuous context-aware follow-up queries and contradiction analysis.
+              Generate personalized SSB interview questions and model answers from your PIQ. Write, improve and evaluate your own responses with AI-powered preparation assistance.
             </p>
             <div className="home-card-actions">
               <Link to="/piq" className="btn btn-secondary btn-lg home-btn">
-                Begin AI Interview
+                Open Answer Studio
               </Link>
             </div>
           </div>
