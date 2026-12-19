@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
+import { ToastProvider } from "./context/ToastContext";
 import PIQPage from "./modules/interview/pages/PIQPage";
 import HomePage from "./modules/home/pages/HomePage";
 import PPDTPage from "./modules/ppdt/pages/PPDTPage";
@@ -18,8 +19,9 @@ import OIRReport from "./modules/oir/pages/OIRReport";
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Routes>
+      <ToastProvider>
+        <AuthProvider>
+          <Routes>
           {/* Public Authentication Endpoints */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -42,7 +44,8 @@ function App() {
           {/* Secured Profile Endpoint */}
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
         </Routes>
-      </AuthProvider>
+        </AuthProvider>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

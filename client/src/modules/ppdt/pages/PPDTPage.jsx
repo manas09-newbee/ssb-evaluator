@@ -1,4 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import Header from "../../../components/common/Header";
+import { useToast } from "../../../context/useToast";
+import {
+  ErrorNotice,
+  LoadingSkeleton,
+  ConfirmDialog,
+  InlineSpinner,
+} from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import { evaluateHandwrittenStory, getPpdtImages } from "../services/ppdtservice";
 
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
@@ -58,7 +67,10 @@ function compressHandwritingImage(file) {
 }
 
 function PPDTPage() {
+  const { toast } = useToast();
   const [cards, setCards] = useState([]);
+  const [cardsLoading, setCardsLoading] = useState(true);
+  const [cardsError, setCardsError] = useState("");
   const [selectedCard, setSelectedCard] = useState(null);
   const [step, setStep] = useState("init"); // 'init' | 'viewing' | 'writing' | 'upload'
   const [timeLeft, setTimeLeft] = useState(0);
@@ -68,39 +80,48 @@ function PPDTPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [confirmDiscardOpen, setConfirmDiscardOpen] = useState(false);
 
   const timerRef = useRef(null);
   const audioContextRef = useRef(null);
   const submittingRef = useRef(false);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const fetchCards = useCallback(() => {
+    setCardsLoading(true);
+    setCardsError("");
+    setReloadKey((k) => k + 1);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
-    const fetchCards = async () => {
-      try {
-        const data = await getPpdtImages();
+    getPpdtImages()
+      .then((data) => {
         if (cancelled) return;
         const list = Array.isArray(data) ? data : [];
         setCards(list);
         if (list.length > 0) {
-          setSelectedCard(list[0]);
+          setSelectedCard((prev) => prev || list[0]);
+          setCardsError("");
         } else {
-          setErrorMessage("No PPDT scenario cards are currently available.");
+          setCardsError("No PPDT scenario cards are currently available.");
         }
-      } catch (error) {
+      })
+      .catch((error) => {
         if (!cancelled) {
-          console.error("Failed to fetch PPDT images:", error);
-          setErrorMessage(
-            error.response?.data?.message || "Failed to load PPDT scenario cards from server."
+          setCardsError(
+            getApiErrorMessage(error, "Failed to load PPDT scenario cards from server.")
           );
         }
-      }
-    };
-
-    fetchCards();
+      })
+      .finally(() => {
+        if (!cancelled) setCardsLoading(false);
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadKey]);
 
   useEffect(() => {
     return () => {
@@ -259,12 +280,14 @@ function PPDTPage() {
       );
 
       setEvaluation(data);
+      toast.success("PPDT story evaluated.");
     } catch (error) {
-      console.error("PPDT Evaluation error:", error);
-      setErrorMessage(
-        error.response?.data?.message ||
-          "Failed to evaluate handwritten story. Please check the photo clarity and try again."
+      const msg = getApiErrorMessage(
+        error,
+        "Failed to evaluate handwritten story. Please check the photo clarity and try again."
       );
+      setErrorMessage(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
       submittingRef.current = false;
@@ -287,6 +310,7 @@ function PPDTPage() {
 
   return (
     <div className="layout-container">
+      <Header />
       <div className="card card-dossier" style={{ marginBottom: "var(--space-xl)" }}>
         <div className="card-dossier-inner">
           <div className="card-header">
@@ -296,17 +320,8 @@ function PPDTPage() {
 
           <div className="card-body">
             {errorMessage && (
-              <div
-                className="form-feedback"
-                style={{
-                  backgroundColor: "var(--color-danger-bg)",
-                  color: "var(--color-danger)",
-                  borderLeft: "4px solid var(--color-danger)",
-                  padding: "var(--space-md)",
-                  marginBottom: "var(--space-lg)",
-                }}
-              >
-                {errorMessage}
+              <div style={{ marginBottom: "var(--space-lg)" }}>
+                <ErrorNotice message={errorMessage} />
               </div>
             )}
 
@@ -330,11 +345,22 @@ function PPDTPage() {
                 >
                   <div className="card-body">
                     <div className="form-group">
-                      <label className="form-label">1. Select Dynamic Scenario Card</label>
+                      <label className="form-label" htmlFor="ppdt-card-select">
+                        1. Select Dynamic Scenario Card
+                      </label>
 
-                      {cards.length > 0 && selectedCard ? (
+                      {cardsLoading ? (
+                        <LoadingSkeleton variant="rows" label="Loading PPDT scenario cards..." />
+                      ) : cardsError ? (
+                        <ErrorNotice
+                          message={cardsError}
+                          onRetry={fetchCards}
+                          retryLabel="Retry Loading Cards"
+                        />
+                      ) : cards.length > 0 && selectedCard ? (
                         <div>
                           <select
+                            id="ppdt-card-select"
                             className="form-control"
                             value={selectedCard.id}
                             onChange={(e) => {
@@ -360,7 +386,7 @@ function PPDTPage() {
                           </div>
                         </div>
                       ) : (
-                        <div className="tech-text">Loading PPDT scenario cards...</div>
+                        <div className="tech-text">No PPDT scenario cards available.</div>
                       )}
                     </div>
                   </div>
@@ -414,6 +440,8 @@ function PPDTPage() {
                 <div style={{ margin: "var(--space-md) 0" }}>
                   <span
                     className="badge badge-danger"
+                    role="status"
+                    aria-live="polite"
                     style={{
                       fontSize: "var(--font-size-md)",
                       padding: "var(--space-xs) var(--space-md)",
@@ -448,6 +476,8 @@ function PPDTPage() {
                 <div style={{ margin: "var(--space-md) 0" }}>
                   <span
                     className="badge badge-danger"
+                    role="status"
+                    aria-live="polite"
                     style={{
                       fontSize: "var(--font-size-md)",
                       padding: "var(--space-xs) var(--space-md)",
@@ -505,8 +535,15 @@ function PPDTPage() {
                 <h2>Submit Your Handwritten Sheet</h2>
 
                 {loading ? (
-                  <div style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}>
-                    <h3>Transcribing Penmanship &amp; Analyzing Narrative...</h3>
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}
+                  >
+                    <div style={{ marginBottom: "var(--space-sm)", color: "var(--color-primary)" }}>
+                      <InlineSpinner size={24} />
+                    </div>
+                    <h3>Transcribing Penmanship &amp; Analyzing Narrative…</h3>
 
                     <p
                       className="form-feedback"
@@ -517,6 +554,11 @@ function PPDTPage() {
                     </p>
 
                     <div
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={uploadProgress}
+                      aria-label="Upload progress"
                       style={{
                         maxWidth: "360px",
                         margin: "var(--space-md) auto",
@@ -538,7 +580,7 @@ function PPDTPage() {
                     <div className="tech-text" style={{ color: "var(--color-text-muted)" }}>
                       {uploadProgress < 100
                         ? `Uploading sheet: ${uploadProgress}%`
-                        : "Upload complete — awaiting AI evaluation..."}
+                        : "Upload complete — awaiting AI evaluation…"}
                     </div>
                   </div>
                 ) : (
@@ -677,7 +719,7 @@ function PPDTPage() {
                                 <button
                                   type="button"
                                   className="btn btn-outline"
-                                  onClick={resetImageSelection}
+                                  onClick={() => setConfirmDiscardOpen(true)}
                                   disabled={loading}
                                 >
                                   Retake / Cancel
@@ -1094,6 +1136,20 @@ function PPDTPage() {
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmDiscardOpen}
+        title="Discard selected photo?"
+        message="This will remove the previewed answer sheet so you can upload or capture a different photograph."
+        confirmLabel="Discard Photo"
+        cancelLabel="Keep Photo"
+        danger
+        onConfirm={() => {
+          setConfirmDiscardOpen(false);
+          resetImageSelection();
+        }}
+        onCancel={() => setConfirmDiscardOpen(false)}
+      />
     </div>
   );
 }

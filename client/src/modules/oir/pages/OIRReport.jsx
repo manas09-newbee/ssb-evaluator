@@ -1,5 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
+import Header from "../../../components/common/Header";
+import { LoadingSkeleton, ErrorNotice, EmptyState } from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import { getReportDetails } from "../services/oirService";
 import "../styles/oir.css";
 
@@ -10,47 +13,63 @@ function OIRReport() {
   const [errorMessage, setErrorMessage] = useState("");
   const [activeTab, setActiveTab] = useState("overview");
 
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const fetchReport = useCallback(() => {
+    setLoading(true);
+    setErrorMessage("");
+    setReloadKey((k) => k + 1);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
-    const fetchReport = async () => {
-      try {
-        const data = await getReportDetails(id);
-        if (!cancelled) setReport(data);
-      } catch (err) {
+    getReportDetails(id)
+      .then((data) => {
         if (!cancelled) {
-          console.error("Failed to load OIR report:", err);
+          setReport(data);
+          setErrorMessage("");
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
           setErrorMessage(
-            err.response?.data?.message || "Failed to load evaluation details."
+            getApiErrorMessage(err, "Failed to load evaluation details.")
           );
         }
-      } finally {
+      })
+      .finally(() => {
         if (!cancelled) setLoading(false);
-      }
-    };
-    fetchReport();
+      });
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, reloadKey]);
 
   if (loading) {
     return (
-      <div
-        className="layout-container oir-layout tech-text"
-        style={{ textAlign: "center", marginTop: "100px" }}
-      >
-        <h2>Analyzing Performance Profiles...</h2>
+      <div className="layout-container oir-layout">
+        <Header />
+        <LoadingSkeleton variant="page" label="Loading OIR performance report..." />
       </div>
     );
   }
 
   if (!report) {
     return (
-      <div className="layout-container oir-layout" style={{ textAlign: "center", marginTop: "100px" }}>
-        <h2>{errorMessage || "Failed to load OIR report."}</h2>
-        <Link to="/oir" className="btn btn-primary" style={{ marginTop: "var(--space-md)" }}>
-          Return to OIR Home
-        </Link>
+      <div className="layout-container oir-layout">
+        <Header />
+        <div style={{ marginTop: "var(--space-lg)" }}>
+          <ErrorNotice
+            message={errorMessage || "Failed to load OIR report."}
+            onRetry={fetchReport}
+            retryLabel="Retry Loading Report"
+          />
+          <div style={{ marginTop: "var(--space-md)" }}>
+            <Link to="/oir" className="btn btn-primary">
+              Return to OIR Home
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -79,6 +98,7 @@ function OIRReport() {
 
   return (
     <div className="layout-container oir-layout">
+      <Header />
       <div className="card card-dossier" style={{ marginBottom: "var(--space-md)" }}>
         <div className="card-dossier-inner">
           <div className="card-header">
@@ -247,6 +267,12 @@ function OIRReport() {
                   </div>
                 </div>
               </div>
+            ) : (report.answers || []).length === 0 ? (
+              <EmptyState
+                compact
+                title="No answer log recorded"
+                description="Detailed question-by-question responses are unavailable for this attempt."
+              />
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)" }}>
                 {(report.answers || []).map((ans, idx) => {

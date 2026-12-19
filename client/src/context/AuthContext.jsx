@@ -12,6 +12,7 @@ const AUTH_EXEMPT_PATHS = [
   "/api/auth/register",
   "/api/auth/google",
   "/api/auth/config",
+  "/api/auth/change-password",
 ];
 
 function isAuthCredentialEndpoint(url = "") {
@@ -150,6 +151,7 @@ export function AuthProvider({ children }) {
           !isLoggingOutRef.current
         ) {
           clearLocalSession();
+          window.dispatchEvent(new CustomEvent("olq:session-expired"));
           navigate("/login?expired=true", { replace: true });
         }
 

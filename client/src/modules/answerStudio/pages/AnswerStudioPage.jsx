@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Header from "../../../components/common/Header";
+import { useToast } from "../../../context/useToast";
+import { LoadingSkeleton, ErrorNotice } from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import PreparationDashboard from "../components/PreparationDashboard";
 import QuestionWorkspace from "../components/QuestionWorkspace";
 import ModelAnswerPanel from "../components/ModelAnswerPanel";
@@ -38,6 +41,7 @@ const COMPACT_CATEGORY_LABELS = {
 function AnswerStudioPage() {
   const { id: routePrepId } = useParams();
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -95,11 +99,17 @@ function AnswerStudioPage() {
     setDismissedReviewByQ({});
   }, []);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const retryLoadPreparation = useCallback(() => {
+    setLoading(true);
+    setLoadError("");
+    setReloadKey((k) => k + 1);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      setLoading(true);
-      setLoadError("");
       try {
         if (routePrepId) {
           const data = await getPreparation(routePrepId);
@@ -113,15 +123,16 @@ function AnswerStudioPage() {
               hydratePreparation(data.preparation, data.versions || []);
             } else {
               navigate("/piq", { replace: true });
-              return;
             }
           }
         }
       } catch (err) {
         if (!cancelled) {
           setLoadError(
-            err.response?.data?.message ||
+            getApiErrorMessage(
+              err,
               "Could not load your PIQ Answer Studio preparation. Please try again."
+            )
           );
         }
       } finally {
@@ -133,7 +144,18 @@ function AnswerStudioPage() {
       cancelled = true;
       if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current);
     };
-  }, [routePrepId, navigate, hydratePreparation]);
+  }, [routePrepId, navigate, hydratePreparation, reloadKey]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (saveStatus === "unsaved" || saveStatus === "saving") {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [saveStatus]);
 
   const questions = useMemo(() => preparation?.questions || [], [preparation]);
   const activeQuestion = questions[activeIndex] || null;
@@ -213,24 +235,32 @@ function AnswerStudioPage() {
         });
 
         setSaveStatus(mode === "final" ? "saved_final" : "saved_draft");
+        if (mode === "final") {
+          toast.success("Final answer saved.");
+        }
         return true;
       } catch (err) {
         if (err.response?.status === 409) {
+          const msg = getApiErrorMessage(
+            err,
+            "Answer changed in another session. Reload before saving."
+          );
           setSaveStatus("conflict");
-          setSaveError(
-            err.response?.data?.message ||
-              "Answer changed in another session. Reload before saving."
-          );
+          setSaveError(msg);
+          toast.warning(msg);
         } else {
-          setSaveStatus("error");
-          setSaveError(
-            err.response?.data?.message || "Failed to save answer. Your text stays here."
+          const msg = getApiErrorMessage(
+            err,
+            "Failed to save answer. Your text stays here."
           );
+          setSaveStatus("error");
+          setSaveError(msg);
+          toast.error(msg);
         }
         return false;
       }
     },
-    [updatedAtByQ]
+    [updatedAtByQ, toast]
   );
 
   const handleChangeText = (nextText) => {
@@ -323,10 +353,12 @@ function AnswerStudioPage() {
         };
       });
     } catch (err) {
-      setReviewError(
-        err.response?.data?.message ||
-          "AI review could not complete right now. Your draft is completely safe."
+      const msg = getApiErrorMessage(
+        err,
+        "AI review could not complete right now. Your draft is completely safe."
       );
+      setReviewError(msg);
+      toast.error(msg);
     } finally {
       setReviewLoadingAction(null);
     }
@@ -379,13 +411,16 @@ function AnswerStudioPage() {
       const data = await regeneratePreparation(preparation._id, latestLocalPiq);
       setShowRegenModal(false);
       if (data?.preparation?._id) {
+        toast.success("Fresh set of 20 questions created.");
         navigate(`/answer-studio/${data.preparation._id}`);
       }
     } catch (err) {
-      setRegenError(
-        err.response?.data?.message ||
-          "Could not regenerate questions right now. Your existing preparation and answers remain untouched."
+      const msg = getApiErrorMessage(
+        err,
+        "Could not regenerate questions right now. Your existing preparation and answers remain untouched."
       );
+      setRegenError(msg);
+      toast.error(msg);
     } finally {
       setRegenerating(false);
     }
@@ -417,12 +452,7 @@ function AnswerStudioPage() {
       <div className="studio-page">
         <Header />
         <div className="studio-shell">
-          <div className="studio-state-card">
-            <h2>Loading workspace…</h2>
-            <p style={{ marginBottom: 0 }}>
-              Retrieving your PIQ Answer Studio preparation.
-            </p>
-          </div>
+          <LoadingSkeleton variant="page" label="Loading your PIQ Answer Studio workspace..." />
         </div>
       </div>
     );
@@ -433,12 +463,17 @@ function AnswerStudioPage() {
       <div className="studio-page">
         <Header />
         <div className="studio-shell">
-          <div className="studio-state-card">
-            <h2>Unable to open workspace</h2>
-            <p>{loadError}</p>
-            <Link to="/piq" className="st-btn st-btn-secondary">
-              Return to PIQ form
-            </Link>
+          <div style={{ marginTop: "var(--space-lg)" }}>
+            <ErrorNotice
+              message={loadError}
+              onRetry={retryLoadPreparation}
+              retryLabel="Retry Loading"
+            />
+            <div style={{ marginTop: "var(--space-md)" }}>
+              <Link to="/piq" className="st-btn st-btn-secondary">
+                Return to PIQ form
+              </Link>
+            </div>
           </div>
         </div>
       </div>

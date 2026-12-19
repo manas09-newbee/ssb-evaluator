@@ -42,6 +42,17 @@ const googleLoginSchema = z.object({
     .min(1, "Google ID token is required."),
 });
 
+const changePasswordSchema = z.object({
+  currentPassword: z
+    .string({ required_error: "Current password is required." })
+    .min(1, "Current password is required.")
+    .max(128, "Current password cannot exceed 128 characters."),
+  newPassword: z
+    .string({ required_error: "New password is required." })
+    .min(8, "New password must be at least 8 characters long.")
+    .max(128, "New password cannot exceed 128 characters."),
+});
+
 const getConfiguredGoogleClientId = () => {
   const id = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || "";
   return id.trim();
@@ -116,7 +127,7 @@ const registerUser = async (req, res, next) => {
       return res.status(400).json({ message: messages.join(", ") });
     }
 
-    console.error("[Registration Error]:", err);
+    console.error("[Registration Error]:", err?.message || "Unknown error");
     res.status(500).json({ message: "Server error during registration." });
   }
 };
@@ -172,7 +183,7 @@ const loginUser = async (req, res, next) => {
     if (isDatabaseError(err)) {
       return next(err);
     }
-    console.error("[Login Error]:", err);
+    console.error("[Login Error]:", err?.message || "Unknown error");
     res.status(500).json({ message: "Server error during login." });
   }
 };
@@ -280,7 +291,7 @@ const googleLogin = async (req, res, next) => {
     if (isDatabaseError(err)) {
       return next(err);
     }
-    console.error("[Google OAuth Error]:", err);
+    console.error("[Google OAuth Error]:", err?.message || "Unknown error");
     res.status(500).json({ message: "Google authentication failed." });
   }
 };
@@ -312,8 +323,73 @@ const logoutUser = async (req, res, next) => {
     if (isDatabaseError(err)) {
       return next(err);
     }
-    console.error("[Logout Error]:", err);
+    console.error("[Logout Error]:", err?.message || "Unknown error");
     res.status(500).json({ message: "Failed to log out safely." });
+  }
+};
+
+const changePassword = async (req, res, next) => {
+  try {
+    const parsed = changePasswordSchema.safeParse(req.body);
+    if (!parsed.success) {
+      const message = parsed.error.issues.map((i) => i.message).join(" ");
+      return res.status(400).json({ message });
+    }
+
+    const { currentPassword, newPassword } = parsed.data;
+
+    const user = await User.findById(req.user._id).select("+password");
+    if (!user) {
+      return res.status(401).json({
+        code: "USER_NOT_FOUND",
+        message: "Account not found. Please sign in again.",
+      });
+    }
+
+    if (!user.isActive) {
+      return res.status(403).json({
+        code: "ACCOUNT_INACTIVE",
+        message: "Your account has been deactivated. Contact support.",
+      });
+    }
+
+    if (!user.password) {
+      return res.status(400).json({
+        code: "GOOGLE_ONLY_ACCOUNT",
+        message: "This account uses Google Sign-In and does not have a local password to change.",
+      });
+    }
+
+    const isMatch = await user.matchPassword(currentPassword);
+    if (!isMatch) {
+      return res.status(400).json({
+        code: "INVALID_CURRENT_PASSWORD",
+        message: "Your current password is incorrect.",
+      });
+    }
+
+    if (currentPassword === newPassword) {
+      return res.status(400).json({
+        code: "PASSWORD_UNCHANGED",
+        message: "New password must be different from your current password.",
+      });
+    }
+
+    user.password = newPassword;
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+    await user.save();
+
+    res.json({
+      ...serializeUser(user),
+      token: generateToken(user),
+      message: "Password updated. Other active sessions have been signed out.",
+    });
+  } catch (err) {
+    if (isDatabaseError(err)) {
+      return next(err);
+    }
+    console.error("[Change Password Error]:", err?.message || "Unknown error");
+    res.status(500).json({ message: "Failed to update password. Please try again." });
   }
 };
 
@@ -324,6 +400,7 @@ module.exports = {
   getCurrentUser,
   getAuthConfig,
   logoutUser,
+  changePassword,
   verifyGoogleIdToken,
   serializeUser,
 };

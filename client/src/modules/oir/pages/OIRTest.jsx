@@ -1,5 +1,14 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import Header from "../../../components/common/Header";
+import { useToast } from "../../../context/useToast";
+import {
+  LoadingSkeleton,
+  ErrorNotice,
+  ConfirmDialog,
+  InlineSpinner,
+} from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import { getQuestions, submitAnswers } from "../services/oirService";
 import "../styles/oir.css";
 
@@ -13,6 +22,7 @@ function createSubmissionId() {
 function OIRTest() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const difficulty = location.state?.difficulty || "all";
   const questionCount = Number(location.state?.count) || 25;
@@ -25,6 +35,7 @@ function OIRTest() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
 
   const timerRef = useRef(null);
   const timeTakenRef = useRef(0);
@@ -42,13 +53,18 @@ function OIRTest() {
     questionsRef.current = questions;
   }, [questions]);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const fetchQuestions = useCallback(() => {
+    setLoading(true);
+    setErrorMessage("");
+    setReloadKey((k) => k + 1);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
-    const fetchQuestions = async () => {
-      try {
-        setLoading(true);
-        setErrorMessage("");
-        const data = await getQuestions(difficulty, questionCount);
+    getQuestions(difficulty, questionCount)
+      .then((data) => {
         if (cancelled) return;
         const list = Array.isArray(data) ? data : [];
         setQuestions(list);
@@ -57,23 +73,33 @@ function OIRTest() {
         hasAutoSubmittedRef.current = false;
         timeTakenRef.current = 0;
         setTimeLeft(list.length * 30);
-      } catch (err) {
+        setErrorMessage("");
+      })
+      .catch((err) => {
         if (!cancelled) {
-          console.error("Failed to load questions:", err);
           setErrorMessage(
-            err.response?.data?.message || "Failed to compile OIR questionnaire."
+            getApiErrorMessage(err, "Failed to compile OIR questionnaire.")
           );
         }
-      } finally {
+      })
+      .finally(() => {
         if (!cancelled) setLoading(false);
-      }
-    };
-    fetchQuestions();
-
+      });
     return () => {
       cancelled = true;
     };
-  }, [difficulty, questionCount]);
+  }, [difficulty, questionCount, reloadKey]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (!loading && questions.length > 0 && !submitting) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [loading, questions.length, submitting]);
 
   const executeSubmission = useCallback(async () => {
     if (submittingRef.current || questionsRef.current.length === 0) return;
@@ -98,14 +124,16 @@ function OIRTest() {
 
       navigate(`/oir/report/${results.attemptId}`, { replace: true });
     } catch (err) {
-      console.error("Failed to submit test results:", err);
-      setErrorMessage(
-        err.response?.data?.message || "Submission failed. Please try submitting again."
+      const msg = getApiErrorMessage(
+        err,
+        "Submission failed. Please try submitting again."
       );
+      setErrorMessage(msg);
+      toast.error(msg);
       submittingRef.current = false;
       setSubmitting(false);
     }
-  }, [difficulty, navigate]);
+  }, [difficulty, navigate, toast]);
 
   useEffect(() => {
     if (loading || questions.length === 0 || timeLeft <= 0) {
@@ -157,24 +185,24 @@ function OIRTest() {
 
   if (loading) {
     return (
-      <div
-        className="layout-container oir-layout tech-text"
-        style={{ textAlign: "center", marginTop: "100px" }}
-      >
-        <h2>Syncing OIR Question Dataset...</h2>
+      <div className="layout-container oir-layout">
+        <Header />
+        <LoadingSkeleton variant="page" label="Loading OIR question dataset..." />
       </div>
     );
   }
 
   if (questions.length === 0) {
     return (
-      <div className="layout-container oir-layout" style={{ textAlign: "center", marginTop: "80px" }}>
-        <div className="card card-dossier">
-          <div className="card-body">
-            <h2>Could Not Load OIR Test</h2>
-            <p style={{ color: "var(--color-danger)", margin: "var(--space-md) 0" }}>
-              {errorMessage || "No questions were returned for this configuration."}
-            </p>
+      <div className="layout-container oir-layout">
+        <Header />
+        <div style={{ marginTop: "var(--space-lg)" }}>
+          <ErrorNotice
+            message={errorMessage || "No questions were returned for this configuration."}
+            onRetry={fetchQuestions}
+            retryLabel="Retry Loading Questions"
+          />
+          <div style={{ marginTop: "var(--space-md)" }}>
             <button type="button" className="btn btn-primary" onClick={() => navigate("/oir")}>
               Return to OIR Home
             </button>
@@ -193,20 +221,19 @@ function OIRTest() {
   const progressPercent =
     questions.length > 0 ? Math.round(((currentIdx + 1) / questions.length) * 100) : 0;
 
+  const answeredCount = questions.reduce(
+    (sum, _, idx) => sum + (userAnswers[idx] ? 1 : 0),
+    0
+  );
+  const unansweredCount = questions.length - answeredCount;
+  const markedCount = Object.values(markedReview).filter(Boolean).length;
+
   return (
     <div className="layout-container oir-layout">
+      <Header />
       {errorMessage && (
-        <div
-          className="form-feedback"
-          style={{
-            backgroundColor: "var(--color-danger-bg)",
-            color: "var(--color-danger)",
-            borderLeft: "4px solid var(--color-danger)",
-            padding: "var(--space-md)",
-            marginBottom: "var(--space-md)",
-          }}
-        >
-          {errorMessage}
+        <div style={{ marginBottom: "var(--space-md)" }}>
+          <ErrorNotice message={errorMessage} />
         </div>
       )}
 
@@ -221,6 +248,8 @@ function OIRTest() {
           </span>
           <span
             className="badge badge-danger"
+            role="status"
+            aria-label={`Time remaining ${formatTime(timeLeft)}`}
             style={{ fontSize: "var(--font-size-md)", padding: "4px 12px" }}
           >
             {formatTime(timeLeft)}
@@ -338,10 +367,16 @@ function OIRTest() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  onClick={executeSubmission}
+                  onClick={() => setConfirmSubmitOpen(true)}
                   disabled={submitting}
                 >
-                  {submitting ? "Submitting..." : "Submit Test"}
+                  {submitting ? (
+                    <>
+                      <InlineSpinner size={15} /> Submitting…
+                    </>
+                  ) : (
+                    "Submit Test"
+                  )}
                 </button>
               </div>
             </div>
@@ -384,6 +419,10 @@ function OIRTest() {
                     type="button"
                     key={idx}
                     onClick={() => setCurrentIdx(idx)}
+                    aria-label={`Question ${idx + 1}, ${
+                      isMarked ? "marked for review" : isAnswered ? "answered" : "unanswered"
+                    }`}
+                    aria-current={isSelected ? "true" : undefined}
                     style={{
                       padding: "8px 0",
                       borderRadius: "var(--radius-sm)",
@@ -449,6 +488,22 @@ function OIRTest() {
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmSubmitOpen}
+        title="Submit OIR test?"
+        message={`You have answered ${answeredCount} of ${questions.length} questions (${unansweredCount} unanswered${
+          markedCount > 0 ? `, ${markedCount} marked for review` : ""
+        }). Once submitted, your answers will be scored immediately.`}
+        confirmLabel="Submit Test"
+        cancelLabel="Keep Working"
+        busy={submitting}
+        onConfirm={() => {
+          setConfirmSubmitOpen(false);
+          executeSubmission();
+        }}
+        onCancel={() => setConfirmSubmitOpen(false)}
+      />
     </div>
   );
 }

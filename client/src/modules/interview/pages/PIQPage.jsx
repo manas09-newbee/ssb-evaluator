@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import Header from "../../../components/common/Header";
+import { useToast } from "../../../context/useToast";
+import { InlineSpinner, ErrorNotice } from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import {
   startInterview,
   getActiveInterviewSession,
@@ -13,6 +17,7 @@ import { LIVE_INTERVIEW_ENABLED } from "../../../config/features";
 function PIQPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { toast } = useToast();
   const showLiveInterview = useMemo(() => {
     const params = new URLSearchParams(location.search);
     return LIVE_INTERVIEW_ENABLED || params.get("mode") === "live";
@@ -21,6 +26,7 @@ function PIQPage() {
   const [loading, setLoading] = useState(false);
   const [loadingMode, setLoadingMode] = useState("studio");
   const [errorMessage, setErrorMessage] = useState("");
+  const [nameError, setNameError] = useState("");
   const [activeSession, setActiveSession] = useState(null);
   const [latestPrep, setLatestPrep] = useState(null);
 
@@ -30,8 +36,8 @@ function PIQPage() {
     if (saved) {
       try {
         return JSON.parse(saved);
-      } catch (e) {
-        console.error("Failed to parse saved PIQ from localStorage:", e);
+      } catch {
+        // Ignore corrupted draft and start fresh
       }
     }
     return {
@@ -78,8 +84,8 @@ function PIQPage() {
         if (!cancelled && data?.hasPreparation && data.preparation) {
           setLatestPrep(data.preparation);
         }
-      } catch (err) {
-        console.warn("Could not check existing Answer Studio preparation:", err.message);
+      } catch {
+        // Non-blocking background check
       }
     };
 
@@ -96,8 +102,8 @@ function PIQPage() {
         } else if (!cancelled) {
           localStorage.removeItem("olqinsight_active_interview_session");
         }
-      } catch (err) {
-        console.warn("Could not check active interview session:", err.message);
+      } catch {
+        // Non-blocking background check
       }
     };
 
@@ -119,9 +125,15 @@ function PIQPage() {
   }, [latestPrep, piq]);
 
   const handleGenerateAnswerStudio = async () => {
+    if (loading) return;
     setErrorMessage("");
-    if (!piq.name.trim()) {
-      setErrorMessage("Please enter your candidate name before generating your 20 questions.");
+    setNameError("");
+    const trimmedName = (piq.name || "").trim();
+    if (trimmedName.length < 2) {
+      const msg = "Please enter your candidate name (at least 2 characters) before generating your 20 questions.";
+      setNameError(msg);
+      setErrorMessage(msg);
+      document.getElementById("piq-name")?.focus();
       return;
     }
 
@@ -131,16 +143,18 @@ function PIQPage() {
       const data = await generatePreparation(piq);
 
       if (data?.preparation?._id) {
+        toast.success("Your 20 personalized questions are ready.");
         navigate(`/answer-studio/${encodeURIComponent(data.preparation._id)}`);
       } else {
         throw new Error("Invalid response from server while preparing Answer Studio.");
       }
     } catch (error) {
-      console.error("Error generating Answer Studio preparation:", error);
-      setErrorMessage(
-        error.response?.data?.message ||
-          "Could not generate your 20 questions right now. Your PIQ inputs remain saved locally."
+      const msg = getApiErrorMessage(
+        error,
+        "Could not generate your 20 questions right now. Your PIQ inputs remain saved locally."
       );
+      setErrorMessage(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -159,9 +173,15 @@ function PIQPage() {
   };
 
   const handleStartInterview = async () => {
+    if (loading) return;
     setErrorMessage("");
-    if (!piq.name.trim()) {
-      setErrorMessage("Please enter your candidate name before starting the interview.");
+    setNameError("");
+    const trimmedName = (piq.name || "").trim();
+    if (trimmedName.length < 2) {
+      const msg = "Please enter your candidate name (at least 2 characters) before starting the interview.";
+      setNameError(msg);
+      setErrorMessage(msg);
+      document.getElementById("piq-name")?.focus();
       return;
     }
 
@@ -183,11 +203,12 @@ function PIQPage() {
         throw new Error("Invalid response from server during session initialization.");
       }
     } catch (error) {
-      console.error("Error initiating interview session:", error);
-      setErrorMessage(
-        error.response?.data?.message ||
-          "Could not start interview session. Please check your connection and try again."
+      const msg = getApiErrorMessage(
+        error,
+        "Could not start interview session. Please check your connection and try again."
       );
+      setErrorMessage(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -195,6 +216,7 @@ function PIQPage() {
 
   return (
     <div className="layout-container">
+      <Header />
       <div className="card card-dossier">
         <div className="card-dossier-inner">
           <div
@@ -219,12 +241,17 @@ function PIQPage() {
           {loading ? (
             <div
               className="card-body"
-              style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}
+              role="status"
+              aria-live="polite"
+              style={{ textAlign: "center", padding: "var(--space-xxl) var(--space-md)" }}
             >
+              <div style={{ marginBottom: "var(--space-md)", color: "var(--color-primary)" }}>
+                <InlineSpinner size={28} />
+              </div>
               <h2>
                 {loadingMode === "live"
-                  ? "Preparing Interview Session..."
-                  : "Building Your PIQ Answer Studio..."}
+                  ? "Preparing Interview Session…"
+                  : "Building Your PIQ Answer Studio…"}
               </h2>
               <p
                 className="form-feedback"
@@ -239,7 +266,7 @@ function PIQPage() {
                   : "Analyzing your PIQ and generating 20 personalized SSB questions with illustrative model answers across 7 interview categories."}
               </p>
               <div className="tech-text" style={{ color: "var(--color-text-muted)" }}>
-                Please wait. Do not refresh this page.
+                This may take 20–45 seconds. Please keep this tab open.
               </div>
             </div>
           ) : (
@@ -328,17 +355,8 @@ function PIQPage() {
               )}
 
               {errorMessage && (
-                <div
-                  className="form-feedback"
-                  style={{
-                    backgroundColor: "var(--color-danger-bg)",
-                    color: "var(--color-danger)",
-                    borderLeft: "4px solid var(--color-danger)",
-                    padding: "var(--space-md)",
-                    marginBottom: "var(--space-lg)",
-                  }}
-                >
-                  {errorMessage}
+                <div style={{ marginBottom: "var(--space-lg)" }}>
+                  <ErrorNotice message={errorMessage} />
                 </div>
               )}
 
@@ -352,10 +370,10 @@ function PIQPage() {
                   lineHeight: "1.6",
                 }}
               >
-                <strong>Candidate Instruction:</strong> Fill in every parameter with precision.
-                Submitting generates 20 personalized SSB interview questions with honest,
-                illustrative model answers inside your <strong>PIQ Answer Studio</strong> workspace,
-                where you can draft, improve, and save your own responses.
+                <strong>Candidate Instruction:</strong> Only Candidate Name is required; every
+                additional field sharpens personalization. Drafts auto-save in this browser.
+                Submitting generates 20 personalized SSB interview questions inside your{" "}
+                <strong>PIQ Answer Studio</strong> workspace.
               </div>
 
               {/* SSB metadata segment */}
@@ -434,17 +452,30 @@ function PIQPage() {
                 </h3>
                 <div className="card-body">
                   <div className="form-grid form-grid-2">
-                    <div className="form-group">
-                      <label className="form-label form-label-required">
+                    <div className={`form-group${nameError ? " form-group-error" : ""}`}>
+                      <label className="form-label form-label-required" htmlFor="piq-name">
                         Candidate Name (BLOCK LETTERS)
                       </label>
                       <input
+                        id="piq-name"
                         className="form-control"
                         type="text"
+                        required
+                        maxLength={100}
                         placeholder="e.g. MOHIT SHARMA"
                         value={piq.name || ""}
-                        onChange={(e) => setPiq({ ...piq, name: e.target.value })}
+                        aria-invalid={Boolean(nameError) || undefined}
+                        onChange={(e) => {
+                          setPiq({ ...piq, name: e.target.value });
+                          if (nameError) setNameError("");
+                          if (errorMessage) setErrorMessage("");
+                        }}
                       />
+                      {nameError && (
+                        <span className="form-feedback form-feedback-error" role="alert">
+                          {nameError}
+                        </span>
+                      )}
                     </div>
                     <div className="form-group">
                       <label className="form-label">Date of Birth / Age</label>
@@ -711,6 +742,7 @@ function PIQPage() {
                 className="btn btn-primary btn-lg"
                 style={{ width: "100%", marginTop: "var(--space-xl)" }}
                 onClick={handleGenerateAnswerStudio}
+                disabled={loading}
               >
                 Save PIQ &amp; Generate 20 Questions
               </button>

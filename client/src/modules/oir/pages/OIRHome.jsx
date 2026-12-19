@@ -1,5 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import Header from "../../../components/common/Header";
+import { LoadingSkeleton, ErrorNotice, EmptyState } from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import { getDashboardStats } from "../services/oirService";
 import "../styles/oir.css";
 
@@ -9,24 +12,39 @@ function OIRHome() {
   const [count, setCount] = useState("25");
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [statsError, setStatsError] = useState("");
+
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const fetchStats = useCallback(() => {
+    setLoading(true);
+    setStatsError("");
+    setReloadKey((k) => k + 1);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
-    const fetchStats = async () => {
-      try {
-        const data = await getDashboardStats();
-        if (!cancelled) setStats(data);
-      } catch (err) {
-        console.error("Failed to load OIR statistics:", err);
-      } finally {
+    getDashboardStats()
+      .then((data) => {
+        if (!cancelled) {
+          setStats(data);
+          setStatsError("");
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setStatsError(
+            getApiErrorMessage(err, "Could not load your OIR analytics right now.")
+          );
+        }
+      })
+      .finally(() => {
         if (!cancelled) setLoading(false);
-      }
-    };
-    fetchStats();
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadKey]);
 
   const handleStartTest = () => {
     navigate("/oir/test", { state: { difficulty, count } });
@@ -34,6 +52,7 @@ function OIRHome() {
 
   return (
     <div className="layout-container oir-layout">
+      <Header />
       <div className="card card-dossier" style={{ width: "100%", marginBottom: "var(--space-lg)" }}>
         <div className="card-dossier-inner">
           <div className="card-header">
@@ -49,8 +68,9 @@ function OIRHome() {
 
             <div className="form-grid form-grid-2">
               <div className="form-group">
-                <label className="form-label">Select Difficulty</label>
+                <label className="form-label" htmlFor="oir-difficulty">Select Difficulty</label>
                 <select
+                  id="oir-difficulty"
                   className="form-control"
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value)}
@@ -63,8 +83,9 @@ function OIRHome() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Question Limit</label>
+                <label className="form-label" htmlFor="oir-count">Question Limit</label>
                 <select
+                  id="oir-count"
                   className="form-control"
                   value={count}
                   onChange={(e) => setCount(e.target.value)}
@@ -97,7 +118,13 @@ function OIRHome() {
           </div>
           <div className="card-body">
             {loading ? (
-              <div className="tech-text">Analyzing diagnostic stats...</div>
+              <LoadingSkeleton variant="cards" label="Loading your OIR analytics..." />
+            ) : statsError ? (
+              <ErrorNotice
+                message={statsError}
+                onRetry={fetchStats}
+                retryLabel="Retry Loading Stats"
+              />
             ) : stats && stats.hasStats ? (
               <div>
                 <div className="form-grid form-grid-3" style={{ marginBottom: "var(--space-lg)" }}>
@@ -225,10 +252,16 @@ function OIRHome() {
                 </div>
               </div>
             ) : (
-              <p className="tech-text">
-                No testing history logged yet. Complete your first evaluation run to populate
-                analytics.
-              </p>
+              <EmptyState
+                compact
+                title="No OIR attempts yet"
+                description="Complete your first evaluation run above to unlock score trends, accuracy tracking, and category breakdowns."
+                action={
+                  <button type="button" className="btn btn-primary btn-sm" onClick={handleStartTest}>
+                    Start First OIR Run
+                  </button>
+                }
+              />
             )}
           </div>
         </div>

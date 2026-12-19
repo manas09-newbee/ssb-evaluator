@@ -1,5 +1,13 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import Header from "../../../components/common/Header";
+import { useToast } from "../../../context/useToast";
+import {
+  LoadingSkeleton,
+  ErrorNotice,
+  InlineSpinner,
+} from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage } from "../../../utils/apiError";
 import {
   getInterviewSession,
   getHistory,
@@ -36,6 +44,7 @@ function getBestVoice() {
 function InterviewPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [searchParams] = useSearchParams();
 
   const resolvedSessionId =
@@ -75,6 +84,17 @@ function InterviewPage() {
   useEffect(() => {
     answerRef.current = answer;
   }, [answer]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (sessionStatus === "ongoing" && answer.trim().length > 0 && !isEnding) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [sessionStatus, answer, isEnding]);
 
   const speakQuestion = useCallback((text) => {
     if (!text || typeof window === "undefined" || !window.speechSynthesis) return;
@@ -201,8 +221,10 @@ function InterviewPage() {
         if (!cancelled) {
           localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
           setErrorBanner(
-            err.response?.data?.message ||
+            getApiErrorMessage(
+              err,
               "Could not restore your interview session. Please start a new session from your PIQ."
+            )
           );
         }
       } finally {
@@ -333,11 +355,11 @@ function InterviewPage() {
       if (data.responseMetrics) setMetrics(data.responseMetrics);
       if (data.contradictionNotes) setContradictions(data.contradictionNotes);
       setStatusNotice("Interview session concluded and saved to your assessment history.");
+      toast.success("Interview report generated.");
     } catch (error) {
-      console.error("Failed to conclude interview:", error);
-      setErrorBanner(
-        error.response?.data?.message || "Failed to generate the final interview report."
-      );
+      const msg = getApiErrorMessage(error, "Failed to generate the final interview report.");
+      setErrorBanner(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
       setIsEnding(false);
@@ -376,10 +398,9 @@ function InterviewPage() {
       if (data.stage) setStage(data.stage);
       speakQuestion(data.nextQuestion);
     } catch (error) {
-      console.error("Submit Answer Failure:", error);
-      setErrorBanner(
-        error.response?.data?.message || "Failed to submit your answer. Please retry."
-      );
+      const msg = getApiErrorMessage(error, "Failed to submit your answer. Please retry.");
+      setErrorBanner(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -388,12 +409,8 @@ function InterviewPage() {
   if (restoring) {
     return (
       <div className="layout-container">
-        <div className="card card-dossier">
-          <div className="card-dossier-inner card-body" style={{ textAlign: "center", padding: "var(--space-xxl)" }}>
-            <h2>Restoring Interview Session...</h2>
-            <p className="tech-text">Loading transcript and active question from database.</p>
-          </div>
-        </div>
+        <Header />
+        <LoadingSkeleton variant="page" label="Restoring your interview session..." />
       </div>
     );
   }
@@ -401,6 +418,7 @@ function InterviewPage() {
   if (!sessionId) {
     return (
       <div className="layout-container">
+        <Header />
         <div className="card card-dossier">
           <div className="card-dossier-inner card-body" style={{ textAlign: "center", padding: "var(--space-xxl)" }}>
             <h2>No Active Interview Session</h2>
@@ -418,6 +436,7 @@ function InterviewPage() {
 
   return (
     <div className="layout-container">
+      <Header />
       <div className="card card-dossier" style={{ marginBottom: "var(--space-xl)" }}>
         <div className="card-dossier-inner">
           <div className="card-header">
@@ -440,17 +459,8 @@ function InterviewPage() {
 
           <div className="card-body">
             {errorBanner && (
-              <div
-                className="form-feedback"
-                style={{
-                  backgroundColor: "var(--color-danger-bg)",
-                  color: "var(--color-danger)",
-                  borderLeft: "4px solid var(--color-danger)",
-                  padding: "var(--space-md)",
-                  marginBottom: "var(--space-md)",
-                }}
-              >
-                {errorBanner}
+              <div style={{ marginBottom: "var(--space-md)" }}>
+                <ErrorNotice message={errorBanner} />
               </div>
             )}
 
@@ -530,6 +540,8 @@ function InterviewPage() {
                   </button>
 
                   <span
+                    role="status"
+                    aria-live="polite"
                     className={`badge ${
                       isListening
                         ? "badge-success"
@@ -541,16 +553,17 @@ function InterviewPage() {
                     {isListening
                       ? "Recording Active"
                       : isTranscribing
-                      ? "Transcribing Audio..."
+                      ? "Transcribing Audio…"
                       : "Microphone Inactive"}
                   </span>
                 </div>
 
                 <div className="form-group" style={{ marginTop: "var(--space-md)" }}>
-                  <label className="form-label">
+                  <label className="form-label" htmlFor="interview-answer">
                     Transcription Output / Current Answer Input
                   </label>
                   <textarea
+                    id="interview-answer"
                     className="form-control form-control-tech"
                     rows="8"
                     value={answer}
@@ -574,7 +587,15 @@ function InterviewPage() {
                     onClick={handleSubmit}
                     disabled={loading || isSpeaking || isEnding || isTranscribing}
                   >
-                    {isSpeaking ? "IO Speaking..." : loading ? "Processing..." : "Submit Answer"}
+                    {isSpeaking ? (
+                      "IO Speaking…"
+                    ) : loading ? (
+                      <>
+                        <InlineSpinner size={16} /> Processing…
+                      </>
+                    ) : (
+                      "Submit Answer"
+                    )}
                   </button>
 
                   {!confirmEnd ? (

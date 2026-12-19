@@ -1,20 +1,53 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import Header from "../../../components/common/Header";
 import { useAuth } from "../../../context/useAuth";
+import { useToast } from "../../../context/useToast";
+import {
+  LoadingSkeleton,
+  ErrorNotice,
+  EmptyState,
+  InlineSpinner,
+  PasswordInput,
+} from "../../../components/common/FeedbackUI";
+import {
+  getApiErrorMessage,
+  getPasswordStrength,
+  getPasswordRequirements,
+} from "../../../utils/apiError";
 import "../styles/profile.css";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "";
 
 function ProfilePage() {
-  const { restoreSession } = useAuth();
+  const { restoreSession, setSession } = useAuth();
+  const { toast } = useToast();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState("");
   const [saving, setSaving] = useState(false);
-  const [saveMessage, setSaveMessage] = useState("");
+  const [nameError, setNameError] = useState("");
+
+  // Change password state
+  const [pwForm, setPwForm] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+  const [pwError, setPwError] = useState("");
+  const [pwFieldErrors, setPwFieldErrors] = useState({});
+  const [pwSaving, setPwSaving] = useState(false);
+
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const loadProfile = useCallback(() => {
+    setLoading(true);
+    setError("");
+    setReloadKey((k) => k + 1);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -31,27 +64,28 @@ function ProfilePage() {
       })
       .catch((err) => {
         if (!active) return;
-        console.error("Failed to load candidate profile details:", err);
         setError(
-          err.response?.data?.message ||
-            "Failed to retrieve candidate profile. Please verify your connection."
+          getApiErrorMessage(
+            err,
+            "Failed to retrieve your profile. Please verify your connection and retry."
+          )
         );
       })
       .finally(() => {
         if (active) setLoading(false);
       });
-
     return () => {
       active = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
-    setSaveMessage("");
+    if (saving) return;
+    setNameError("");
     const trimmed = editName.trim();
     if (trimmed.length < 2) {
-      setSaveMessage("Name must be at least 2 characters.");
+      setNameError("Name must be at least 2 characters.");
       return;
     }
 
@@ -75,12 +109,74 @@ function ProfilePage() {
           : prev
       );
       setEditing(false);
-      setSaveMessage("Profile updated.");
+      toast.success("Profile name updated.");
       await restoreSession();
     } catch (err) {
-      setSaveMessage(err.response?.data?.message || "Failed to update profile.");
+      const msg = getApiErrorMessage(err, "Failed to update profile.");
+      setNameError(msg);
+      toast.error(msg);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const strength = useMemo(
+    () => getPasswordStrength(pwForm.newPassword),
+    [pwForm.newPassword]
+  );
+  const requirements = useMemo(
+    () => getPasswordRequirements(pwForm.newPassword),
+    [pwForm.newPassword]
+  );
+
+  const handlePasswordChange = async (e) => {
+    e.preventDefault();
+    if (pwSaving) return;
+
+    const nextErrors = {};
+    if (!pwForm.currentPassword) {
+      nextErrors.currentPassword = "Enter your current password.";
+    }
+    if (pwForm.newPassword.length < 8) {
+      nextErrors.newPassword = "New password must be at least 8 characters long.";
+    } else if (pwForm.newPassword === pwForm.currentPassword) {
+      nextErrors.newPassword = "New password must differ from your current password.";
+    }
+    if (!pwForm.confirmPassword) {
+      nextErrors.confirmPassword = "Confirm your new password.";
+    } else if (pwForm.newPassword !== pwForm.confirmPassword) {
+      nextErrors.confirmPassword = "New passwords do not match.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setPwFieldErrors(nextErrors);
+      setPwError("");
+      return;
+    }
+
+    setPwFieldErrors({});
+    setPwError("");
+    setPwSaving(true);
+
+    try {
+      const token = localStorage.getItem("olqinsight_token");
+      const res = await axios.put(
+        `${BASE_URL}/api/auth/change-password`,
+        {
+          currentPassword: pwForm.currentPassword,
+          newPassword: pwForm.newPassword,
+        },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (res.data?.token) {
+        setSession(res.data);
+      }
+      setPwForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      toast.success("Password updated. Other active sessions have been signed out.");
+    } catch (err) {
+      setPwError(getApiErrorMessage(err, "Failed to update password. Please try again."));
+    } finally {
+      setPwSaving(false);
     }
   };
 
@@ -103,27 +199,22 @@ function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="profile-state layout-container">
-        <div className="profile-state-content">
-          <h2 className="profile-state-title">Querying SSB Dossier Storage...</h2>
-          <p className="form-feedback">
-            Compiling your performance trends and activity ledger. Please wait.
-          </p>
-        </div>
+      <div className="layout-container profile-page">
+        <Header />
+        <LoadingSkeleton variant="page" label="Loading your profile and test history..." />
       </div>
     );
   }
 
   if (error || !profile) {
     return (
-      <div className="profile-state layout-container">
+      <div className="layout-container profile-page">
         <Header />
-        <div className="profile-error-card card">
-          <h2 className="profile-state-title">Access Error</h2>
-          <p className="form-feedback">
-            {error || "Could not retrieve candidate credentials."}
-          </p>
-        </div>
+        <ErrorNotice
+          message={error || "Could not retrieve candidate credentials."}
+          onRetry={loadProfile}
+          retryLabel="Retry Loading Profile"
+        />
       </div>
     );
   }
@@ -131,6 +222,7 @@ function ProfilePage() {
   const { user, subscriptionSummary, totalTests, streak, testHistory } = profile;
   const dailyUsage = subscriptionSummary?.dailyUsage || {};
   const isPaid = Boolean(subscriptionSummary?.isPaidActive);
+  const canChangePassword = user.authProvider !== "google";
 
   return (
     <div className="layout-container profile-page">
@@ -161,19 +253,36 @@ function ProfilePage() {
               ) : (
                 <form
                   onSubmit={handleSaveProfile}
-                  style={{ display: "flex", gap: "var(--space-xs)", flexWrap: "wrap" }}
+                  style={{ display: "flex", gap: "var(--space-xs)", flexWrap: "wrap", alignItems: "center" }}
+                  noValidate
                 >
+                  <label htmlFor="profile-edit-name" className="olq-sr-only">
+                    Candidate name
+                  </label>
                   <input
+                    id="profile-edit-name"
                     type="text"
                     className="form-control"
+                    style={{ maxWidth: "280px" }}
                     value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
+                    onChange={(e) => {
+                      setEditName(e.target.value);
+                      if (nameError) setNameError("");
+                    }}
                     placeholder="Candidate Name"
                     maxLength={80}
                     required
+                    disabled={saving}
+                    aria-invalid={Boolean(nameError) || undefined}
                   />
                   <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
-                    {saving ? "Saving..." : "Save"}
+                    {saving ? (
+                      <>
+                        <InlineSpinner size={14} /> Saving…
+                      </>
+                    ) : (
+                      "Save"
+                    )}
                   </button>
                   <button
                     type="button"
@@ -181,7 +290,7 @@ function ProfilePage() {
                     onClick={() => {
                       setEditing(false);
                       setEditName(user.name || "");
-                      setSaveMessage("");
+                      setNameError("");
                     }}
                     disabled={saving}
                   >
@@ -189,12 +298,9 @@ function ProfilePage() {
                   </button>
                 </form>
               )}
-              {saveMessage && (
-                <div
-                  className="tech-text"
-                  style={{ marginTop: "var(--space-xs)", fontSize: "var(--font-size-xs)" }}
-                >
-                  {saveMessage}
+              {nameError && (
+                <div className="form-feedback form-feedback-error" role="alert" style={{ marginTop: "var(--space-xs)" }}>
+                  {nameError}
                 </div>
               )}
             </div>
@@ -205,7 +311,7 @@ function ProfilePage() {
                 className="profile-edit-button"
                 onClick={() => {
                   setEditName(user.name || "");
-                  setSaveMessage("");
+                  setNameError("");
                   setEditing(true);
                 }}
               >
@@ -216,6 +322,7 @@ function ProfilePage() {
                   stroke="currentColor"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <path d="M12 20h9" />
                   <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
@@ -228,47 +335,31 @@ function ProfilePage() {
 
         {/* Progress Metrics */}
         <section className="form-grid form-grid-3 profile-metrics">
-          {/* Tests Attempted */}
           <div className="card profile-metric">
             <div className="card-body">
               <span className="profile-metric-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="5" y="3" width="14" height="18" rx="2" />
                   <path d="M8 7h8" />
                   <path d="M8 11h8" />
                   <path d="M8 15h5" />
                 </svg>
               </span>
-
               <span className="profile-metric-label">Tests Attempted</span>
               <h2 className="profile-metric-value">{totalTests}</h2>
               <span className="profile-metric-description">All modules combined</span>
             </div>
           </div>
 
-          {/* Subscription & Daily Allowance */}
           <div className="card profile-metric">
             <div className="card-body">
               <span className="profile-metric-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                   <ellipse cx="12" cy="6" rx="7" ry="3" />
                   <path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
                   <path d="M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" />
                 </svg>
               </span>
-
               <span className="profile-metric-label">Plan &amp; Daily Usage</span>
               <h2 className="profile-metric-value accent" style={{ textTransform: "capitalize" }}>
                 {subscriptionSummary?.tier || "free"}
@@ -287,29 +378,16 @@ function ProfilePage() {
             </div>
           </div>
 
-          {/* Current Streak */}
           <div className="card profile-metric">
             <div className="card-body">
               <span className="profile-metric-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="4" width="18" height="17" rx="2" />
                   <path d="M16 2v4" />
                   <path d="M8 2v4" />
                   <path d="M3 9h18" />
-                  <path d="M8 13h.01" />
-                  <path d="M12 13h.01" />
-                  <path d="M16 13h.01" />
-                  <path d="M8 17h.01" />
-                  <path d="M12 17h.01" />
                 </svg>
               </span>
-
               <span className="profile-metric-label">Current Streak</span>
               <h2 className="profile-metric-value success">
                 {streak} {streak === 1 ? "Day" : "Days"}
@@ -330,6 +408,7 @@ function ProfilePage() {
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 <path d="M6 3h9l3 3v15H6z" />
                 <path d="M15 3v4h4" />
@@ -338,34 +417,182 @@ function ProfilePage() {
               </svg>
               <h2 className="profile-history-title">Test History</h2>
             </div>
-
             <p className="profile-history-subtitle">Your recent activity across all modules</p>
           </div>
 
-          <div className="profile-history-table-wrapper">
-            <table className="profile-history-table">
-              <thead>
-                <tr>
-                  <th>Test</th>
-                  <th>Attempts</th>
-                  <th>Last Attempt</th>
-                  <th>Latest Score</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {testHistory.map((row, idx) => (
-                  <tr key={idx} className="table-row-hover">
-                    <td className="profile-history-test">{row.test}</td>
-                    <td className="profile-history-attempts">{row.attempts}</td>
-                    <td>{row.lastAttempt ? formatDate(row.lastAttempt) : "Never Attempted"}</td>
-                    <td className="profile-history-score">
-                      <span className="badge badge-outline badge-info">{row.score}</span>
-                    </td>
+          {totalTests === 0 ? (
+            <EmptyState
+              compact
+              title="No completed attempts yet"
+              description="Start with a PIQ Answer Studio preparation, an OIR reasoning run, or a PPDT story evaluation to build your history."
+              action={
+                <>
+                  <Link to="/piq" className="btn btn-primary btn-sm">Open Answer Studio</Link>
+                  <Link to="/oir" className="btn btn-outline btn-sm">Start OIR Test</Link>
+                  <Link to="/ppdt" className="btn btn-outline btn-sm">Try PPDT</Link>
+                </>
+              }
+            />
+          ) : (
+            <div className="profile-history-table-wrapper">
+              <table className="profile-history-table">
+                <thead>
+                  <tr>
+                    <th>Test</th>
+                    <th>Attempts</th>
+                    <th>Last Attempt</th>
+                    <th>Latest Score</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {testHistory.map((row, idx) => (
+                    <tr key={idx} className="table-row-hover">
+                      <td className="profile-history-test">{row.test}</td>
+                      <td className="profile-history-attempts">{row.attempts}</td>
+                      <td>{row.lastAttempt ? formatDate(row.lastAttempt) : "Never Attempted"}</td>
+                      <td className="profile-history-score">
+                        <span className="badge badge-outline badge-info">{row.score}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        {/* Account Security / Change Password */}
+        <section className="card" style={{ marginTop: "var(--space-lg)" }}>
+          <div className="card-header">
+            <h2 className="card-title" style={{ margin: 0, fontSize: "var(--font-size-lg)" }}>
+              Account Password
+            </h2>
+          </div>
+          <div className="card-body">
+            {canChangePassword ? (
+              <form onSubmit={handlePasswordChange} noValidate style={{ maxWidth: "460px" }}>
+                {pwError && (
+                  <div className="olq-error-notice" role="alert" style={{ marginBottom: "var(--space-md)" }}>
+                    <span className="olq-error-notice-text">{pwError}</span>
+                  </div>
+                )}
+
+                <div className={`form-group${pwFieldErrors.currentPassword ? " form-group-error" : ""}`}>
+                  <label className="form-label form-label-required" htmlFor="pw-current">
+                    Current Password
+                  </label>
+                  <PasswordInput
+                    id="pw-current"
+                    name="currentPassword"
+                    autoComplete="current-password"
+                    value={pwForm.currentPassword}
+                    disabled={pwSaving}
+                    onChange={(e) => {
+                      setPwForm((prev) => ({ ...prev, currentPassword: e.target.value }));
+                      setPwFieldErrors((prev) => ({ ...prev, currentPassword: "" }));
+                      setPwError("");
+                    }}
+                    placeholder="Enter current password"
+                    ariaInvalid={Boolean(pwFieldErrors.currentPassword)}
+                  />
+                  {pwFieldErrors.currentPassword && (
+                    <span className="form-feedback form-feedback-error" role="alert">
+                      {pwFieldErrors.currentPassword}
+                    </span>
+                  )}
+                </div>
+
+                <div className={`form-group${pwFieldErrors.newPassword ? " form-group-error" : ""}`}>
+                  <label className="form-label form-label-required" htmlFor="pw-new">
+                    New Password
+                  </label>
+                  <PasswordInput
+                    id="pw-new"
+                    name="newPassword"
+                    autoComplete="new-password"
+                    value={pwForm.newPassword}
+                    disabled={pwSaving}
+                    onChange={(e) => {
+                      setPwForm((prev) => ({ ...prev, newPassword: e.target.value }));
+                      setPwFieldErrors((prev) => ({ ...prev, newPassword: "" }));
+                      setPwError("");
+                    }}
+                    placeholder="Minimum 8 characters"
+                    ariaInvalid={Boolean(pwFieldErrors.newPassword)}
+                  />
+                  {pwForm.newPassword.length > 0 && (
+                    <div className="olq-strength" aria-live="polite">
+                      <div className="olq-strength-head">
+                        <span>Password strength</span>
+                        <strong>{strength.label}</strong>
+                      </div>
+                      <div className="olq-strength-track">
+                        <div
+                          className={`olq-strength-fill olq-strength-${strength.level}`}
+                          style={{ width: `${(strength.score / 4) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                  <ul className="olq-pw-checklist" aria-label="New password requirements">
+                    {requirements.map((req) => (
+                      <li key={req.id} className={`olq-pw-req${req.met ? " met" : ""}`}>
+                        <span aria-hidden="true">{req.met ? "✓" : "○"}</span>
+                        <span>{req.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {pwFieldErrors.newPassword && (
+                    <span className="form-feedback form-feedback-error" role="alert">
+                      {pwFieldErrors.newPassword}
+                    </span>
+                  )}
+                </div>
+
+                <div className={`form-group${pwFieldErrors.confirmPassword ? " form-group-error" : ""}`}>
+                  <label className="form-label form-label-required" htmlFor="pw-confirm">
+                    Confirm New Password
+                  </label>
+                  <PasswordInput
+                    id="pw-confirm"
+                    name="confirmPassword"
+                    autoComplete="new-password"
+                    value={pwForm.confirmPassword}
+                    disabled={pwSaving}
+                    onChange={(e) => {
+                      setPwForm((prev) => ({ ...prev, confirmPassword: e.target.value }));
+                      setPwFieldErrors((prev) => ({ ...prev, confirmPassword: "" }));
+                      setPwError("");
+                    }}
+                    placeholder="Re-enter new password"
+                    ariaInvalid={Boolean(pwFieldErrors.confirmPassword)}
+                  />
+                  {pwFieldErrors.confirmPassword && (
+                    <span className="form-feedback form-feedback-error" role="alert">
+                      {pwFieldErrors.confirmPassword}
+                    </span>
+                  )}
+                </div>
+
+                <p className="form-feedback" style={{ marginBottom: "var(--space-md)" }}>
+                  Changing your password keeps this browser signed in and signs out any other active sessions.
+                </p>
+
+                <button type="submit" className="btn btn-primary btn-sm" disabled={pwSaving}>
+                  {pwSaving ? (
+                    <>
+                      <InlineSpinner size={14} /> Updating password…
+                    </>
+                  ) : (
+                    "Update Password"
+                  )}
+                </button>
+              </form>
+            ) : (
+              <p className="form-feedback" style={{ margin: 0 }}>
+                Your account signs in through Google. Manage your password directly in your Google Account settings.
+              </p>
+            )}
           </div>
         </section>
       </main>

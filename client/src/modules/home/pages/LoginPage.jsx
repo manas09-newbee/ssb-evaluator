@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../../../context/useAuth";
+import { useToast } from "../../../context/useToast";
+import { InlineSpinner, PasswordInput } from "../../../components/common/FeedbackUI";
+import { getApiErrorMessage, validateEmail } from "../../../utils/apiError";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "";
 
@@ -9,11 +12,12 @@ function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { setSession } = useAuth();
+  const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const [googleStatus, setGoogleStatus] = useState({
     checked: false,
     enabled: false,
@@ -37,22 +41,15 @@ function LoginPage() {
           token: response.credential,
         });
         setSession(res.data);
+        toast.success("Signed in with Google.");
         navigate(from, { replace: true });
       } catch (err) {
-        const status = err.response?.status;
-        if (status === 503) {
-          setError(
-            err.response?.data?.message ||
-              "Authentication service is temporarily unavailable."
-          );
-        } else {
-          setError(err.response?.data?.message || "Google authentication failed.");
-        }
+        setError(getApiErrorMessage(err, "Google authentication failed."));
       } finally {
         setLoading(false);
       }
     },
-    [from, navigate, setSession]
+    [from, navigate, setSession, toast]
   );
 
   useEffect(() => {
@@ -141,28 +138,42 @@ function LoginPage() {
   }, []);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+    }
+    if (error) setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
+    const nextErrors = {};
+    const emailErr = validateEmail(formData.email);
+    if (emailErr) nextErrors.email = emailErr;
+    if (!formData.password) nextErrors.password = "Password is required.";
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+
     setError("");
+    setFieldErrors({});
     setLoading(true);
 
     try {
-      const res = await axios.post(`${BASE_URL}/api/auth/login`, formData);
+      const res = await axios.post(`${BASE_URL}/api/auth/login`, {
+        email: formData.email.trim(),
+        password: formData.password,
+      });
       setSession(res.data);
+      toast.success("Welcome back.");
       navigate(from, { replace: true });
     } catch (err) {
-      const status = err.response?.status;
-      if (status === 503 || !err.response) {
-        setError(
-          err.response?.data?.message ||
-            "Service is temporarily unavailable. Please try again shortly."
-        );
-      } else {
-        setError(err.response?.data?.message || "Invalid email or password.");
-      }
+      setError(getApiErrorMessage(err, "Invalid email or password."));
     } finally {
       setLoading(false);
     }
@@ -178,58 +189,62 @@ function LoginPage() {
 
           <div className="card-body">
             {displayError && (
-              <div className="form-feedback form-feedback-error" style={{ marginBottom: "var(--space-md)" }}>
-                {displayError}
+              <div
+                className="olq-error-notice"
+                role="alert"
+                style={{ marginBottom: "var(--space-md)" }}
+              >
+                <span className="olq-error-notice-text">{displayError}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label className="form-label">Dossier Email</label>
+            <form onSubmit={handleSubmit} noValidate>
+              <div className={`form-group${fieldErrors.email ? " form-group-error" : ""}`}>
+                <label className="form-label form-label-required" htmlFor="login-email">
+                  Dossier Email
+                </label>
                 <input
+                  id="login-email"
                   className="form-control"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   required
+                  disabled={loading}
                   onChange={handleChange}
                   value={formData.email}
                   placeholder="candidate@example.com"
+                  aria-invalid={Boolean(fieldErrors.email) || undefined}
+                  aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
                 />
+                {fieldErrors.email && (
+                  <span id="login-email-error" className="form-feedback form-feedback-error" role="alert">
+                    {fieldErrors.email}
+                  </span>
+                )}
               </div>
 
-              <div className="form-group">
-                <label className="form-label">Verification Password</label>
-                <div style={{ position: "relative" }}>
-                  <input
-                    className="form-control"
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    required
-                    onChange={handleChange}
-                    value={formData.password}
-                    placeholder="••••••••"
-                    style={{ paddingRight: "50px" }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    style={{
-                      position: "absolute",
-                      right: "10px",
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      fontFamily: "var(--font-family-technical)",
-                      fontSize: "var(--font-size-xs)",
-                      color: "var(--color-text-secondary)",
-                      fontWeight: "700"
-                    }}
-                  >
-                    {showPassword ? "HIDE" : "SHOW"}
-                  </button>
-                </div>
+              <div className={`form-group${fieldErrors.password ? " form-group-error" : ""}`}>
+                <label className="form-label form-label-required" htmlFor="login-password">
+                  Verification Password
+                </label>
+                <PasswordInput
+                  id="login-password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                  disabled={loading}
+                  onChange={handleChange}
+                  value={formData.password}
+                  placeholder="Enter your password"
+                  ariaInvalid={Boolean(fieldErrors.password)}
+                  ariaDescribedBy={fieldErrors.password ? "login-password-error" : undefined}
+                />
+                {fieldErrors.password && (
+                  <span id="login-password-error" className="form-feedback form-feedback-error" role="alert">
+                    {fieldErrors.password}
+                  </span>
+                )}
               </div>
 
               <button
@@ -238,8 +253,21 @@ function LoginPage() {
                 type="submit"
                 disabled={loading}
               >
-                {loading ? "Authenticating..." : "Authorize Access"}
+                {loading ? (
+                  <>
+                    <InlineSpinner size={16} /> Signing in…
+                  </>
+                ) : (
+                  "Authorize Access"
+                )}
               </button>
+
+              <p
+                className="form-feedback"
+                style={{ textAlign: "center", marginTop: "var(--space-sm)" }}
+              >
+                Self-service password reset by email is not currently enabled. If you signed up with Google, use Google Sign-In below.
+              </p>
             </form>
 
             <div style={{ margin: "var(--space-md) 0", textAlign: "center" }} className="tech-text">
@@ -250,7 +278,7 @@ function LoginPage() {
               <div
                 id="google-btn-container"
                 style={{ width: "100%", display: "flex", justifyContent: "center" }}
-              ></div>
+              />
             ) : googleStatus.checked ? (
               <div
                 className="form-feedback"
@@ -260,7 +288,7 @@ function LoginPage() {
                   color: "var(--color-text-secondary)",
                   padding: "var(--space-xs)",
                   backgroundColor: "var(--color-bg-base)",
-                  borderRadius: "var(--radius-sm)"
+                  borderRadius: "var(--radius-sm)",
                 }}
               >
                 {googleStatus.reason}

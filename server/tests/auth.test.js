@@ -262,3 +262,4 @@ test("Auth: enforces strong JWT_SECRET in production and rejects weak or placeho
     process.env.JWT_SECRET = prevSecret;
   }
 });
+
