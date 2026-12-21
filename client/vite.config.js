@@ -17,6 +17,10 @@ export default defineConfig({
         target: "http://localhost:5000",
         changeOrigin: true,
       },
+      "/oir_images": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
     },
   },
 });

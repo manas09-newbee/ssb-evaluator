@@ -126,8 +126,9 @@ app.get("/ready", (req, res) => {
   });
 });
 
-// Static PPDT scenario images
+// Static PPDT scenario images & OIR visual reasoning SVGs
 app.use("/ppdt_images", express.static(path.join(__dirname, "public/ppdt_images")));
+app.use("/oir_images", express.static(path.join(__dirname, "public/oir_images")));
 
 // API routes
 app.use("/api/auth", publicLimiter, authRoutes);
@@ -150,6 +151,7 @@ if (process.env.AI_STUDIO_SERVE_CLIENT === "true") {
         req.method === "GET" &&
         !req.path.startsWith("/api") &&
         !req.path.startsWith("/ppdt_images") &&
+        !req.path.startsWith("/oir_images") &&
         req.path !== "/health" &&
         req.path !== "/ready"
       ) {

@@ -1,958 +1,775 @@
 [
   {
-    "question": "A number is increased by 15% and becomes 230. What was the original number?",
+    "id": "OIR-EASY-NS-001",
+    "question": "Find the next number in the series: 5, 11, 17, 23, 29, ?",
     "options": [
-      "200",
-      "195",
-      "210",
-      "215"
+      "35",
+      "34",
+      "33",
+      "37"
     ],
-    "correctAnswer": "200",
-    "explanation": "230 is 115% of the original, so 230/1.15 = 200.",
-    "category": "Quantitative Reasoning",
+    "correctAnswer": "35",
+    "explanation": "Arithmetic progression with constant difference +6: 29 + 6 = 35.",
+    "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "The average of 6 numbers is 18. If 23 is removed, what is the average of the remaining 5?",
+    "id": "OIR-EASY-NS-002",
+    "question": "Find the next number in the series: 4, 12, 36, 108, ?",
     "options": [
-      "16",
-      "17.5",
-      "18",
-      "17"
+      "216",
+      "342",
+      "304",
+      "324"
     ],
-    "correctAnswer": "17",
-    "explanation": "Total is 108; 108−23=85; 85/5=17.",
-    "category": "Quantitative Reasoning",
+    "correctAnswer": "324",
+    "explanation": "Geometric progression where each term is multiplied by 3: 108 × 3 = 324.",
+    "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "An item marked ₹1,200 is sold at a 15% discount. What is its selling price?",
+    "id": "OIR-EASY-NS-003",
+    "question": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
     "options": [
-      "1030",
-      "1050",
-      "1020",
-      "1000"
+      "44",
+      "42",
+      "40",
+      "46"
     ],
-    "correctAnswer": "1020",
-    "explanation": "15% of 1200 is 180; 1200−180=1020.",
-    "category": "Quantitative Reasoning",
+    "correctAnswer": "42",
+    "explanation": "Terms follow n(n + 1): 1×2, 2×3, 3×4, 4×5, 5×6, so the next term is 6×7 = 42.",
+    "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "A number divided by 8 and then increased by 5 gives 17. What is the number?",
+    "id": "OIR-EASY-NS-004",
+    "question": "Find the next number in the series: 85, 76, 67, 58, 49, ?",
     "options": [
-      "104",
-      "96",
-      "88",
-      "92"
+      "38",
+      "42",
+      "40",
+      "41"
     ],
-    "correctAnswer": "96",
-    "explanation": "x/8+5=17, so x=96.",
-    "category": "Quantitative Reasoning",
+    "correctAnswer": "40",
+    "explanation": "Decreasing arithmetic progression subtracting 9 each step: 49 − 9 = 40.",
+    "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "A:B = 5:7 and A+B=96. What is B?",
-    "options": [
-      "56",
-      "48",
-      "54",
-      "60"
-    ],
-    "correctAnswer": "56",
-    "explanation": "12 parts=96, so one part=8 and B=56.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A train travels 180 km in 3 hours and 140 km in 2 hours. What is its average speed?",
-    "options": [
-      "60",
-      "62",
-      "66",
-      "64"
-    ],
-    "correctAnswer": "64",
-    "explanation": "Total distance 320 km / total time 5 h = 64 km/h.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A number is 25% less than 160. What is it?",
-    "options": [
-      "125",
-      "130",
-      "120",
-      "115"
-    ],
-    "correctAnswer": "120",
-    "explanation": "25% of 160 is 40; 160−40=120.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "4 notebooks cost ₹180. What will 7 notebooks cost at the same rate?",
-    "options": [
-      "350",
-      "315",
-      "300",
-      "320"
-    ],
-    "correctAnswer": "315",
-    "explanation": "One notebook costs ₹45; 7×45=₹315.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A person spends 72% of ₹2,500. How much remains?",
-    "options": [
-      "700",
-      "650",
-      "720",
-      "750"
-    ],
-    "correctAnswer": "700",
-    "explanation": "72% is ₹1,800, leaving ₹700.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Two numbers have difference 18 and ratio 4:7. What is the smaller number?",
-    "options": [
-      "18",
-      "20",
-      "28",
-      "24"
-    ],
-    "correctAnswer": "24",
-    "explanation": "3 ratio parts=18, so one part=6; smaller=24.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A can do a job in 10 days and B in 15 days. What fraction do they complete in one day together?",
-    "options": [
-      "1/7",
-      "1/8",
-      "1/6",
-      "1/5"
-    ],
-    "correctAnswer": "1/6",
-    "explanation": "1/10+1/15=1/6.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A clock is 8 minutes slow. If the correct time is 4:35, what does it show?",
-    "options": [
-      "4:45",
-      "4:27",
-      "4:25",
-      "4:37"
-    ],
-    "correctAnswer": "4:27",
-    "explanation": "4:35−8 minutes = 4:27.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A number leaves remainder 4 when divided by 9. Which could be the number?",
+    "id": "OIR-EASY-NS-005",
+    "question": "Find the next number in the series: 1, 4, 9, 16, 25, ?",
     "options": [
       "49",
-      "45",
-      "50",
-      "54"
-    ],
-    "correctAnswer": "49",
-    "explanation": "49=9×5+4.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "The price rises from ₹800 to ₹920. What is the percentage increase?",
-    "options": [
-      "12.5",
-      "14",
-      "20",
-      "15"
-    ],
-    "correctAnswer": "15",
-    "explanation": "Increase=120; 120/800×100=15%.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A man walks 6 km at 4 km/h and then 3 km at 6 km/h. Total travel time?",
-    "options": [
-      "2.5",
-      "1.75",
-      "2",
-      "2.25"
-    ],
-    "correctAnswer": "2",
-    "explanation": "6/4=1.5 h and 3/6=0.5 h; total 2 h.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "If 3x−5=28, what is x?",
-    "options": [
-      "12",
-      "11",
-      "9",
-      "10"
-    ],
-    "correctAnswer": "11",
-    "explanation": "3x=33, so x=11.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A sum is divided in ratio 3:5. If B gets ₹450, what does A get?",
-    "options": [
-      "270",
-      "240",
-      "250",
-      "300"
-    ],
-    "correctAnswer": "270",
-    "explanation": "5 parts=450, so one part=90; A=270.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A tank is 3/5 full. Adding 24 litres fills it. What is its capacity?",
-    "options": [
-      "40",
-      "50",
-      "72",
-      "60"
-    ],
-    "correctAnswer": "60",
-    "explanation": "2/5 of capacity is 24, so capacity=24×5/2=60.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "The average of 5 consecutive integers is 34. What is the largest?",
-    "options": [
-      "37",
-      "38",
+      "32",
       "36",
       "35"
     ],
     "correctAnswer": "36",
-    "explanation": "The integers are 32,33,34,35,36.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A number is multiplied by 1.2 and then by 0.5 to give 72. What was it?",
-    "options": [
-      "125",
-      "120",
-      "100",
-      "110"
-    ],
-    "correctAnswer": "120",
-    "explanation": "Overall multiplier is 0.6; 72/0.6=120.",
-    "category": "Quantitative Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 4, 7, 13, 25, 49, ?",
-    "options": [
-      "97",
-      "96",
-      "98",
-      "99"
-    ],
-    "correctAnswer": "97",
-    "explanation": "Differences double: +3,+6,+12,+24,+48.",
+    "explanation": "Consecutive perfect squares 1², 2², 3², 4², 5²; the next term is 6² = 36.",
     "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "Find the next number: 2, 5, 11, 23, 47, ?",
+    "id": "OIR-EASY-NS-006",
+    "question": "Find the next number in the series: 3, 6, 10, 15, 21, ?",
     "options": [
-      "94",
-      "96",
-      "97",
-      "95"
+      "26",
+      "29",
+      "27",
+      "28"
     ],
-    "correctAnswer": "95",
-    "explanation": "Each term is previous×2+1.",
+    "correctAnswer": "28",
+    "explanation": "Triangular numbers adding consecutive integers (+3, +4, +5, +6, +7): 21 + 7 = 28.",
     "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "Find the next number: 81, 72, 60, 45, 27, ?",
+    "id": "OIR-EASY-NS-007",
+    "question": "Find the next number in the series: 100, 95, 85, 70, 50, ?",
     "options": [
-      "7",
-      "8",
-      "6",
-      "5"
+      "35",
+      "30",
+      "25",
+      "20"
     ],
-    "correctAnswer": "6",
-    "explanation": "Subtract 9,12,15,18,21.",
+    "correctAnswer": "25",
+    "explanation": "Differences decrease by multiples of 5 (−5, −10, −15, −20, −25): 50 − 25 = 25.",
     "category": "Number Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "Find the next number: 3, 8, 18, 38, 78, ?",
+    "id": "OIR-EASY-AS-001",
+    "question": "Find the next term in the letter series: B, D, F, H, J, ?",
     "options": [
-      "160",
-      "158",
-      "157",
-      "159"
-    ],
-    "correctAnswer": "158",
-    "explanation": "Each term is previous×2+2.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 1, 4, 10, 22, 46, ?",
-    "options": [
-      "94",
-      "93",
-      "95",
-      "96"
-    ],
-    "correctAnswer": "94",
-    "explanation": "Each term is previous×2+2.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 6, 11, 21, 41, 81, ?",
-    "options": [
-      "160",
-      "162",
-      "163",
-      "161"
-    ],
-    "correctAnswer": "161",
-    "explanation": "Differences double: +5,+10,+20,+40,+80.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 100, 96, 88, 76, 60, ?",
-    "options": [
-      "41",
-      "42",
-      "40",
-      "39"
-    ],
-    "correctAnswer": "40",
-    "explanation": "Subtract 4,8,12,16,20.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 2, 9, 28, 65, 126, ?",
-    "options": [
-      "219",
-      "217",
-      "216",
-      "218"
-    ],
-    "correctAnswer": "217",
-    "explanation": "Differences are 7,19,37,61; next difference is 91.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 5, 12, 26, 54, 110, ?",
-    "options": [
-      "222",
-      "221",
-      "223",
-      "224"
-    ],
-    "correctAnswer": "222",
-    "explanation": "Each term is previous×2+2.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 7, 15, 31, 63, 127, ?",
-    "options": [
-      "254",
-      "256",
-      "257",
-      "255"
-    ],
-    "correctAnswer": "255",
-    "explanation": "Each term is previous×2+1.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 4, 10, 22, 46, 94, ?",
-    "options": [
-      "191",
-      "192",
-      "190",
-      "189"
-    ],
-    "correctAnswer": "190",
-    "explanation": "Each term is previous×2+2.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 120, 60, 30, 15, ?",
-    "options": [
-      "9.5",
-      "7.5",
-      "6.5",
-      "8.5"
-    ],
-    "correctAnswer": "7.5",
-    "explanation": "Each term is divided by 2.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 1, 3, 7, 15, 31, ?",
-    "options": [
-      "63",
-      "62",
-      "64",
-      "65"
-    ],
-    "correctAnswer": "63",
-    "explanation": "Each term is previous×2+1.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 9, 18, 36, 72, ?",
-    "options": [
-      "143",
-      "145",
-      "146",
-      "144"
-    ],
-    "correctAnswer": "144",
-    "explanation": "Each term doubles.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 2, 6, 18, 54, ?",
-    "options": [
-      "163",
-      "164",
-      "162",
-      "161"
-    ],
-    "correctAnswer": "162",
-    "explanation": "Each term is multiplied by 3.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 10, 13, 19, 28, 40, ?",
-    "options": [
-      "57",
-      "55",
-      "54",
-      "56"
-    ],
-    "correctAnswer": "55",
-    "explanation": "Differences are +3,+6,+9,+12,+15.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 50, 47, 41, 32, 20, ?",
-    "options": [
-      "5",
-      "4",
-      "6",
-      "7"
-    ],
-    "correctAnswer": "5",
-    "explanation": "Differences are −3,−6,−9,−12,−15.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 3, 7, 15, 31, 63, ?",
-    "options": [
-      "126",
-      "128",
-      "129",
-      "127"
-    ],
-    "correctAnswer": "127",
-    "explanation": "Each term is previous×2+1.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 8, 13, 23, 43, 83, ?",
-    "options": [
-      "164",
-      "165",
-      "163",
-      "162"
-    ],
-    "correctAnswer": "163",
-    "explanation": "Differences are +5,+10,+20,+40,+80.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next number: 2, 4, 12, 48, 240, ?",
-    "options": [
-      "1442",
-      "1440",
-      "1439",
-      "1441"
-    ],
-    "correctAnswer": "1440",
-    "explanation": "Multiply by 2,3,4,5, then 6.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: B, D, F, H, ?",
-    "options": [
-      "J",
       "K",
-      "I",
-      "L"
+      "L",
+      "N",
+      "M"
     ],
-    "correctAnswer": "J",
-    "explanation": "The sequence advances by 2 alphabet positions.",
+    "correctAnswer": "L",
+    "explanation": "Each letter advances by +2 positions in the alphabet (2, 4, 6, 8, 10 → 12 = L).",
     "category": "Alphabet Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: D, G, J, M, ?",
+    "id": "OIR-EASY-AS-002",
+    "question": "Find the next term in the letter series: A, D, G, J, M, ?",
     "options": [
-      "Q",
       "O",
-      "R",
+      "Q",
+      "P",
+      "R"
+    ],
+    "correctAnswer": "P",
+    "explanation": "Each letter advances by +3 positions (1, 4, 7, 10, 13 → 16 = P).",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-AS-003",
+    "question": "Find the next term in the letter series: Z, X, V, T, R, ?",
+    "options": [
+      "S",
+      "O",
+      "Q",
       "P"
     ],
     "correctAnswer": "P",
-    "explanation": "The sequence advances by 3 alphabet positions.",
+    "explanation": "Each letter steps backward by −2 positions (26, 24, 22, 20, 18 → 16 = P).",
     "category": "Alphabet Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: F, J, N, R, ?",
+    "id": "OIR-EASY-AS-004",
+    "question": "Find the next term in the letter series: A, B, D, G, K, ?",
     "options": [
-      "U",
-      "X",
-      "V",
-      "W"
-    ],
-    "correctAnswer": "V",
-    "explanation": "The sequence advances by 4 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: H, M, R, W, ?",
-    "options": [
-      "D",
-      "B",
-      "C",
-      "A"
-    ],
-    "correctAnswer": "B",
-    "explanation": "The sequence advances by 5 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: J, P, V, B, ?",
-    "options": [
-      "H",
-      "I",
-      "G",
-      "J"
-    ],
-    "correctAnswer": "H",
-    "explanation": "The sequence advances by 6 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: L, N, P, R, ?",
-    "options": [
-      "U",
-      "S",
-      "V",
-      "T"
-    ],
-    "correctAnswer": "T",
-    "explanation": "The sequence advances by 2 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: N, Q, T, W, ?",
-    "options": [
-      "Y",
-      "B",
-      "Z",
-      "A"
-    ],
-    "correctAnswer": "Z",
-    "explanation": "The sequence advances by 3 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: P, T, X, B, ?",
-    "options": [
-      "H",
-      "F",
-      "G",
-      "E"
-    ],
-    "correctAnswer": "F",
-    "explanation": "The sequence advances by 4 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: R, W, B, G, ?",
-    "options": [
-      "L",
-      "M",
-      "K",
+      "O",
+      "Q",
+      "P",
       "N"
     ],
-    "correctAnswer": "L",
-    "explanation": "The sequence advances by 5 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: T, Z, F, L, ?",
-    "options": [
-      "S",
-      "Q",
-      "T",
-      "R"
-    ],
-    "correctAnswer": "R",
-    "explanation": "The sequence advances by 6 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: V, X, Z, B, ?",
-    "options": [
-      "C",
-      "F",
-      "D",
-      "E"
-    ],
-    "correctAnswer": "D",
-    "explanation": "The sequence advances by 2 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: X, A, D, G, ?",
-    "options": [
-      "L",
-      "J",
-      "K",
-      "I"
-    ],
-    "correctAnswer": "J",
-    "explanation": "The sequence advances by 3 alphabet positions.",
-    "category": "Alphabet Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the missing letter: Z, D, H, L, ?",
-    "options": [
-      "P",
-      "Q",
-      "O",
-      "R"
-    ],
     "correctAnswer": "P",
-    "explanation": "The sequence advances by 4 alphabet positions.",
+    "explanation": "Gaps increase by 1 each step (+1, +2, +3, +4, +5): K (11) + 5 = 16 = P.",
     "category": "Alphabet Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: B, G, L, Q, ?",
+    "id": "OIR-EASY-AS-005",
+    "question": "Find the next term in the letter series: AZ, BY, CX, DW, ?",
+    "options": [
+      "EW",
+      "EV",
+      "EU",
+      "FV"
+    ],
+    "correctAnswer": "EV",
+    "explanation": "First letter moves forward +1 (A→E) while the second moves backward −1 (Z→V), forming opposite alphabet pairs summing to 27.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-AS-006",
+    "question": "Find the next term in the letter series: ACE, BDF, CEG, DFH, ?",
+    "options": [
+      "EFG",
+      "FGI",
+      "EGH",
+      "EGI"
+    ],
+    "correctAnswer": "EGI",
+    "explanation": "Every position in each 3-letter cluster shifts forward by +1: D→E, F→G, H→I.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-AS-007",
+    "question": "Find the next term in the letter series: C, G, K, O, S, ?",
     "options": [
       "W",
       "U",
-      "X",
-      "V"
+      "V",
+      "X"
     ],
-    "correctAnswer": "V",
-    "explanation": "The sequence advances by 5 alphabet positions.",
+    "correctAnswer": "W",
+    "explanation": "Each letter jumps forward by +4 positions (3, 7, 11, 15, 19 → 23 = W).",
     "category": "Alphabet Series",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: D, J, P, V, ?",
+    "id": "OIR-EASY-AN-001",
+    "question": "Thermometer : Temperature :: Barometer : ?",
     "options": [
-      "A",
-      "D",
-      "B",
-      "C"
+      "Humidity",
+      "Wind Speed",
+      "Rainfall",
+      "Atmospheric Pressure"
     ],
-    "correctAnswer": "B",
-    "explanation": "The sequence advances by 6 alphabet positions.",
-    "category": "Alphabet Series",
+    "correctAnswer": "Atmospheric Pressure",
+    "explanation": "A thermometer measures temperature; a barometer measures atmospheric pressure.",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: F, H, J, L, ?",
+    "id": "OIR-EASY-AN-002",
+    "question": "Book : Author :: Painting : ?",
     "options": [
-      "P",
-      "N",
-      "O",
-      "M"
+      "Frame",
+      "Painter",
+      "Gallery",
+      "Canvas"
     ],
-    "correctAnswer": "N",
-    "explanation": "The sequence advances by 2 alphabet positions.",
-    "category": "Alphabet Series",
+    "correctAnswer": "Painter",
+    "explanation": "An author creates a book; a painter creates a painting (creator-creation relation).",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: H, K, N, Q, ?",
+    "id": "OIR-EASY-AN-003",
+    "question": "Bird : Nest :: Bee : ?",
     "options": [
-      "T",
-      "U",
-      "S",
-      "V"
+      "Honey",
+      "Wing",
+      "Hive",
+      "Flower"
     ],
-    "correctAnswer": "T",
-    "explanation": "The sequence advances by 3 alphabet positions.",
-    "category": "Alphabet Series",
+    "correctAnswer": "Hive",
+    "explanation": "A bird lives in a nest; a bee lives in a hive (creature-dwelling relation).",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: J, N, R, V, ?",
+    "id": "OIR-EASY-AN-004",
+    "question": "4 : 16 :: 7 : ?",
     "options": [
-      "A",
-      "Y",
-      "B",
-      "Z"
+      "42",
+      "49",
+      "56",
+      "28"
     ],
-    "correctAnswer": "Z",
-    "explanation": "The sequence advances by 4 alphabet positions.",
-    "category": "Alphabet Series",
+    "correctAnswer": "49",
+    "explanation": "The second number is the square of the first: 4² = 16, so 7² = 49.",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: L, Q, V, A, ?",
+    "id": "OIR-EASY-AN-005",
+    "question": "Sculptor : Chisel :: Surgeon : ?",
     "options": [
-      "E",
-      "H",
-      "F",
-      "G"
+      "Bandage",
+      "Patient",
+      "Hospital",
+      "Scalpel"
     ],
-    "correctAnswer": "F",
-    "explanation": "The sequence advances by 5 alphabet positions.",
-    "category": "Alphabet Series",
+    "correctAnswer": "Scalpel",
+    "explanation": "A chisel is the primary cutting tool of a sculptor; a scalpel is that of a surgeon.",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the missing letter: N, T, Z, F, ?",
+    "id": "OIR-EASY-AN-006",
+    "question": "Chapter : Book :: Room : ?",
     "options": [
-      "N",
-      "L",
-      "M",
-      "K"
+      "Roof",
+      "House",
+      "Door",
+      "Brick"
     ],
-    "correctAnswer": "L",
-    "explanation": "The sequence advances by 6 alphabet positions.",
-    "category": "Alphabet Series",
+    "correctAnswer": "House",
+    "explanation": "A chapter is a structural unit within a book; a room is a structural unit within a house.",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "In a row of 42 students, Riya is 16th from the left. What is her position from the right?",
+    "id": "OIR-EASY-AN-007",
+    "question": "AB : CD :: EF : ?",
     "options": [
-      "27th",
-      "26th",
-      "28th",
-      "29th"
+      "HI",
+      "GH",
+      "FG",
+      "GI"
     ],
-    "correctAnswer": "27th",
-    "explanation": "42−16+1=27.",
-    "category": "Ranking",
+    "correctAnswer": "GH",
+    "explanation": "Each letter in the pair shifts forward by +2 positions: A+2=C, B+2=D; E+2=G, F+2=H.",
+    "category": "Analogy",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A is taller than B. C is taller than A. D is shorter than B. Who is definitely shortest?",
+    "id": "OIR-EASY-OD-001",
+    "question": "Choose the odd one out among the following shapes:",
     "options": [
-      "A",
-      "B",
-      "C",
-      "D"
+      "Square",
+      "Triangle",
+      "Cube",
+      "Circle"
     ],
-    "correctAnswer": "D",
-    "explanation": "C>A>B>D.",
-    "category": "Ordering",
+    "correctAnswer": "Cube",
+    "explanation": "Cube is a 3D solid figure; square, triangle, and circle are 2D plane figures.",
+    "category": "Classification / Odd One Out",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "P is older than Q but younger than R. S is younger than Q. Who is oldest?",
+    "id": "OIR-EASY-OD-002",
+    "question": "Find the odd number out:",
     "options": [
-      "Q",
-      "S",
-      "R",
-      "P"
+      "25",
+      "27",
+      "16",
+      "36"
     ],
-    "correctAnswer": "R",
-    "explanation": "R>P>Q>S.",
-    "category": "Ordering",
+    "correctAnswer": "27",
+    "explanation": "27 is a perfect cube (3³); 16 (4²), 25 (5²), and 36 (6²) are perfect squares.",
+    "category": "Classification / Odd One Out",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A is brother of B. B is mother of C. How is A related to C?",
+    "id": "OIR-EASY-OD-003",
+    "question": "Select the odd word out:",
     "options": [
-      "Cousin",
+      "Apple",
+      "Carrot",
+      "Mango",
+      "Banana"
+    ],
+    "correctAnswer": "Carrot",
+    "explanation": "Carrot is a root vegetable; apple, mango, and banana are fruits.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-OD-004",
+    "question": "Identify the odd prime/number group item:",
+    "options": [
+      "23",
+      "17",
+      "21",
+      "19"
+    ],
+    "correctAnswer": "21",
+    "explanation": "21 is composite (3 × 7); 17, 19, and 23 are all prime numbers.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-OD-005",
+    "question": "Which instrument does not belong with the others?",
+    "options": [
+      "Violin",
+      "Guitar",
+      "Flute",
+      "Sitar"
+    ],
+    "correctAnswer": "Flute",
+    "explanation": "Flute is a wind instrument; guitar, violin, and sitar are stringed instruments.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-OD-006",
+    "question": "Select the odd letter cluster out:",
+    "options": [
+      "ACE",
+      "BCE",
+      "CEG",
+      "BDF"
+    ],
+    "correctAnswer": "BCE",
+    "explanation": "ACE, BDF, and CEG each step by +2,+2; BCE steps by +1,+2.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-OD-007",
+    "question": "Which unit does not measure the same quantity as the others?",
+    "options": [
+      "Kilometre",
+      "Metre",
+      "Kilogram",
+      "Centimetre"
+    ],
+    "correctAnswer": "Kilogram",
+    "explanation": "Kilogram measures mass; metre, kilometre, and centimetre all measure length.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-001",
+    "question": "In a certain code, FLAG is written as GMBH. How is SHIP written in that code?",
+    "options": [
+      "UJKR",
+      "RGHO",
+      "TIJQ",
+      "TIJS"
+    ],
+    "correctAnswer": "TIJQ",
+    "explanation": "Every letter shifts forward by +1: S→T, H→I, I→J, P→Q, giving TIJQ.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-002",
+    "question": "If RANK is coded as TCPM, how is MINT coded?",
+    "options": [
+      "NJOU",
+      "PLQW",
+      "OKPV",
+      "KGLR"
+    ],
+    "correctAnswer": "OKPV",
+    "explanation": "Every letter shifts forward by +2: M→O, I→K, N→P, T→V, giving OKPV.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-003",
+    "question": "If COLD is coded as BNKC, how is FORM coded?",
+    "options": [
+      "ENQM",
+      "DMPK",
+      "ENQL",
+      "GPSN"
+    ],
+    "correctAnswer": "ENQL",
+    "explanation": "Every letter shifts backward by −1: F→E, O→N, R→Q, M→L, giving ENQL.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-004",
+    "question": "In a code language, DELTA is written as ATLED. How is BRAVO written?",
+    "options": [
+      "AVORB",
+      "OBRVA",
+      "OVARB",
+      "ORVAB"
+    ],
+    "correctAnswer": "OVARB",
+    "explanation": "The word is simply reversed letter by letter: BRAVO reversed is OVARB.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-005",
+    "question": "If A=1, B=2, ..., Z=26, and BAT = 23, what is the code value of CADET?",
+    "options": [
+      "31",
+      "38",
+      "33",
+      "36"
+    ],
+    "correctAnswer": "33",
+    "explanation": "Sum of alphabetical positions: C(3) + A(1) + D(4) + E(5) + T(20) = 33.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-006",
+    "question": "If STAR is coded as VWDU, how is MOON coded?",
+    "options": [
+      "QSSR",
+      "PRRQ",
+      "OQQP",
+      "PRQM"
+    ],
+    "correctAnswer": "PRRQ",
+    "explanation": "Every letter shifts forward by +3: M→P, O→R, O→R, N→Q, giving PRRQ.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-007",
+    "question": "If MAP is coded as 13-1-16, how is JET coded?",
+    "options": [
+      "10-6-20",
+      "10-5-19",
+      "10-5-20",
+      "9-5-20"
+    ],
+    "correctAnswer": "10-5-20",
+    "explanation": "Each letter is replaced by its alphabetical rank (A=1..Z=26): J=10, E=5, T=20, giving 10-5-20.",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-BR-001",
+    "question": "Rohan is the brother of Meera. Meera is the mother of Kabir. How is Rohan related to Kabir?",
+    "options": [
       "Maternal Uncle",
-      "Father",
-      "Brother"
+      "Brother",
+      "Grandfather",
+      "Paternal Uncle"
     ],
     "correctAnswer": "Maternal Uncle",
-    "explanation": "A is B's brother and B is C's mother.",
-    "category": "Blood Relation",
+    "explanation": "Rohan is the brother of Kabir's mother (Meera), making him Kabir's maternal uncle.",
+    "category": "Blood Relations",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "X is daughter of Y. Y is brother of Z. If Z is female, how is Z related to X?",
+    "id": "OIR-EASY-BR-002",
+    "question": "P is the father of Q. Q is the father of R. How is P related to R?",
     "options": [
+      "Paternal Grandfather",
+      "Great-grandfather",
+      "Uncle",
+      "Father"
+    ],
+    "correctAnswer": "Paternal Grandfather",
+    "explanation": "P is the father of R's father (Q), so P is R's paternal grandfather.",
+    "category": "Blood Relations",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-BR-003",
+    "question": "Anita is the sister of Vikram. Vikram is the husband of Priya. How is Anita related to Priya?",
+    "options": [
+      "Mother-in-law",
+      "Cousin",
       "Aunt",
-      "Mother",
+      "Sister-in-law"
+    ],
+    "correctAnswer": "Sister-in-law",
+    "explanation": "Anita is the sister of Priya's husband, so she is Priya's sister-in-law.",
+    "category": "Blood Relations",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-BR-004",
+    "question": "Suresh says, 'She is the daughter of my father's only son.' If Suresh has no brothers, how is the girl related to Suresh?",
+    "options": [
+      "Niece",
+      "Daughter",
       "Sister",
+      "Granddaughter"
+    ],
+    "correctAnswer": "Daughter",
+    "explanation": "His father's only son is Suresh himself, so the girl is Suresh's daughter.",
+    "category": "Blood Relations",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-BR-005",
+    "question": "A is the mother of B. C is the son of A. How is B related to C if B is female?",
+    "options": [
+      "Sister",
+      "Mother",
+      "Aunt",
       "Cousin"
     ],
-    "correctAnswer": "Aunt",
-    "explanation": "Z is Y's sister and X's aunt.",
-    "category": "Blood Relation",
+    "correctAnswer": "Sister",
+    "explanation": "A is the mother of both B and C, and B is female, so B is C's sister.",
+    "category": "Blood Relations",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "M is father of N. N is father of O. How is M related to O?",
+    "id": "OIR-EASY-BR-006",
+    "question": "Deepak is the son of Rajesh. Rajesh is the brother of Mohan. How is Mohan related to Deepak?",
     "options": [
-      "Uncle",
+      "Grandfather",
+      "Cousin",
       "Father",
-      "Brother",
-      "Grandfather"
+      "Paternal Uncle"
     ],
-    "correctAnswer": "Grandfather",
-    "explanation": "M is the father of O's father.",
-    "category": "Blood Relation",
+    "correctAnswer": "Paternal Uncle",
+    "explanation": "Mohan is the brother of Deepak's father (Rajesh), so Mohan is Deepak's paternal uncle.",
+    "category": "Blood Relations",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A person faces North, walks 5 m, turns right and walks 4 m. Which direction is the person from the start?",
+    "id": "OIR-EASY-BR-007",
+    "question": "Neha is the wife of Arjun. Arjun is the son of Kamla. How is Neha related to Kamla?",
     "options": [
-      "South-East",
-      "South-West",
+      "Niece",
+      "Sister-in-law",
+      "Daughter",
+      "Daughter-in-law"
+    ],
+    "correctAnswer": "Daughter-in-law",
+    "explanation": "Neha is married to Kamla's son (Arjun), so Neha is Kamla's daughter-in-law.",
+    "category": "Blood Relations",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-001",
+    "question": "Facing North, a cadet walks 6 m, turns right, and walks 5 m. In which direction is the cadet from the starting point?",
+    "options": [
       "North-East",
-      "North-West"
+      "North-West",
+      "East",
+      "South-East"
     ],
     "correctAnswer": "North-East",
-    "explanation": "The displacement has both north and east components.",
-    "category": "Direction",
+    "explanation": "Displacement is +5 m East and +6 m North, which lies in the North-East quadrant.",
+    "category": "Direction and Distance",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A person walks 7 m East, then 7 m North, then 7 m West. Where is the person from the start?",
+    "id": "OIR-EASY-DD-002",
+    "question": "A runner walks 8 m East, then 10 m North, then 8 m West. How far and in which direction is the runner from the start?",
     "options": [
-      "14 m North",
-      "7 m North",
-      "7 m South",
-      "7 m East"
+      "8 m North",
+      "10 m South",
+      "18 m North",
+      "10 m North"
     ],
-    "correctAnswer": "7 m North",
-    "explanation": "East and west cancel.",
-    "category": "Direction",
+    "correctAnswer": "10 m North",
+    "explanation": "8 m East and 8 m West cancel completely, leaving a net displacement of 10 m North.",
+    "category": "Direction and Distance",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Facing South, a person turns left and then left again. Which direction is faced?",
+    "id": "OIR-EASY-DD-003",
+    "question": "Facing South, a person turns left and then turns left again. Which direction is the person facing now?",
+    "options": [
+      "North",
+      "West",
+      "South",
+      "East"
+    ],
+    "correctAnswer": "North",
+    "explanation": "Two consecutive left turns make 180° rotation: South → East → North.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-004",
+    "question": "A cyclist rides 3 km West and then 4 km South. What is the straight-line distance from the starting point?",
+    "options": [
+      "4 km",
+      "7 km",
+      "5 km",
+      "6 km"
+    ],
+    "correctAnswer": "5 km",
+    "explanation": "By Pythagoras: √(3² + 4²) = √(9 + 16) = √25 = 5 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-005",
+    "question": "If you face West and turn 90° clockwise, which direction are you facing?",
+    "options": [
+      "East",
+      "North",
+      "North-West",
+      "South"
+    ],
+    "correctAnswer": "North",
+    "explanation": "Turning 90° clockwise from West rotates toward North.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-006",
+    "question": "At 6:00 PM (sunrise/sunset context: Sun in the West), a boy stands facing North. To which side does his shadow fall?",
+    "options": [
+      "Behind (South)",
+      "Left (West)",
+      "Right (East)",
+      "Front (North)"
+    ],
+    "correctAnswer": "Right (East)",
+    "explanation": "In the evening the Sun is in the West, so shadows fall toward the East, which is to the right of a person facing North.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-007",
+    "question": "Facing East, a guard turns 180° and then 90° clockwise. Which direction does the guard face now?",
     "options": [
       "North",
       "East",
@@ -960,443 +777,990 @@
       "South"
     ],
     "correctAnswer": "North",
-    "explanation": "South→East→North.",
-    "category": "Direction",
+    "explanation": "East + 180° = West; West + 90° clockwise = North.",
+    "category": "Direction and Distance",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "If today is Thursday, what day will it be after 17 days?",
+    "id": "OIR-EASY-RO-001",
+    "question": "In a row of 42 cadets, Riya is 16th from the left. What is her position from the right?",
     "options": [
-      "Saturday",
-      "Monday",
-      "Tuesday",
-      "Sunday"
+      "26th",
+      "27th",
+      "25th",
+      "28th"
     ],
-    "correctAnswer": "Sunday",
-    "explanation": "17 mod 7=3; Thursday+3=Sunday.",
-    "category": "Calendar",
+    "correctAnswer": "27th",
+    "explanation": "Position from right = Total − Position from left + 1 = 42 − 16 + 1 = 27th.",
+    "category": "Ranking and Ordering",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "If yesterday was Monday, what day is the day after tomorrow?",
-    "options": [
-      "Friday",
-      "Saturday",
-      "Thursday",
-      "Wednesday"
-    ],
-    "correctAnswer": "Thursday",
-    "explanation": "Today is Tuesday; day after tomorrow is Thursday.",
-    "category": "Calendar",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Five people A,B,C,D,E stand in a line. A is before B, C after B, D before A, E after C. Who is in the middle?",
-    "options": [
-      "D",
-      "B",
-      "A",
-      "C"
-    ],
-    "correctAnswer": "B",
-    "explanation": "The order is D-A-B-C-E.",
-    "category": "Ordering",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "K is 9th from the front and 14th from the back. How many people are in the queue?",
-    "options": [
-      "22",
-      "21",
-      "23",
-      "24"
-    ],
-    "correctAnswer": "22",
-    "explanation": "9+14−1=22.",
-    "category": "Ranking",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "All roses are flowers. Some flowers fade quickly. Which must be true?",
-    "options": [
-      "Some roses fade quickly",
-      "All flowers are roses",
-      "No roses fade quickly",
-      "All roses are flowers"
-    ],
-    "correctAnswer": "All roses are flowers",
-    "explanation": "Only the stated subset relation is guaranteed.",
-    "category": "Syllogism",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "All pilots are trained. No trained person is careless. Which must be true?",
-    "options": [
-      "All careless people are pilots",
-      "Some pilots are untrained",
-      "No pilot is careless",
-      "Some pilots are careless"
-    ],
-    "correctAnswer": "No pilot is careless",
-    "explanation": "Pilots are trained and trained people are not careless.",
-    "category": "Syllogism",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Some artists are teachers. All teachers are educated. Which follows?",
-    "options": [
-      "All educated people are artists",
-      "Some artists are educated",
-      "All artists are educated",
-      "No artists are educated"
-    ],
-    "correctAnswer": "Some artists are educated",
-    "explanation": "Artists who are teachers must be educated.",
-    "category": "Syllogism",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "If A means greater than, B means less than, and C means equal to, which symbol fits 17 ? 25?",
-    "options": [
-      "B",
-      "A",
-      "C",
-      "None"
-    ],
-    "correctAnswer": "B",
-    "explanation": "17 is less than 25.",
-    "category": "Symbolic Reasoning",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "If CAT is coded as DBU, how is FISH coded?",
-    "options": [
-      "GJSH",
-      "EHQG",
-      "GJUI",
-      "GJTI"
-    ],
-    "correctAnswer": "GJTI",
-    "explanation": "Each letter moves one place forward.",
-    "category": "Coding-Decoding",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "If SOUTH is coded as TPVUI, how is NORTH coded?",
-    "options": [
-      "NPSUI",
-      "NORTH",
-      "OPSUI",
-      "OPRUI"
-    ],
-    "correctAnswer": "OPSUI",
-    "explanation": "Each letter moves one place forward.",
-    "category": "Coding-Decoding",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A clock shows 2:30. What is the smaller angle between its hands?",
-    "options": [
-      "120",
-      "105",
-      "90",
-      "100"
-    ],
-    "correctAnswer": "105",
-    "explanation": "Minute hand is at 180°; hour hand at 75°; difference=105°.",
-    "category": "Clock",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A bus covers 120 km in 2 hours. If it increases its speed by 25%, how long will it take to cover 150 km?",
-    "options": [
-      "2",
-      "2.25 hours",
-      "2.5 hours",
-      "1.75 hours"
-    ],
-    "correctAnswer": "2",
-    "explanation": "Original speed is 60 km/h; increased speed is 75 km/h; 150/75=2 hours.",
-    "category": "Time-Speed-Distance",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "The sum of three consecutive even numbers is 72. What is the largest?",
+    "id": "OIR-EASY-RO-002",
+    "question": "Karan is 9th from the front and 14th from the back in a queue. How many people are in the queue?",
     "options": [
       "24",
-      "28",
-      "30",
-      "26"
+      "21",
+      "23",
+      "22"
     ],
-    "correctAnswer": "26",
-    "explanation": "The numbers are 22,24,26; their sum is 72.",
-    "category": "Number Reasoning",
+    "correctAnswer": "22",
+    "explanation": "Total = Front + Back − 1 = 9 + 14 − 1 = 22.",
+    "category": "Ranking and Ordering",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A:B=3:4 and B:C=8:9. What is A:C?",
+    "id": "OIR-EASY-RO-003",
+    "question": "A is taller than B. C is taller than A. D is shorter than B. Who is definitely shortest?",
     "options": [
-      "2:3",
-      "4:9",
+      "D",
+      "A",
+      "C",
+      "B"
+    ],
+    "correctAnswer": "D",
+    "explanation": "Ordering from tallest to shortest: C > A > B > D, so D is shortest.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-004",
+    "question": "P is older than Q but younger than R. S is younger than Q. Who is the oldest?",
+    "options": [
+      "S",
+      "Q",
+      "R",
+      "P"
+    ],
+    "correctAnswer": "R",
+    "explanation": "Ordering from oldest to youngest: R > P > Q > S, so R is oldest.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-005",
+    "question": "In a class of 35 students, Priya ranks 12th from the top. What is her rank from the bottom?",
+    "options": [
+      "24th",
+      "25th",
+      "22nd",
+      "23rd"
+    ],
+    "correctAnswer": "24th",
+    "explanation": "Rank from bottom = 35 − 12 + 1 = 24th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-006",
+    "question": "Five friends A, B, C, D, E stand in a line. D is before A, A is before B, B is before C, and C is before E. Who stands in the middle?",
+    "options": [
+      "C",
+      "A",
+      "B",
+      "D"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The unique order is D − A − B − C − E; the 3rd (middle) person is B.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-007",
+    "question": "Mohit scores higher than Anil, and Suresh scores higher than Mohit. Who has the lowest score?",
+    "options": [
+      "Mohit",
+      "Cannot be determined",
+      "Anil",
+      "Suresh"
+    ],
+    "correctAnswer": "Anil",
+    "explanation": "Score order: Suresh > Mohit > Anil, so Anil has the lowest score.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-001",
+    "question": "Statements: All pilots are trained. No trained person is careless. Which conclusion definitely follows?",
+    "options": [
+      "All careless people are pilots",
+      "Some pilots are careless",
+      "Only trained people are pilots",
+      "No pilot is careless"
+    ],
+    "correctAnswer": "No pilot is careless",
+    "explanation": "Pilots are a subset of trained people, and trained people are disjoint from careless people; therefore no pilot is careless.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-002",
+    "question": "Statements: Some artists are teachers. All teachers are graduates. Which conclusion definitely follows?",
+    "options": [
+      "Some artists are graduates",
+      "No artist is a graduate",
+      "All graduates are artists",
+      "All artists are graduates"
+    ],
+    "correctAnswer": "Some artists are graduates",
+    "explanation": "The artists who are teachers must also be graduates, so at least some artists are graduates.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-003",
+    "question": "Statements: All roses are flowers. All flowers are plants. Which conclusion must be true?",
+    "options": [
+      "All plants are roses",
+      "No rose is a plant",
+      "All roses are plants",
+      "Some plants are not flowers"
+    ],
+    "correctAnswer": "All roses are plants",
+    "explanation": "Transitive subset relation: Roses ⊆ Flowers ⊆ Plants implies Roses ⊆ Plants.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-004",
+    "question": "Statements: No square is a circle. Every square is a rectangle. Which conclusion must be true?",
+    "options": [
+      "All circles are rectangles",
+      "No square is a circle",
+      "Some squares are circles",
+      "No rectangle is a circle"
+    ],
+    "correctAnswer": "No square is a circle",
+    "explanation": "The premise guarantees no square is a circle; 'No rectangle is a circle' does NOT follow because rectangles can extend beyond squares.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-005",
+    "question": "Statements: Every cadet attends parade. Aman is a cadet. Which conclusion is guaranteed?",
+    "options": [
+      "Everyone at parade is Aman",
+      "Only cadets attend parade",
+      "Some cadets skip parade",
+      "Aman attends parade"
+    ],
+    "correctAnswer": "Aman attends parade",
+    "explanation": "By universal instantiation, if all cadets attend parade and Aman is a cadet, then Aman attends parade.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-006",
+    "question": "Statements: All doctors are graduates. Some graduates are writers. Which conclusion definitely follows?",
+    "options": [
+      "All writers are doctors",
+      "No doctor is a writer",
+      "Some writers are graduates",
+      "Some doctors are writers"
+    ],
+    "correctAnswer": "Some writers are graduates",
+    "explanation": "'Some graduates are writers' is symmetric, so 'Some writers are graduates' always holds; no link between doctors and writers is forced.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-LR-007",
+    "question": "A box holds 4 red, 4 blue, and 4 green balls. What is the minimum number of blind draws to guarantee at least 2 balls of the same colour?",
+    "options": [
       "2",
-      "3:8"
+      "5",
+      "3",
+      "4"
     ],
-    "correctAnswer": "2",
-    "explanation": "Make B common: 3:4 becomes 6:8; therefore A:C=6:9=2:3.",
-    "category": "Ratio",
+    "correctAnswer": "4",
+    "explanation": "By the Pigeonhole Principle, in the worst case the first 3 draws give 1 of each colour; the 4th draw must match an existing colour.",
+    "category": "Logical Reasoning / Syllogisms",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A shopkeeper gains 20% by selling an article for ₹360. What was its cost price?",
+    "id": "OIR-EASY-SR-001",
+    "question": "Spatial Puzzle E1: Which option shows the given figure rotated 90° clockwise in the plane (without flipping it over)?",
     "options": [
-      "340",
-      "300",
-      "280",
-      "320"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "300",
-    "explanation": "Selling price is 120% of cost price; 360/1.2=300.",
-    "category": "Profit and Loss",
+    "correctAnswer": "Figure D",
+    "explanation": "Rotating the asymmetric figure 90° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure D. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-001.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 90 degrees clockwise with four options A to D."
   },
   {
-    "question": "A number is first increased by 10% and then decreased by 10%. What is the net percentage change?",
+    "id": "OIR-EASY-SR-002",
+    "question": "Spatial Puzzle E2: Which option shows the given figure rotated 180° clockwise in the plane (without flipping it over)?",
     "options": [
-      "-1",
-      "0%",
-      "1% increase",
-      "2% decrease"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "-1",
-    "explanation": "Using 100: 100→110→99, so there is a 1% decrease.",
-    "category": "Percentage",
+    "correctAnswer": "Figure A",
+    "explanation": "Rotating the asymmetric figure 180° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure A. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-002.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 180 degrees clockwise with four options A to D."
   },
   {
-    "question": "If 8 men complete a job in 15 days, how many days would 12 men take at the same rate?",
+    "id": "OIR-EASY-SR-003",
+    "question": "Spatial Puzzle E3: Which option shows the given figure rotated 90° clockwise in the plane (without flipping it over)?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Rotating the asymmetric figure 90° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure B. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-003.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 90 degrees clockwise with four options A to D."
+  },
+  {
+    "id": "OIR-EASY-SR-004",
+    "question": "Spatial Puzzle E4: Which option shows the given figure rotated 180° clockwise in the plane (without flipping it over)?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Rotating the asymmetric figure 180° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure A. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-004.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 180 degrees clockwise with four options A to D."
+  },
+  {
+    "id": "OIR-EASY-SR-005",
+    "question": "Spatial Block Count E5: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
+    "options": [
+      "6",
+      "4",
+      "7",
+      "5"
+    ],
+    "correctAnswer": "5",
+    "explanation": "Summing the column heights from back to front (row 1: [2, 1]; row 2: [1, 1]) gives exactly 5 unit cubes.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-005.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
+  },
+  {
+    "id": "OIR-EASY-SR-006",
+    "question": "Spatial Block Count E6: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
     "options": [
       "8",
-      "12",
-      "20",
-      "10"
-    ],
-    "correctAnswer": "10",
-    "explanation": "Total work is 8×15=120 man-days; 120/12=10 days.",
-    "category": "Work and Time",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A train 150 m long moves at 54 km/h. How many seconds does it take to pass a pole?",
-    "options": [
-      "12",
-      "15",
-      "10",
-      "8"
-    ],
-    "correctAnswer": "10",
-    "explanation": "54 km/h=15 m/s; time=150/15=10 seconds.",
-    "category": "Time-Speed-Distance",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "The average of 7 numbers is 32. If the average of the first 6 is 30, what is the seventh number?",
-    "options": [
-      "46",
-      "44",
-      "40",
-      "42"
-    ],
-    "correctAnswer": "44",
-    "explanation": "Total of 7=224; first 6 total=180; seventh=44.",
-    "category": "Average",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A can complete a task in 20 days. B is 25% more efficient than A. How many days does B take?",
-    "options": [
-      "16",
-      "15",
-      "18",
-      "25"
-    ],
-    "correctAnswer": "16",
-    "explanation": "B's rate is 1.25 times A's; time is 20/1.25=16 days.",
-    "category": "Work and Time",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A number is divisible by both 6 and 8. Which option must be divisible by 24?",
-    "options": [
-      "48",
-      "54",
-      "64",
-      "72"
-    ],
-    "correctAnswer": "72",
-    "explanation": "The least common multiple of 6 and 8 is 24; 72 is divisible by 24.",
-    "category": "Number System",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next term: 6, 10, 18, 34, 66, ?",
-    "options": [
-      "128",
-      "132",
-      "130",
-      "126"
-    ],
-    "correctAnswer": "130",
-    "explanation": "Each term is previous×2−2.",
-    "category": "Number Series",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "Find the next term: 90, 81, 63, 36, ?",
-    "options": [
-      "12",
-      "0",
       "9",
-      "18"
+      "6",
+      "7"
     ],
-    "correctAnswer": "0",
-    "explanation": "Subtract 9,18,27,36; next subtract 45.",
-    "category": "Number Series",
+    "correctAnswer": "7",
+    "explanation": "Summing the column heights from back to front (row 1: [3, 1]; row 2: [2, 1]) gives exactly 7 unit cubes.",
+    "category": "Spatial Reasoning",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-006.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
   },
   {
-    "question": "Find the next letter: C, F, J, O, ?",
+    "id": "OIR-EASY-SR-007",
+    "question": "Spatial Block Count E7: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
     "options": [
-      "U",
-      "T",
-      "V",
-      "W"
+      "7",
+      "8",
+      "6",
+      "9"
     ],
-    "correctAnswer": "U",
-    "explanation": "The jumps are +3,+4,+5,+6.",
-    "category": "Alphabet Series",
+    "correctAnswer": "7",
+    "explanation": "Summing the column heights from back to front (row 1: [2, 2, 1]; row 2: [1, 1, 0]) gives exactly 7 unit cubes.",
+    "category": "Spatial Reasoning",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-007.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
   },
   {
-    "question": "If DELHI is coded as EFMIJ, how is PATNA coded?",
+    "id": "OIR-EASY-CB-001",
+    "question": "Dice Puzzle E1: 2 different views of the same 6-faced cube are shown. Which face is directly opposite to '2'?",
     "options": [
-      "QATOB",
-      "QBVOB",
-      "PBUOA",
-      "QBUOB"
-    ],
-    "correctAnswer": "QBUOB",
-    "explanation": "Each letter is shifted one place forward.",
-    "category": "Coding-Decoding",
-    "difficulty": "Easy",
-    "marks": 1
-  },
-  {
-    "question": "A is 5 places to the right of B. C is 3 places to the left of B. How many places is A from C?",
-    "options": [
+      "4",
       "5",
       "6",
+      "1"
+    ],
+    "correctAnswer": "5",
+    "explanation": "Eliminating faces adjacent to '2' across the shown views (and checking consistent 3D rotation) uniquely determines that '5' lies directly opposite '2'.",
+    "category": "Cube and Dice",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-001.svg",
+    "diagramAlt": "2 isometric views of a single six-sided die showing faces for opposite-face deduction."
+  },
+  {
+    "id": "OIR-EASY-CB-002",
+    "question": "Cube Puzzle E2: A 3×3×3 cube is painted as shown and cut into 27 equal unit cubes. How many small cubes have exactly 3 painted faces?",
+    "options": [
+      "16",
       "8",
-      "2"
+      "4",
+      "12"
     ],
     "correctAnswer": "8",
-    "explanation": "Take B as 0: A=+5 and C=−3, so distance=8.",
-    "category": "Position",
+    "explanation": "Every painted cube (with n ≥ 2) has exactly 8 corner cubes, each showing 3 painted faces.",
+    "category": "Cube and Dice",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-002.svg",
+    "diagramAlt": "Isometric illustration of a 3 by 3 by 3 painted cube divided into 27 smaller cubes."
   },
   {
-    "question": "Six people sit in a row. P is left of Q, Q is left of R, S is left of P, T is right of R, and U is between P and Q. Who is third from the left?",
+    "id": "OIR-EASY-CB-003",
+    "question": "Cube Puzzle E3: A 3×3×3 cube is painted as shown and cut into 27 equal unit cubes. How many small cubes have exactly 2 painted faces?",
     "options": [
-      "Q",
-      "P",
-      "S",
-      "U"
+      "20",
+      "8",
+      "12",
+      "16"
     ],
-    "correctAnswer": "P",
-    "explanation": "The order is S-P-U-Q-R-T.",
-    "category": "Ordering",
+    "correctAnswer": "12",
+    "explanation": "Cubes with 2 painted faces lie along the 12 edges excluding corners: 12 × (3 − 2) = 12.",
+    "category": "Cube and Dice",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-003.svg",
+    "diagramAlt": "Isometric illustration of a 3 by 3 by 3 painted cube divided into 27 smaller cubes."
   },
   {
-    "question": "If today is Saturday, what day will it be 23 days later?",
+    "id": "OIR-EASY-CB-004",
+    "question": "Cube Net E4: When the unfolded net shown below is folded to form a cube, which symbol/number lies on the face opposite to 'A'?",
     "options": [
-      "Monday",
-      "Sunday",
-      "Tuesday",
-      "Wednesday"
+      "D",
+      "E",
+      "C",
+      "B"
     ],
-    "correctAnswer": "Monday",
-    "explanation": "23 mod 7=2; Saturday+2=Monday.",
-    "category": "Calendar",
+    "correctAnswer": "E",
+    "explanation": "In a straight cross net, alternate squares along the vertical strip are opposite: A↔E and C↔F, while wings B↔D.",
+    "category": "Cube and Dice",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-004.svg",
+    "diagramAlt": "Unfolded six-square cube net labelled A, B, C, D, E, F."
   },
   {
-    "question": "At 4:00, the angle between the hands of a clock is:",
+    "id": "OIR-EASY-CB-005",
+    "question": "Cube Puzzle E5: A 3×3×3 cube is painted as shown and cut into 27 equal unit cubes. How many small cubes have exactly 1 painted face?",
     "options": [
-      "90",
-      "100",
-      "150",
-      "120"
+      "2",
+      "10",
+      "6",
+      "14"
     ],
-    "correctAnswer": "120",
-    "explanation": "Each hour mark is 30°; four hour marks give 4×30=120°.",
-    "category": "Clock",
+    "correctAnswer": "6",
+    "explanation": "Cubes with 1 painted face lie in the interior of the 6 faces: 6 × (3 − 2)² = 6.",
+    "category": "Cube and Dice",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-005.svg",
+    "diagramAlt": "Isometric illustration of a 3 by 3 by 3 painted cube divided into 27 smaller cubes."
   },
   {
-    "question": "A man walks 5 km North, 5 km East, 5 km South and 5 km West. How far is he from the starting point?",
+    "id": "OIR-EASY-CB-006",
+    "question": "Cube Net E6: When the unfolded net shown below is folded to form a cube, which symbol/number lies on the face opposite to '2'?",
     "options": [
-      "10 km",
-      "20 km",
-      "0",
-      "5 km"
+      "3",
+      "1",
+      "5",
+      "4"
     ],
-    "correctAnswer": "0",
-    "explanation": "The four movements cancel completely.",
-    "category": "Direction",
+    "correctAnswer": "4",
+    "explanation": "The left and right wing squares (2 and 4) fold directly across from each other, making 4 opposite to 2.",
+    "category": "Cube and Dice",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-006.svg",
+    "diagramAlt": "Unfolded six-square cube net labelled 1, 2, 3, 4, 5, 6."
   },
   {
-    "question": "All doctors are graduates. Some graduates are writers. Which conclusion is definitely true?",
+    "id": "OIR-EASY-CB-007",
+    "question": "Cube Puzzle E7: A 2×2×2 cube is painted as shown and cut into 8 equal unit cubes. How many small cubes have exactly 3 painted faces?",
     "options": [
-      "No doctors are writers",
-      "All doctors are graduates",
-      "Some doctors are writers",
-      "All writers are doctors"
+      "4",
+      "8",
+      "12",
+      "16"
     ],
-    "correctAnswer": "All doctors are graduates",
-    "explanation": "Only the direct statement is guaranteed; no overlap between doctors and writers is given.",
-    "category": "Syllogism",
+    "correctAnswer": "8",
+    "explanation": "Every painted cube (with n ≥ 2) has exactly 8 corner cubes, each showing 3 painted faces.",
+    "category": "Cube and Dice",
     "difficulty": "Easy",
-    "marks": 1
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-007.svg",
+    "diagramAlt": "Isometric illustration of a 2 by 2 by 2 painted cube divided into 8 smaller cubes."
+  },
+  {
+    "id": "OIR-EASY-FS-001",
+    "question": "Figure Series E1: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "The arrow rotates 90° clockwise each step (0° → 90° → 180° → 270°). Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-001.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-002",
+    "question": "Figure Series E2: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "The polygon gains 1 side per frame: triangle (3) → square (4) → pentagon (5) → hexagon (6). Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-002.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-003",
+    "question": "Figure Series E3: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "The number of dots increases by 1 each frame: 2 → 3 → 4 → 5. Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-003.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-004",
+    "question": "Figure Series E4: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "The dark square moves 1 corner clockwise in each successive frame (TL → TR → BR → BL). Applying this rule to frame 3 produces Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-004.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-005",
+    "question": "Figure Series E5: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "One taller vertical bar is added to the right each step (1 → 2 → 3 → 4 bars). Applying this rule to frame 3 produces Figure B.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-005.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-006",
+    "question": "Figure Series E6: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "The arrow rotates 45° clockwise in each step (0° → 45° → 90° → 135°). Applying this rule to frame 3 produces Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-006.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-007",
+    "question": "Figure Series E7: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Each frame adds one concentric ring around the center (1 → 2 → 3 → 4 rings). Applying this rule to frame 3 produces Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-007.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-001",
+    "question": "Mirror Image E1: Which option (A–D) shows the exact mirror reflection across the vertical mirror line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A vertical mirror flips left↔right while keeping top and bottom unchanged. Checking every asymmetric element identifies Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-001.svg",
+    "diagramAlt": "Asymmetric geometric figure with a vertical mirror line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-002",
+    "question": "Water Image E2: Which option (A–D) shows the exact water reflection across the horizontal water line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "A horizontal water surface flips top↔bottom while keeping left and right unchanged. Checking every asymmetric element identifies Figure B.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-002.svg",
+    "diagramAlt": "Asymmetric geometric figure with a horizontal water line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-003",
+    "question": "Mirror Image E3: Which option (A–D) shows the exact mirror reflection across the vertical mirror line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A vertical mirror flips left↔right while keeping top and bottom unchanged. Checking every asymmetric element identifies Figure C.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-003.svg",
+    "diagramAlt": "Asymmetric geometric figure with a vertical mirror line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-004",
+    "question": "Water Image E4: Which option (A–D) shows the exact water reflection across the horizontal water line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A horizontal water surface flips top↔bottom while keeping left and right unchanged. Checking every asymmetric element identifies Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-004.svg",
+    "diagramAlt": "Asymmetric geometric figure with a horizontal water line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-005",
+    "question": "Mirror Image E5: Which option (A–D) shows the exact mirror reflection across the vertical mirror line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "A vertical mirror flips left↔right while keeping top and bottom unchanged. Checking every asymmetric element identifies Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-005.svg",
+    "diagramAlt": "Asymmetric geometric figure with a vertical mirror line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-006",
+    "question": "Water Image E6: Which option (A–D) shows the exact water reflection across the horizontal water line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A horizontal water surface flips top↔bottom while keeping left and right unchanged. Checking every asymmetric element identifies Figure C.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-006.svg",
+    "diagramAlt": "Asymmetric geometric figure with a horizontal water line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-007",
+    "question": "Mirror Image E7: Which option (A–D) shows the exact mirror reflection across the vertical mirror line?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A vertical mirror flips left↔right while keeping top and bottom unchanged. Checking every asymmetric element identifies Figure C.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-007.svg",
+    "diagramAlt": "Asymmetric geometric figure with a vertical mirror line and four options A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-001",
+    "question": "Paper Folding E1: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Single vertical fold mirrors the right-center circle across the vertical midline. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-001.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-002",
+    "question": "Paper Folding E2: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Single horizontal fold mirrors the bottom diamond across the horizontal midline. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure D.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-002.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-003",
+    "question": "Paper Folding E3: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Single vertical fold onto the left mirrors the top-left square to the top-right. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-003.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-004",
+    "question": "Paper Folding E4: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Single horizontal fold onto the top mirrors the top-left circle to the bottom-left. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-004.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-005",
+    "question": "Paper Folding E5: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Single vertical fold mirrors the upper-right triangle to the upper-left. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-005.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-006",
+    "question": "Paper Folding E6: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Single horizontal fold mirrors the bottom-right circle to the top-right. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-006.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-007",
+    "question": "Paper Folding E7: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Single diagonal fold reflects (x, y) across y = x to (y, x), producing 2 symmetric holes. Reflecting every punch back across each fold line in reverse order produces 2 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-007.svg",
+    "diagramAlt": "Square sheet folded 1 time(s) and punched, with four unfolded candidate sheets A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-001",
+    "question": "Embedded Figure E1: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Tracing every line segment of the Z-shape (X) confirms that only Figure C contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-001.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-002",
+    "question": "Embedded Figure E2: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Tracing every line segment of the flag (X) confirms that only Figure B contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-002.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-003",
+    "question": "Embedded Figure E3: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Tracing every line segment of the stepped hook (X) confirms that only Figure B contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-003.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-004",
+    "question": "Embedded Figure E4: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Tracing every line segment of the K-junction (X) confirms that only Figure A contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-004.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-005",
+    "question": "Embedded Figure E5: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Tracing every line segment of the crossed triangle (X) confirms that only Figure C contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-005.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-006",
+    "question": "Embedded Figure E6: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Tracing every line segment of the M-crown (X) confirms that only Figure B contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-006.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-EF-007",
+    "question": "Embedded Figure E7: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Tracing every line segment of the angled bolt (X) confirms that only Figure A contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-EF-007.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
   }
 ]

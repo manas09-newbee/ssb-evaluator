@@ -1,1402 +1,1766 @@
 [
   {
-    "question": "A is father of B, B is A's daughter, C is B's daughter, and D is A's spouse. How is C related to D?",
+    "id": "OIR-HARD-NS-001",
+    "question": "Find the next number in the series: 3, 8, 22, 63, 185, ?",
     "options": [
-      "Granddaughter",
-      "Daughter",
-      "Niece",
-      "Grandson"
+      "550",
+      "553",
+      "548",
+      "551"
     ],
-    "correctAnswer": "Granddaughter",
-    "explanation": "B is D's daughter and C is B's daughter, so C is D's granddaughter.",
-    "category": "Blood Relation",
+    "correctAnswer": "550",
+    "explanation": "Each term follows (previous × 3) − k for k = 1, 2, 3, 4, 5: 3 → 8 → 22 → 63 → 185, then 185 × 3 − 5 = 550.",
+    "category": "Number Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "All officers are leaders. Some leaders are visionaries. Which conclusion definitely follows?",
-    "options": [
-      "Some officers are visionaries",
-      "All visionaries are officers",
-      "No officers are visionaries",
-      "Some visionaries are leaders"
-    ],
-    "correctAnswer": "Some visionaries are leaders",
-    "explanation": "Some leaders are visionaries means some visionaries are leaders.",
-    "category": "Syllogism",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A cube is painted on all six faces and cut into 64 equal cubes. How many have exactly two painted faces?",
-    "options": [
-      "16",
-      "32",
-      "24",
-      "8"
-    ],
-    "correctAnswer": "24",
-    "explanation": "A 4×4×4 cube has 12 edges, each with 2 non-corner cubes: 24.",
-    "category": "Cube and Dice",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "If A + B means A is brother of B and A * B means A is father of B, P + R * Q means P is Q's:",
-    "options": [
-      "Cousin",
-      "Paternal Uncle",
-      "Father",
-      "Brother"
-    ],
-    "correctAnswer": "Paternal Uncle",
-    "explanation": "P is brother of R, and R is father of Q.",
-    "category": "Blood Relation",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the next number: 4, 18, 48, 100, ?",
-    "options": [
-      "180",
-      "150",
-      "160",
-      "200"
-    ],
-    "correctAnswer": "180",
-    "explanation": "Terms are n²(n−1) for n=2,3,4,5,6.",
-    "category": "Series",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "In a class of 45, Akanksha is 15th from the top. What is her rank from the bottom?",
-    "options": [
-      "25th",
-      "26th",
-      "30th",
-      "31st"
-    ],
-    "correctAnswer": "31st",
-    "explanation": "45−15+1=31.",
-    "category": "Ranking",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "DIVE is written as 9-18-22-5 and SOUL as 19-15-21-12. How is ML written?",
-    "options": [
-      "14-12",
-      "13-11",
-      "13-12",
-      "12-13"
-    ],
-    "correctAnswer": "13-12",
-    "explanation": "M=13 and L=12.",
-    "category": "Coding-Decoding",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the missing number: 0, 6, 24, 60, 120, ?",
+    "id": "OIR-HARD-NS-002",
+    "question": "Find the next number in the series: 2, 12, 36, 80, 150, ?",
     "options": [
       "240",
-      "210",
-      "200",
-      "216"
+      "264",
+      "248",
+      "252"
     ],
-    "correctAnswer": "210",
-    "explanation": "The terms follow n³−n; 6³−6=210.",
-    "category": "Series",
+    "correctAnswer": "252",
+    "explanation": "Each term follows n³ + n² for n = 1..5 (1+1, 8+4, 27+9, 64+16, 125+25); for n = 6, 216 + 36 = 252.",
+    "category": "Number Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "Facing North-West, rotate 90° clockwise and then 180° counter-clockwise. Direction?",
+    "id": "OIR-HARD-NS-003",
+    "question": "Find the next number in the series: 4, 7, 15, 32, 62, ?",
     "options": [
-      "South-West",
-      "South-East",
-      "North-East",
-      "East"
+      "113",
+      "109",
+      "105",
+      "117"
     ],
-    "correctAnswer": "South-West",
-    "explanation": "North-West→North-East; opposite is South-West.",
-    "category": "Direction",
+    "correctAnswer": "109",
+    "explanation": "First differences are 3, 8, 17, 30 and second differences increase by +4 (5, 9, 13 → 17). Next first difference is 30 + 17 = 47, giving 62 + 47 = 109.",
+    "category": "Number Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "A vehicle covers equal distances at 40 km/h and 60 km/h. What is its average speed?",
+    "id": "OIR-HARD-NS-004",
+    "question": "Find the next number in the series: 1, 2, 6, 15, 31, 56, ?",
     "options": [
-      "50 km/h",
-      "52 km/h",
-      "45 km/h",
-      "48 km/h"
+      "81",
+      "96",
+      "92",
+      "88"
     ],
-    "correctAnswer": "48 km/h",
-    "explanation": "For equal distances, average speed = 2ab/(a+b)=48 km/h.",
-    "category": "Time-Speed-Distance",
+    "correctAnswer": "92",
+    "explanation": "Differences are consecutive perfect squares: +1 (1²), +4 (2²), +9 (3²), +16 (4²), +25 (5²), so next is +36 (6²): 56 + 36 = 92.",
+    "category": "Number Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "If 3x + 7 = 31, what is x?",
+    "id": "OIR-HARD-NS-005",
+    "question": "Find the missing term replacing the question mark: 0, 6, 24, ?, 120, 210",
     "options": [
-      "7",
-      "9",
-      "8",
-      "6"
+      "60",
+      "64",
+      "48",
+      "56"
     ],
-    "correctAnswer": "8",
-    "explanation": "3x=24, so x=8.",
-    "category": "Algebra",
+    "correctAnswer": "60",
+    "explanation": "Each term follows n³ − n for n = 1, 2, 3, 4, 5, 6: 0, 6, 24, 60, 120, 210. For n = 4: 64 − 4 = 60.",
+    "category": "Number Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
   },
   {
-    "question": "A number is increased by 20% and becomes 144. What was the original number?",
+    "id": "OIR-HARD-NS-006",
+    "question": "Find the next number in the series: 2, 3, 6, 10, 17, 28, ?",
     "options": [
+      "45",
+      "49",
+      "44",
+      "46"
+    ],
+    "correctAnswer": "46",
+    "explanation": "Each term equals the sum of the two preceding terms plus 1: 17 + 28 + 1 = 46.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-NS-007",
+    "question": "Identify the single wrong term that breaks the pattern: 5, 11, 23, 46, 95, 191",
+    "options": [
+      "95",
+      "46",
+      "191",
+      "23"
+    ],
+    "correctAnswer": "46",
+    "explanation": "Every term follows (previous × 2) + 1: 5×2+1=11, 11×2+1=23, 23×2+1=47 (not 46), 47×2+1=95, 95×2+1=191.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AS-001",
+    "question": "Find the next term in the letter series: B3E, D6I, G10N, K15T, ?",
+    "options": [
+      "O20Z",
+      "P21A",
+      "Q21B",
+      "P20A"
+    ],
+    "correctAnswer": "P21A",
+    "explanation": "First letter jumps +2, +3, +4, +5 (K+5=P); middle number adds +3, +4, +5, +6 (15+6=21); last letter jumps +4, +5, +6, +7 wrapping past Z (T+7=A).",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-002",
+    "question": "Find the next term in the letter series: A, C, F, J, O, U, ?",
+    "options": [
+      "Z",
+      "A",
+      "B",
+      "C"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Differences are +2, +3, +4, +5, +6, +7 wrapping modulo 26: U (21) + 7 = 28 ≡ 2 = B.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-003",
+    "question": "Find the next term in the letter series: ZA, YC, XF, WJ, VO, ?",
+    "options": [
+      "UT",
+      "UV",
+      "TU",
+      "UU"
+    ],
+    "correctAnswer": "UU",
+    "explanation": "First letter moves −1 each step (Z, Y, X, W, V → U); second letter increases by +2, +3, +4, +5, +6 (O+6=U).",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-004",
+    "question": "Find the next term in the letter series: K, N, L, O, M, P, N, ?",
+    "options": [
+      "R",
+      "S",
+      "Q",
+      "O"
+    ],
+    "correctAnswer": "Q",
+    "explanation": "Rule alternates +3 and −2: K(+3)N(−2)L(+3)O(−2)M(+3)P(−2)N, so next is N + 3 = Q.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-005",
+    "question": "Find the next term in the letter series: P16, M13, J10, G7, ?",
+    "options": [
+      "D5",
+      "D4",
+      "C3",
+      "E5"
+    ],
+    "correctAnswer": "D4",
+    "explanation": "Each letter equals its own alphabetical position while stepping back −3: P(16), M(13), J(10), G(7) → D(4).",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-006",
+    "question": "Find the next term in the letter series: CAT, DBV, ECY, FDC, ?",
+    "options": [
+      "GEG",
+      "HEH",
+      "GFH",
+      "GEH"
+    ],
+    "correctAnswer": "GEH",
+    "explanation": "First letter shifts +1 (C→G), second shifts +1 (A→E), third shifts +2, +3, +4, +5 (T+2=V, V+3=Y, Y+4=C, C+5=H).",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-007",
+    "question": "Find the missing letters in order to complete the repeating pattern: a _ c b a b _ b a _ c _",
+    "options": [
+      "b, c, b, b",
+      "c, b, b, a",
+      "b, a, c, b",
+      "b, c, a, b"
+    ],
+    "correctAnswer": "b, c, b, b",
+    "explanation": "Splitting into blocks of 4 gives \"abcb | abcb | abcb\", repeating \"abcb\". Filling the four blanks in order yields b, c, b, b.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AN-001",
+    "question": "4 : 60 :: 5 : ?",
+    "options": [
+      "100",
+      "125",
       "130",
-      "120",
-      "115",
-      "125"
+      "120"
     ],
     "correctAnswer": "120",
-    "explanation": "120×1.20=144.",
-    "category": "Percentage",
+    "explanation": "Rule is n : n³ − n. Since 4³ − 4 = 60, for 5 we get 5³ − 5 = 120.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "₹5,000 earns 8% simple interest per year. Interest for 3 years?",
+    "id": "OIR-HARD-AN-002",
+    "question": "Paleontology : Fossils :: Numismatics : ?",
     "options": [
-      "₹1,200",
-      "₹1,000",
-      "₹1,100",
-      "₹1,300"
+      "Languages",
+      "Coins",
+      "Stamps",
+      "Rocks"
     ],
-    "correctAnswer": "₹1,200",
-    "explanation": "SI=5000×8×3/100=₹1,200.",
-    "category": "Simple Interest",
+    "correctAnswer": "Coins",
+    "explanation": "Paleontology studies fossils; numismatics studies coins and currency.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A can finish a job in 12 days and B in 18 days. How long together?",
+    "id": "OIR-HARD-AN-003",
+    "question": "7 : 56 :: 11 : ?",
     "options": [
-      "6 days",
-      "8 days",
-      "9 days",
-      "7.2 days"
-    ],
-    "correctAnswer": "7.2 days",
-    "explanation": "Combined rate=1/12+1/18=5/36; time=7.2 days.",
-    "category": "Work and Time",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Boys:girls=3:2. If there are 40 students, how many boys?",
-    "options": [
-      "22",
-      "26",
-      "24",
-      "20"
-    ],
-    "correctAnswer": "24",
-    "explanation": "There are 5 parts; each is 8; boys=24.",
-    "category": "Ratio",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A price after a 25% discount is ₹900. Marked price?",
-    "options": [
-      "₹1,250",
-      "₹1,200",
-      "₹1,100",
-      "₹1,150"
-    ],
-    "correctAnswer": "₹1,200",
-    "explanation": "₹900 is 75% of the marked price; 900/0.75=₹1,200.",
-    "category": "Percentage",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A train 180 m long passes a pole in 12 s. Speed?",
-    "options": [
-      "15 m/s",
-      "12 m/s",
-      "18 m/s",
-      "20 m/s"
-    ],
-    "correctAnswer": "15 m/s",
-    "explanation": "180/12=15 m/s.",
-    "category": "Time-Speed-Distance",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A number leaves remainder 3 when divided by 7. Which could be it?",
-    "options": [
-      "28",
-      "30",
-      "35",
-      "31"
-    ],
-    "correctAnswer": "31",
-    "explanation": "31=7×4+3.",
-    "category": "Number System",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Average of 8 numbers is 24. Removing 31, average of remaining 7?",
-    "options": [
-      "24",
-      "25",
-      "23",
-      "22"
-    ],
-    "correctAnswer": "23",
-    "explanation": "Total=192; remaining=161; 161/7=23.",
-    "category": "Average",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "If x:y=4:7 and y:z=14:15, what is x:z?",
-    "options": [
-      "14:15",
-      "8:15",
-      "4:15",
-      "8:21"
-    ],
-    "correctAnswer": "8:15",
-    "explanation": "Scale 4:7 to 8:14, then compare with 14:15.",
-    "category": "Ratio",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A clock gains 5 minutes every hour. Gain in 8 hours?",
-    "options": [
-      "40 minutes",
-      "35 minutes",
-      "45 minutes",
-      "48 minutes"
-    ],
-    "correctAnswer": "40 minutes",
-    "explanation": "5×8=40 minutes.",
-    "category": "Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "At 3:30, what is the smaller angle between clock hands?",
-    "options": [
-      "60°",
-      "90°",
-      "105°",
-      "75°"
-    ],
-    "correctAnswer": "75°",
-    "explanation": "Minute hand is at 180° and hour hand at 105°; difference=75°.",
-    "category": "Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the next number: 2, 6, 12, 20, 30, 42, ?",
-    "options": [
-      "57",
-      "58",
-      "56",
-      "55"
-    ],
-    "correctAnswer": "56",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the next number: 1, 4, 13, 40, 121, ?",
-    "options": [
-      "366",
-      "364",
-      "363",
-      "365"
-    ],
-    "correctAnswer": "364",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the next number: 2, 3, 5, 9, 17, 33, ?",
-    "options": [
-      "65",
-      "64",
-      "66",
-      "67"
-    ],
-    "correctAnswer": "65",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the next number: 5, 9, 17, 33, 65, ?",
-    "options": [
-      "128",
-      "130",
-      "131",
-      "129"
-    ],
-    "correctAnswer": "129",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Find the next number: 3, 12, 27, 48, 75, ?",
-    "options": [
-      "109",
       "110",
-      "108",
-      "107"
+      "143",
+      "132",
+      "121"
     ],
-    "correctAnswer": "108",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "132",
+    "explanation": "Rule is n : n(n + 1). Here 7 × 8 = 56, so 11 × 12 = 132.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 1, 8, 27, 64, 125, ?",
+    "id": "OIR-HARD-AN-004",
+    "question": "MARS : PDVU :: PLAN : ?",
     "options": [
-      "218",
-      "216",
-      "215",
-      "217"
+      "SNCQ",
+      "SODQ",
+      "TOEQ",
+      "RODP"
     ],
-    "correctAnswer": "216",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "SODQ",
+    "explanation": "Each letter shifts +3 forward: M+3=P, A+3=D, R+3=U, S+3=V. Applying +3 to PLAN yields S, O, D, Q.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 144, 121, 100, 81, 64, ?",
+    "id": "OIR-HARD-AN-005",
+    "question": "23 : 29 :: 31 : ?",
     "options": [
-      "49",
-      "48",
-      "50",
-      "51"
+      "39",
+      "35",
+      "33",
+      "37"
     ],
-    "correctAnswer": "49",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "37",
+    "explanation": "Each pair consists of consecutive prime numbers: the prime after 23 is 29, so the prime after 31 is 37.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 7, 10, 16, 28, 52, ?",
+    "id": "OIR-HARD-AN-006",
+    "question": "Ephemeral : Permanent :: Cacophony : ?",
     "options": [
-      "99",
-      "101",
-      "102",
-      "100"
+      "Noise",
+      "Harmony",
+      "Silence",
+      "Echo"
     ],
-    "correctAnswer": "100",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "Harmony",
+    "explanation": "Antonym relationship: ephemeral is the opposite of permanent; cacophony (harsh noise) is the opposite of harmony.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 2, 10, 30, 68, 130, ?",
+    "id": "OIR-HARD-AN-007",
+    "question": "12 : 140 :: 15 : ?",
     "options": [
-      "223",
-      "224",
-      "222",
-      "221"
+      "225",
+      "221",
+      "220",
+      "229"
     ],
-    "correctAnswer": "222",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "221",
+    "explanation": "Rule is n : n² − 4. Since 12² − 4 = 140, for 15 we get 15² − 4 = 225 − 4 = 221.",
+    "category": "Analogy",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 11, 24, 50, 102, 206, ?",
+    "id": "OIR-HARD-OD-001",
+    "question": "Identify the odd number out using divisibility logic:",
     "options": [
-      "416",
-      "414",
-      "413",
-      "415"
+      "132",
+      "165",
+      "156",
+      "187"
     ],
-    "correctAnswer": "414",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "156",
+    "explanation": "132 (11×12), 165 (11×15), and 187 (11×17) are divisible by 11, while 156 leaves remainder 2 when divided by 11.",
+    "category": "Classification / Odd One Out",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 4, 10, 22, 46, 94, ?",
+    "id": "OIR-HARD-OD-002",
+    "question": "Choose the odd number-pair based on n³ − n:",
     "options": [
-      "190",
-      "189",
-      "191",
-      "192"
+      "4 - 60",
+      "6 - 216",
+      "3 - 24",
+      "5 - 120"
     ],
-    "correctAnswer": "190",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "6 - 216",
+    "explanation": "3³−3 = 24, 4³−4 = 60, and 5³−5 = 120, whereas 6³−6 = 210 (not 216).",
+    "category": "Classification / Odd One Out",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Find the next number: 3, 11, 35, 107, ?",
+    "id": "OIR-HARD-OD-003",
+    "question": "Find the odd letter group (check step pattern):",
     "options": [
-      "322",
-      "324",
-      "325",
-      "323"
+      "ACE",
+      "BDG",
+      "IKM",
+      "OQS"
     ],
-    "correctAnswer": "323",
-    "explanation": "The sequence follows a consistent numerical rule.",
-    "category": "Series",
+    "correctAnswer": "BDG",
+    "explanation": "ACE (+2,+2), IKM (+2,+2), and OQS (+2,+2) all step by +2,+2; BDG steps by +2,+3.",
+    "category": "Classification / Odd One Out",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'MASTER' coded?",
+    "id": "OIR-HARD-OD-004",
+    "question": "Select the odd pair of words out:",
     "options": [
-      "KYQRCA",
-      "KYQRCZ",
-      "KYQRCP",
-      "PCRQYK"
+      "Altimeter - Altitude",
+      "Hygrometer - Humidity",
+      "Thermometer - Humidity",
+      "Seismograph - Earthquake"
     ],
-    "correctAnswer": "KYQRCP",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "Thermometer - Humidity",
+    "explanation": "Hygrometer measures humidity, seismograph measures earthquakes, and altimeter measures altitude; a thermometer measures temperature, not humidity.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-OD-005",
+    "question": "Which of these 3-digit numbers breaks the digit rule?",
+    "options": [
+      "358",
+      "246",
+      "348",
+      "426"
+    ],
+    "correctAnswer": "348",
+    "explanation": "In 246 (2+4=6), 358 (3+5=8), and 426 (4+2=6), the sum of the first two digits equals the third digit. In 348, 3+4=7 ≠ 8.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-OD-006",
+    "question": "Identify the odd number among these four values:",
+    "options": [
+      "125",
+      "169",
+      "512",
+      "216"
+    ],
+    "correctAnswer": "169",
+    "explanation": "125 (5³), 216 (6³), and 512 (8³) are perfect cubes; 169 (13²) is a square of a prime, not a cube.",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-OD-007",
+    "question": "Choose the odd letter triad where the 3rd letter's position is NOT the sum of the first two (A=1..Z=26):",
+    "options": [
+      "CEH",
+      "BDF",
+      "DFK",
+      "EGL"
+    ],
+    "correctAnswer": "DFK",
+    "explanation": "B(2)+D(4)=6(F), C(3)+E(5)=8(H), and E(5)+G(7)=12(L). In DFK, D(4)+F(6)=10(J), not 11(K).",
+    "category": "Classification / Odd One Out",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-CD-001",
+    "question": "In a code language, BRIDGE is written as CQKBJB. How is SIGNAL written?",
+    "options": [
+      "RJEPXO",
+      "TKJRFR",
+      "THILDI",
+      "THILCJ"
+    ],
+    "correctAnswer": "THILDI",
+    "explanation": "Pattern applies shifts +1, −1, +2, −2, +3, −3: S(+1)→T, I(-1)→H, G(+2)→I, N(-2)→L, A(+3)→D, L(-3)→I.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'SILVER' coded?",
+    "id": "OIR-HARD-CD-002",
+    "question": "If VECTOR is coded as FWUDSP (swap adjacent pairs, then shift every letter +1), how is MATRIX coded?",
     "options": [
-      "QGJTCZ",
-      "QGJTCP",
-      "PCTJGQ",
-      "QGJTCA"
+      "NBUSJY",
+      "YJSUBN",
+      "BNSUYJ",
+      "COVKTZ"
     ],
-    "correctAnswer": "QGJTCP",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "BNSUYJ",
+    "explanation": "Swap pairs in MATRIX → AMTIRX, then shift every letter +1 → BNSUYJ.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'FOREST' coded?",
+    "id": "OIR-HARD-CD-003",
+    "question": "If TANK = 92 and SHIP = 104, what is the code for FLAG?",
     "options": [
-      "DMPCQR",
-      "RQCPMD",
-      "DMPCQA",
-      "DMPCQZ"
+      "46",
+      "56",
+      "52",
+      "26"
     ],
-    "correctAnswer": "DMPCQR",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "52",
+    "explanation": "Rule: double the sum of alphabetical positions (A=1..Z=26). FLAG = (6+12+1+7) × 2 = 26 × 2 = 52.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'PLANET' coded?",
+    "id": "OIR-HARD-CD-004",
+    "question": "If vowels shift +2 and consonants shift −1 so SQUAD is coded as RPWCC, how is MAJOR coded?",
     "options": [
-      "RCLYJN",
-      "NJYLCA",
-      "NJYLCZ",
-      "NJYLCR"
+      "LCIQP",
+      "OCLQT",
+      "LCIQQ",
+      "LZINQ"
     ],
-    "correctAnswer": "NJYLCR",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "LCIQQ",
+    "explanation": "M(−1)→L, A(+2)→C, J(−1)→I, O(+2)→Q, R(−1)→Q, yielding LCIQQ.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'TARGET' coded?",
+    "id": "OIR-HARD-CD-005",
+    "question": "In a code: 'alpha bravo charlie' = '7 3 9'; 'bravo delta echo' = '3 5 8'; 'alpha echo foxtrot' = '7 8 4'. What is the code for 'delta foxtrot'?",
     "options": [
-      "RYPECA",
-      "RYPECZ",
-      "RYPECR",
-      "RCEPYR"
+      "5 8",
+      "7 5",
+      "5 4",
+      "3 4"
     ],
-    "correctAnswer": "RYPECR",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "5 4",
+    "explanation": "Comparing 1 & 2 gives bravo=3. Comparing 1 & 3 gives alpha=7. Comparing 2 & 3 gives echo=8. Thus delta=5 (left in 2) and foxtrot=4 (left in 3), so '5 4'.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'CIRCLE' coded?",
+    "id": "OIR-HARD-CD-006",
+    "question": "If DIVE is coded as 4-9-22-5 and SOUL is coded as 19-15-21-12, what is the code for HELM?",
     "options": [
-      "AGPAJZ",
-      "AGPAJC",
-      "CJAPGA",
-      "AGPAJA"
+      "7-5-12-13",
+      "8-5-12-13",
+      "8-5-13-12",
+      "8-6-12-13"
     ],
-    "correctAnswer": "AGPAJC",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "8-5-12-13",
+    "explanation": "Each letter is replaced directly by its A=1..Z=26 position: H=8, E=5, L=12, M=13, giving 8-5-12-13.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'GARDEN' coded?",
+    "id": "OIR-HARD-CD-007",
+    "question": "A cipher reverses a word and then applies alternating shifts (+1, −1, +1, −1, +1). If CORPS becomes TOSND, what does CADET become?",
     "options": [
-      "EYPBCL",
-      "LCBPYE",
-      "EYPBCA",
-      "EYPBCZ"
+      "SFCBB",
+      "UFEBD",
+      "UDEZD",
+      "DZEDU"
     ],
-    "correctAnswer": "EYPBCL",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
+    "correctAnswer": "UDEZD",
+    "explanation": "Reverse CADET → TEDAC, then apply +1, −1, +1, −1, +1: T→U, E→D, D→E, A→Z, C→D, giving UDEZD.",
     "category": "Coding-Decoding",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'BRIDGE' coded?",
+    "id": "OIR-HARD-BR-001",
+    "question": "Given: A + B means A is the wife of B; A − B means A is the brother of B; A × B means A is the son of B. In P − Q × R + S, how is S related to P?",
     "options": [
-      "CEBGPZ",
-      "ZPGBEA",
-      "ZPGBEZ",
-      "ZPGBEC"
+      "Father",
+      "Brother-in-law",
+      "Grandfather",
+      "Uncle"
     ],
-    "correctAnswer": "ZPGBEC",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
-    "category": "Coding-Decoding",
+    "correctAnswer": "Father",
+    "explanation": "P is Q's brother, Q is R's son, and R is S's wife. Thus R is the mother and S is the father of both Q and P.",
+    "category": "Blood Relations",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'MARKET' coded?",
+    "id": "OIR-HARD-BR-002",
+    "question": "In a family of six (A, B, C, D, E, F): A and B are a married couple, A being male. D is the only son of C, who is the brother of A. E is the sister of D. B is the daughter-in-law of F, whose husband has died. How is E related to C?",
     "options": [
-      "KYPICA",
-      "KYPICZ",
-      "KYPICR",
-      "RCIPYK"
+      "Daughter",
+      "Mother",
+      "Niece",
+      "Sister"
     ],
-    "correctAnswer": "KYPICR",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
-    "category": "Coding-Decoding",
+    "correctAnswer": "Daughter",
+    "explanation": "C is the father of his only son D, and E is D's sister, so E is C's daughter.",
+    "category": "Blood Relations",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'OBJECT' coded?",
+    "id": "OIR-HARD-BR-003",
+    "question": "Using the same family (A, B married, A male; C is A's brother; D is C's son; E is D's sister; B is daughter-in-law of F, a widow), how is F related to A?",
     "options": [
-      "MZHCAZ",
-      "MZHCAR",
-      "RACHZM",
-      "MZHCAA"
+      "Grandmother",
+      "Aunt",
+      "Sister",
+      "Mother"
     ],
-    "correctAnswer": "MZHCAR",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
-    "category": "Coding-Decoding",
+    "correctAnswer": "Mother",
+    "explanation": "B is A's wife and F's daughter-in-law, and F is female (her husband has died); therefore F is A's mother.",
+    "category": "Blood Relations",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'SOLDIER' coded?",
+    "id": "OIR-HARD-BR-004",
+    "question": "If P @ Q means P is the sister of Q, P # Q means P is the mother of Q, and P $ Q means P is the father of Q, which expression confirms A is the maternal grandmother of C?",
     "options": [
-      "QMJBGCP",
-      "PCGBJMQ",
-      "QMJBGCA",
-      "QMJBGCZ"
+      "A $ B # C",
+      "A # B # C",
+      "A # B $ C",
+      "A @ B # C"
     ],
-    "correctAnswer": "QMJBGCP",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
-    "category": "Coding-Decoding",
+    "correctAnswer": "A # B # C",
+    "explanation": "A # B # C means A is B's mother and B is C's mother, so A is C's maternal grandmother. (A # B $ C gives paternal grandmother.)",
+    "category": "Blood Relations",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Every letter is shifted 2 places backward. How is 'NUMBER' coded?",
+    "id": "OIR-HARD-BR-005",
+    "question": "Pointing to a lady, Rahul says, 'Her husband is the only son-in-law of my maternal grandfather's only daughter.' If Rahul's mother has no sisters, how is the lady related to Rahul?",
     "options": [
-      "PCZKSL",
-      "LSKZCA",
-      "LSKZCZ",
-      "LSKZCP"
+      "Sister",
+      "Mother",
+      "Wife",
+      "Niece"
     ],
-    "correctAnswer": "LSKZCP",
-    "explanation": "Shift each letter two places backward, wrapping after A.",
-    "category": "Coding-Decoding",
+    "correctAnswer": "Sister",
+    "explanation": "Rahul's maternal grandfather's only daughter is Rahul's mother. The only son-in-law of Rahul's mother is the husband of Rahul's sister, so the lady is Rahul's sister.",
+    "category": "Blood Relations",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Facing East, turn 135° clockwise. Direction?",
+    "id": "OIR-HARD-BR-006",
+    "question": "Dev is the son of Ira. Ira is the daughter of Kabir. Kabir is married to Lata. Lata is the sister of Manish. How is Manish related to Dev?",
     "options": [
+      "Grandfather",
+      "Father",
+      "Maternal Uncle",
+      "Maternal Great-Uncle"
+    ],
+    "correctAnswer": "Maternal Great-Uncle",
+    "explanation": "Lata is Dev's maternal grandmother (Ira's mother), and Manish is Lata's brother, so Manish is Dev's maternal great-uncle.",
+    "category": "Blood Relations",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-BR-007",
+    "question": "Looking at a photo, Anuj says, 'This man's only sister is the mother of my wife's only brother.' How is the man in the photo related to Anuj's wife?",
+    "options": [
+      "Brother",
+      "Father-in-law",
+      "Cousin",
+      "Maternal Uncle"
+    ],
+    "correctAnswer": "Maternal Uncle",
+    "explanation": "Anuj's wife's only brother has the same mother as Anuj's wife. The man's only sister is Anuj's wife's mother, so the man is Anuj's wife's maternal uncle.",
+    "category": "Blood Relations",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-DD-001",
+    "question": "A scout starts facing North-West, turns 135° clockwise, then 90° counter-clockwise, then 180° clockwise. Which direction does the scout face?",
+    "options": [
+      "South",
       "South-West",
-      "North-West",
-      "South-East",
-      "North-East"
-    ],
-    "correctAnswer": "South-East",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Facing South-West, turn 90° clockwise. Direction?",
-    "options": [
-      "South",
-      "North-West",
-      "South-East",
-      "North-East"
-    ],
-    "correctAnswer": "North-West",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Facing North-East, turn 225° clockwise. Direction?",
-    "options": [
-      "West",
       "East",
-      "South",
-      "North"
+      "South-East"
     ],
-    "correctAnswer": "West",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
+    "correctAnswer": "South",
+    "explanation": "Take North = 0° clockwise. North-West = 315°. Net turn = +135° − 90° + 180° = +225°. (315 + 225) mod 360 = 180° = South.",
+    "category": "Direction and Distance",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "Walk 10 m North, 10 m East, 10 m South, then 5 m West. Position from start?",
+    "id": "OIR-HARD-DD-002",
+    "question": "A drone flies 20 m North, 15 m East, 5 m South, and 7 m West. What is its straight-line distance from launch?",
     "options": [
-      "5 m West",
-      "10 m North",
-      "10 m South",
-      "5 m East"
-    ],
-    "correctAnswer": "5 m East",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Walk 8 m West and 6 m North. Straight-line distance from start?",
-    "options": [
-      "14 m",
-      "8 m",
-      "10 m",
-      "12 m"
-    ],
-    "correctAnswer": "10 m",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "At 6:00, what is the smaller angle between the clock hands?",
-    "options": [
-      "150°",
-      "180°",
-      "90°",
-      "120°"
-    ],
-    "correctAnswer": "180°",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "At 5:00, what is the smaller angle between the clock hands?",
-    "options": [
-      "150°",
-      "120°",
-      "135°",
-      "180°"
-    ],
-    "correctAnswer": "150°",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A clock gains 2 minutes every hour. Gain in 24 hours?",
-    "options": [
-      "24 minutes",
-      "46 minutes",
-      "52 minutes",
-      "48 minutes"
-    ],
-    "correctAnswer": "48 minutes",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "If North is called East, East is called South, South is called West, and West is called North, what is the coded name for actual North?",
-    "options": [
-      "South",
-      "West",
-      "East",
-      "North"
-    ],
-    "correctAnswer": "East",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A person walks 12 m East and 5 m North. What is the straight-line distance from the start?",
-    "options": [
-      "12 m",
-      "13 m",
+      "22 m",
+      "18 m",
       "15 m",
       "17 m"
     ],
-    "correctAnswer": "13 m",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Direction/Clock",
+    "correctAnswer": "17 m",
+    "explanation": "Net North = 20 − 5 = 15 m; Net East = 15 − 7 = 8 m. Distance = √(15² + 8²) = √(225 + 64) = √289 = 17 m.",
+    "category": "Direction and Distance",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "In a class of 60, Ravi is 18th from the top. Rank from bottom?",
+    "id": "OIR-HARD-DD-003",
+    "question": "If South-East is called North, North-East is called West, and so on with the same rotation, what will West be called?",
     "options": [
-      "43rd",
-      "42nd",
-      "44th",
-      "41st"
+      "South-East",
+      "North-West",
+      "North-East",
+      "South-West"
     ],
-    "correctAnswer": "43rd",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "South-East",
+    "explanation": "True SE (135°) becomes N (0°), a shift of −135° (or +225°). Applying −135° to true West (270°) yields 135° = South-East.",
+    "category": "Direction and Distance",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A is 17th from left and 24th from right. How many people are in the row?",
+    "id": "OIR-HARD-DD-004",
+    "question": "A town B is 12 km South of A. Town C is 16 km East of B. Town D is 12 km North of C. Town E is 4 km West of D. How far and in which direction is E from A?",
     "options": [
-      "39",
-      "41",
-      "42",
-      "40"
+      "20 km East",
+      "16 km East",
+      "12 km East",
+      "12 km West"
     ],
-    "correctAnswer": "40",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "12 km East",
+    "explanation": "Coordinates with A=(0,0): B=(0,−12), C=(16,−12), D=(16,0), E=(12,0). So E is 12 km due East of A.",
+    "category": "Direction and Distance",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "In a row of 50, P is 11th from left and Q is 17th from right. P is left of Q. How many between them?",
+    "id": "OIR-HARD-DD-005",
+    "question": "A watch reads 4:30. If the minute hand points East, in which direction does the hour hand point?",
     "options": [
-      "23",
-      "24",
-      "22",
-      "21"
+      "North-West",
+      "North-East",
+      "East",
+      "South-East"
     ],
-    "correctAnswer": "22",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "North-East",
+    "explanation": "Normally at 4:30, minute hand is at 180° (South) and hour hand is at 135° (SE), which is 45° counter-clockwise from minute hand. If minute hand points East (90°), hour hand is 45° CCW = 45° = North-East.",
+    "category": "Direction and Distance",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A is taller than B, B taller than C, and D taller than A. Who is shortest?",
+    "id": "OIR-HARD-DD-006",
+    "question": "Starting at point P, a courier walks 16 m East, 12 m North, 8 m East, and 5 m South to reach Q. What is the shortest distance PQ?",
     "options": [
-      "D",
+      "24 m",
+      "23 m",
+      "25 m",
+      "27 m"
+    ],
+    "correctAnswer": "25 m",
+    "explanation": "Total East = 16 + 8 = 24 m; Net North = 12 − 5 = 7 m. Using the 7-24-25 Pythagorean triple: √(24² + 7²) = √625 = 25 m.",
+    "category": "Direction and Distance",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-DD-007",
+    "question": "On a horizontal table, a compass is rotated 45° clockwise due to an iron bolt, so its needle actually points to true North-East when reading North. If you follow its reading of 'West', which true direction do you walk?",
+    "options": [
+      "North-West",
+      "North-East",
+      "South-East",
+      "South-West"
+    ],
+    "correctAnswer": "North-West",
+    "explanation": "Every reading is shifted +45° clockwise relative to true direction. True direction for reading 'West' (270°) is 270° + 45° = 315° = North-West.",
+    "category": "Direction and Distance",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-001",
+    "question": "In a row of 36 students, X is 25th from the left and Y is 20th from the right. How many students sit strictly between X and Y?",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "correctAnswer": "7",
+    "explanation": "Overlapping case! Y from left = 36 − 20 + 1 = 17. Students strictly between 17 and 25 = 25 − 17 − 1 = 7.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-002",
+    "question": "In a row of cadets, Ajay is 15th from the left and Vijay is 19th from the right. When they interchange positions, Ajay becomes 28th from the left. What is Vijay's new position from the right?",
+    "options": [
+      "30th",
+      "33rd",
+      "31st",
+      "32nd"
+    ],
+    "correctAnswer": "32nd",
+    "explanation": "Total = 28 + 19 − 1 = 46. Vijay moves to Ajay's old seat (15th from left), so from right = 46 − 15 + 1 = 32nd.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-003",
+    "question": "Five books (History, Physics, Maths, Biology, English) are stacked top to bottom. Physics is directly above Maths. Biology is directly below English. History is somewhere above English but below Maths. Which book is in the middle?",
+    "options": [
+      "History",
+      "Maths",
+      "Physics",
+      "English"
+    ],
+    "correctAnswer": "History",
+    "explanation": "Unique vertical order top→bottom: Physics, Maths, History, English, Biology. The 3rd (middle) book is History.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-004",
+    "question": "Six runners A, B, C, D, E, F finish a race with no ties. B finishes before A and C; D finishes immediately after C; F finishes last; E finishes before B. Who finishes second?",
+    "options": [
       "C",
       "A",
-      "B"
+      "B",
+      "E"
     ],
-    "correctAnswer": "C",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "B",
+    "explanation": "Order constraints: E before B; B before A and C; C-D pair before F (last). Hence E is 1st and B is 2nd.",
+    "category": "Ranking and Ordering",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "P scores more than Q but less than R. S scores less than Q. Who scores highest?",
+    "id": "OIR-HARD-RO-005",
+    "question": "In a merit list, only 29 candidates rank below Ravi, and 14 candidates rank above Sneha. If 3 candidates rank strictly between Ravi and Sneha (with Sneha above Ravi), what is the minimum possible total number of candidates?",
     "options": [
-      "R",
-      "P",
-      "Q",
-      "S"
+      "48",
+      "46",
+      "49",
+      "47"
     ],
-    "correctAnswer": "R",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "48",
+    "explanation": "Sneha is 15th from top, 3 between (16, 17, 18), Ravi is 19th from top with 29 below him. Total = 19 + 29 = 48.",
+    "category": "Ranking and Ordering",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "K finishes before L but after M. N finishes after L. Who must finish before K?",
+    "id": "OIR-HARD-RO-006",
+    "question": "Among 45 students, A ranks 18th from top. B ranks 7 places below A. What is B's rank from the bottom?",
     "options": [
-      "L",
-      "N",
-      "K",
-      "M"
+      "22nd",
+      "20th",
+      "21st",
+      "19th"
     ],
-    "correctAnswer": "M",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "21st",
+    "explanation": "B's rank from top = 18 + 7 = 25th. Rank from bottom = 45 − 25 + 1 = 21st.",
+    "category": "Ranking and Ordering",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)"
   },
   {
-    "question": "A is 4 years older than B; B is 6 years older than C. If C=10, A=?",
+    "id": "OIR-HARD-RO-007",
+    "question": "In a row of 40 people facing North, P is 15th from the left. Q is 8th to the right of P. What is Q's position from the right end?",
     "options": [
-      "16",
-      "22",
+      "17th",
+      "23rd",
+      "18th",
+      "19th"
+    ],
+    "correctAnswer": "18th",
+    "explanation": "Q's position from left = 15 + 8 = 23rd. Position from right = 40 − 23 + 1 = 18th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-001",
+    "question": "Statements: No metal is a gas. All irons are metals. Some gases are poisonous. Which conclusion definitely follows?",
+    "options": [
+      "No iron is poisonous",
+      "All metals are poisonous",
+      "Some irons are gases",
+      "Some poisonous things are not iron"
+    ],
+    "correctAnswer": "Some poisonous things are not iron",
+    "explanation": "Since no iron is a gas, the poisonous substances that are gases cannot be iron; therefore some poisonous things are not iron.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-002",
+    "question": "Statement: 'Only if a candidate clears Stage-1 can they proceed to Stage-2.' Arjun reached Stage-2. What follows logically?",
+    "options": [
+      "Arjun cleared Stage-1",
+      "No one else passed Stage-1",
+      "Stage-2 is easier than Stage-1",
+      "Clearing Stage-1 guarantees reaching Stage-2"
+    ],
+    "correctAnswer": "Arjun cleared Stage-1",
+    "explanation": "'Only if A, then B' means B → A (A is necessary for B). Since B holds (Arjun reached Stage-2), A must hold (cleared Stage-1).",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-003",
+    "question": "Three switches outside a closed room control 3 incandescent bulbs inside. You can enter the room ONCE. How can you identify which switch controls which bulb?",
+    "options": [
+      "Turn all three on and enter",
+      "Impossible in one visit",
+      "Turn S1 on for minutes, switch it off, turn S2 on, then enter",
+      "Flip S1 and S2 quickly and listen"
+    ],
+    "correctAnswer": "Turn S1 on for minutes, switch it off, turn S2 on, then enter",
+    "explanation": "Inside the room: the lit bulb belongs to S2, the unlit warm bulb belongs to S1, and the unlit cold bulb belongs to S3.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-004",
+    "question": "Statements: Some poets are painters. Some painters are singers. Which of the following conclusions is DEFINITELY TRUE?",
+    "options": [
+      "No poet is a singer",
+      "None of the other three is guaranteed",
+      "All singers are painters",
+      "Some poets are singers"
+    ],
+    "correctAnswer": "None of the other three is guaranteed",
+    "explanation": "With two 'Some' statements sharing a middle term (painters), the circles for poets and singers may or may not overlap — no direct relation between them is forced.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-005",
+    "question": "Four cards have letters on one side and numbers on the other: A, K, 4, 7. Rule: 'If a card has a vowel on one side, it must have an even number on the other.' Which minimum cards must you flip to test the rule?",
+    "options": [
+      "All four cards",
+      "A and 4",
+      "K and 7",
+      "A and 7"
+    ],
+    "correctAnswer": "A and 7",
+    "explanation": "Flip A (vowel: verify even number on back) and 7 (odd: verify it does NOT have a vowel on back). K is a consonant and 4 is already even, so neither can violate the rule.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-006",
+    "question": "Three people speak: A says 'B lies'; B says 'C lies'; C says 'Both A and B lie'. Who is telling the truth?",
+    "options": [
+      "Only C",
+      "Both A and C",
+      "Only B",
+      "Only A"
+    ],
+    "correctAnswer": "Only B",
+    "explanation": "Test each case: if C tells the truth, then both A and B lie — but since B lies, C would have to lie (contradiction). If A tells the truth, B lies, so C tells the truth — contradicting C's claim that A lies. Only when B tells the truth do all statements hold consistently (C lies, so A lies about B lying).",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-LR-007",
+    "question": "Statements: All A are B. Some B are C. No C is D. Which conclusion MUST be true?",
+    "options": [
+      "No A is D",
+      "All B are A",
+      "Some A are C",
+      "Some B are not D"
+    ],
+    "correctAnswer": "Some B are not D",
+    "explanation": "The B's that are C cannot be D (since no C is D), guaranteeing 'Some B are not D'. Nothing forces A to overlap with C or stay disjoint from D.",
+    "category": "Logical Reasoning / Syllogisms",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-SR-001",
+    "question": "Spatial Puzzle H1: Which option shows the given figure rotated 135° clockwise in the plane (without flipping it over)?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Rotating the asymmetric figure 135° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure C. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-001.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 135 degrees clockwise with four options A to D."
+  },
+  {
+    "id": "OIR-HARD-SR-002",
+    "question": "Spatial Puzzle H2: Which option shows the given figure rotated 135° clockwise in the plane (without flipping it over)?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Rotating the asymmetric figure 135° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure B. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-002.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 135 degrees clockwise with four options A to D."
+  },
+  {
+    "id": "OIR-HARD-SR-003",
+    "question": "Spatial Puzzle H3: Which option shows the given figure rotated 225° clockwise in the plane (without flipping it over)?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Rotating the asymmetric figure 225° clockwise preserves its handedness (orientation) and moves the brass marker dot to match Figure B. Mirror-flipped distractors reverse the handedness and cannot be obtained by flat rotation.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-003.svg",
+    "diagramAlt": "Asymmetric shape to be rotated 225 degrees clockwise with four options A to D."
+  },
+  {
+    "id": "OIR-HARD-SR-004",
+    "question": "Spatial Block Count H4: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
+    "options": [
+      "19",
       "20",
+      "21",
       "18"
     ],
-    "correctAnswer": "20",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "19",
+    "explanation": "Summing the column heights from back to front (row 1: [4, 3, 2]; row 2: [3, 2, 1]; row 3: [2, 1, 1]) gives exactly 19 unit cubes.",
+    "category": "Spatial Reasoning",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-004.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
   },
   {
-    "question": "A+B=50 and A is 8 years older than B. B=?",
+    "id": "OIR-HARD-SR-005",
+    "question": "Spatial Block Count H5: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
     "options": [
-      "29",
       "21",
+      "19",
+      "18",
+      "20"
+    ],
+    "correctAnswer": "19",
+    "explanation": "Summing the column heights from back to front (row 1: [4, 4, 1]; row 2: [3, 2, 1]; row 3: [2, 2, 0]) gives exactly 19 unit cubes.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-005.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
+  },
+  {
+    "id": "OIR-HARD-SR-006",
+    "question": "Spatial Block Count H6: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
+    "options": [
+      "17",
       "20",
-      "22"
+      "18",
+      "19"
     ],
-    "correctAnswer": "21",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "18",
+    "explanation": "Summing the column heights from back to front (row 1: [5, 3, 1]; row 2: [3, 2, 1]; row 3: [1, 1, 1]) gives exactly 18 unit cubes.",
+    "category": "Spatial Reasoning",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-006.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
   },
   {
-    "question": "A row has 70 people. S is 28th from the left. Rank from right?",
+    "id": "OIR-HARD-SR-007",
+    "question": "Spatial Block Count H7: How many identical unit cubes make up the 3D solid stack shown below (counting hidden supporting cubes)?",
     "options": [
-      "43rd",
-      "42nd",
-      "44th",
-      "40th"
+      "19",
+      "22",
+      "21",
+      "20"
     ],
-    "correctAnswer": "43rd",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "20",
+    "explanation": "Summing the column heights from back to front (row 1: [4, 3, 3]; row 2: [2, 2, 2]; row 3: [2, 1, 1]) gives exactly 20 unit cubes.",
+    "category": "Spatial Reasoning",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-007.svg",
+    "diagramAlt": "Isometric stack of unit cubes arranged in rows for counting total blocks."
   },
   {
-    "question": "A row has 90 people. T is 34th from the left. Rank from right?",
+    "id": "OIR-HARD-CB-001",
+    "question": "Cube Folding H1: Which of the four cubes (A–D) can be validly formed by folding the given net?",
     "options": [
-      "56th",
-      "58th",
-      "55th",
-      "57th"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "57th",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Ranking/Ordering",
+    "correctAnswer": "Figure A",
+    "explanation": "Checking both opposite-face pairs and cyclic vertex orientation shows that only Figure A (1 on top, 2 front-left, 3 front-right) preserves the net's exact 3D orientation.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-001.svg",
+    "diagramAlt": "Unfolded net of six labelled squares with four candidate isometric cubes A through D."
   },
   {
-    "question": "All pilots are officers. No officer is careless. Which conclusion follows?",
+    "id": "OIR-HARD-CB-002",
+    "question": "Cube Puzzle H2: A 5×5×5 cube is painted as shown and cut into 125 equal unit cubes. How many small cubes have exactly 2 painted faces?",
     "options": [
-      "All careless people are pilots",
-      "Some officers are not pilots",
-      "No pilot is careless",
-      "Some pilots are careless"
+      "40",
+      "44",
+      "32",
+      "36"
     ],
-    "correctAnswer": "No pilot is careless",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
+    "correctAnswer": "36",
+    "explanation": "Cubes with 2 painted faces lie along the 12 edges excluding corners: 12 × (5 − 2) = 36.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-002.svg",
+    "diagramAlt": "Isometric illustration of a 5 by 5 by 5 painted cube divided into 125 smaller cubes."
   },
   {
-    "question": "Some engineers are athletes. All athletes are disciplined. Which conclusion follows?",
+    "id": "OIR-HARD-CB-003",
+    "question": "Cube Puzzle H3: A 5×5×5 cube is painted as shown and cut into 125 equal unit cubes. How many small cubes have NO painted faces (0 faces)?",
     "options": [
-      "All disciplined people are engineers",
-      "Some engineers are disciplined",
-      "All engineers are disciplined",
-      "No engineers are disciplined"
+      "23",
+      "27",
+      "31",
+      "35"
     ],
-    "correctAnswer": "Some engineers are disciplined",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
+    "correctAnswer": "27",
+    "explanation": "Unpainted cubes form the inner core: (5 − 2)³ = 27.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-003.svg",
+    "diagramAlt": "Isometric illustration of a 5 by 5 by 5 painted cube divided into 125 smaller cubes."
   },
   {
-    "question": "No poets are careless. Some writers are poets. Which follows?",
+    "id": "OIR-HARD-CB-004",
+    "question": "Cube Puzzle H4: A 4×4×4 cube is painted as shown and cut into 64 equal unit cubes. How many small cubes have Red and Blue painted faces ONLY (no Green)?",
     "options": [
-      "Some writers are not careless",
-      "All writers are careless",
-      "No writers are poets",
-      "Some poets are careless"
-    ],
-    "correctAnswer": "Some writers are not careless",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "All A are B. No B are C. Which must be true?",
-    "options": [
-      "Some A are C",
-      "All C are A",
-      "Some B are C",
-      "No A are C"
-    ],
-    "correctAnswer": "No A are C",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Every square is a rectangle and no rectangle is a circle. Which is true?",
-    "options": [
-      "All circles are squares",
-      "Every circle is a rectangle",
-      "No square is a circle",
-      "Some squares are circles"
-    ],
-    "correctAnswer": "No square is a circle",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A statement is true only if both P and Q are true. P is false. What follows?",
-    "options": [
-      "P must be true",
-      "The statement is false",
-      "The statement is true",
-      "Q must be false"
-    ],
-    "correctAnswer": "The statement is false",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "Today is Wednesday. What day was it 45 days ago?",
-    "options": [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Friday"
-    ],
-    "correctAnswer": "Sunday",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "4 machines make 400 units in 5 hours. At the same rate, 6 machines make how many in 5 hours?",
-    "options": [
-      "500",
-      "550",
-      "650",
-      "600"
-    ],
-    "correctAnswer": "600",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
-    "difficulty": "Hard",
-    "marks": 3
-  },
-  {
-    "question": "A box has red, blue and green balls. Minimum draws blind to guarantee two of one colour?",
-    "options": [
-      "5",
-      "6",
       "4",
-      "3"
+      "16",
+      "12",
+      "8"
     ],
-    "correctAnswer": "4",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
+    "correctAnswer": "8",
+    "explanation": "Red and Blue meet at 4 edges; excluding the 8 corners (which also touch Green), there are 4 × (4 − 2) = 8 cubes with Red and Blue only.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-004.svg",
+    "diagramAlt": "Isometric illustration of a 4 by 4 by 4 painted cube divided into 64 smaller cubes."
   },
   {
-    "question": "A bag has 3 red and 2 blue balls. Probability of drawing red?",
+    "id": "OIR-HARD-CB-005",
+    "question": "Cube Puzzle H5: A 4×4×4 cube is painted as shown and cut into 64 equal unit cubes. How many small cubes have only 1 painted face and that face is Red?",
     "options": [
-      "3/7",
-      "3/5",
-      "2/5",
-      "1/2"
+      "4",
+      "12",
+      "16",
+      "8"
     ],
-    "correctAnswer": "3/5",
-    "explanation": "Apply the stated information and the relevant reasoning rule.",
-    "category": "Logical Reasoning",
+    "correctAnswer": "8",
+    "explanation": "Only the interior of the 2 opposite Red faces gives Red-only cubes: 2 × (4 − 2)² = 8.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-005.svg",
+    "diagramAlt": "Isometric illustration of a 4 by 4 by 4 painted cube divided into 64 smaller cubes."
   },
   {
-    "question": "What is 24²?",
+    "id": "OIR-HARD-CB-006",
+    "question": "Cube Folding H6: Which of the four cubes (A–D) can be validly formed by folding the given net?",
     "options": [
-      "576",
-      "575",
-      "577",
-      "579"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "576",
-    "explanation": "24×24=576.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Checking both opposite-face pairs and cyclic vertex orientation shows that only Figure A (A on top, B front-left, C front-right) preserves the net's exact 3D orientation.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-006.svg",
+    "diagramAlt": "Unfolded net of six labelled squares with four candidate isometric cubes A through D."
   },
   {
-    "question": "What is 25²?",
+    "id": "OIR-HARD-CB-007",
+    "question": "Cube Puzzle H7: A 5×5×5 cube is painted as shown and cut into 125 equal unit cubes. How many small cubes have NO painted faces (0 faces)?",
     "options": [
-      "624",
-      "626",
-      "628",
-      "625"
+      "79",
+      "75",
+      "71",
+      "83"
     ],
-    "correctAnswer": "625",
-    "explanation": "25×25=625.",
-    "category": "Arithmetic",
+    "correctAnswer": "75",
+    "explanation": "All 3 middle layers are completely unpainted: (5 − 2) × 5² = 75.",
+    "category": "Cube and Dice",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-007.svg",
+    "diagramAlt": "Isometric illustration of a 5 by 5 by 5 painted cube divided into 125 smaller cubes."
   },
   {
-    "question": "What is 26²?",
+    "id": "OIR-HARD-FS-001",
+    "question": "Figure Series H1: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "677",
-      "679",
-      "676",
-      "675"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "676",
-    "explanation": "26×26=676.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure D",
+    "explanation": "The rotation increment grows by +45° each step: +45° (0→45°), +90° (45→135°), +135° (135→270° West). Applying this rule to frame 3 produces Figure D.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-001.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 7²?",
+    "id": "OIR-HARD-FS-002",
+    "question": "Figure Series H2: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "52",
-      "49",
-      "48",
-      "50"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "49",
-    "explanation": "7×7=49.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "The shaded semicircle rotates 90° clockwise per step: Top (NW+NE) → Right (NE+SE) → Bottom (SE+SW) → Left (SW+NW). Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-002.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 8²?",
+    "id": "OIR-HARD-FS-003",
+    "question": "Figure Series H3: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "64",
-      "63",
-      "65",
-      "67"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "64",
-    "explanation": "8×8=64.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Two simultaneous rules: the outer polygon gains 1 side (3→4→5→6) and the inner arrow rotates 90° clockwise (0°→90°→180°→270°). Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-003.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 9²?",
+    "id": "OIR-HARD-FS-004",
+    "question": "Figure Series H4: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "80",
-      "82",
-      "84",
-      "81"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "81",
-    "explanation": "9×9=81.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Dot count adds increasing steps (+1, +2, +3): 1 → 2 → 4 → 7 dots. Applying this rule to frame 3 produces Figure B.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-004.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 10²?",
+    "id": "OIR-HARD-FS-005",
+    "question": "Figure Series H5: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "101",
-      "103",
-      "100",
-      "99"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "100",
-    "explanation": "10×10=100.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Three rules simultaneously: arrow turns +45° CW (→135° SE), arrowhead alternates solid/hollow (→hollow), and brass dot orbits +90° CW (→270° West). Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-005.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 11²?",
+    "id": "OIR-HARD-FS-006",
+    "question": "Figure Series H6: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "124",
-      "121",
-      "120",
-      "122"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "121",
-    "explanation": "11×11=121.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "The corner square jumps clockwise by +1, +2, +3 corners (TL→TR→BL→BR), while the center arrow flips 180° every frame (→South). Applying this rule to frame 3 produces Figure B.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-006.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 12²?",
+    "id": "OIR-HARD-FS-007",
+    "question": "Figure Series H7: Observe the rule governing frames 1 → 2 → 3. Which option (A–D) correctly replaces the question mark (?) in frame 4?",
     "options": [
-      "144",
-      "143",
-      "145",
-      "147"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "144",
-    "explanation": "12×12=144.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Outer polygon loses 1 side per step (6 → 5 → 4 → 3 triangle) while the inner circle alternates filled/hollow (→hollow). Applying this rule to frame 3 produces Figure A.",
+    "category": "Non-verbal Figure Series",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-007.svg",
+    "diagramAlt": "Three-frame visual sequence followed by a missing fourth frame and options A through D."
   },
   {
-    "question": "What is 13²?",
+    "id": "OIR-HARD-MW-001",
+    "question": "Compound Mirror Image H1: Identify the exact mirror reflection of the rotated compound figure (A–D).",
     "options": [
-      "168",
-      "170",
-      "172",
-      "169"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "169",
-    "explanation": "13×13=169.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure D",
+    "explanation": "Reflecting every vertex across the vertical mirror (x → 100 − x, keeping y unchanged) yields Figure D.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-001.svg",
+    "diagramAlt": "Rotated compound geometric figure with a vertical mirror line and options A through D."
   },
   {
-    "question": "What is 14²?",
+    "id": "OIR-HARD-MW-002",
+    "question": "Compound Water Image H2: Identify the exact water reflection of the rotated compound figure (A–D).",
     "options": [
-      "197",
-      "199",
-      "196",
-      "195"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "196",
-    "explanation": "14×14=196.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Reflecting every vertex across the horizontal water line (y → 100 − y, keeping x unchanged) yields Figure B.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-002.svg",
+    "diagramAlt": "Rotated compound geometric figure with a horizontal water line and options A through D."
   },
   {
-    "question": "What is 15²?",
+    "id": "OIR-HARD-MW-003",
+    "question": "Compound Mirror Image H3: Identify the exact mirror reflection of the rotated compound figure (A–D).",
     "options": [
-      "228",
-      "225",
-      "224",
-      "226"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "225",
-    "explanation": "15×15=225.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure C",
+    "explanation": "Reflecting every vertex across the vertical mirror (x → 100 − x, keeping y unchanged) yields Figure C.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-003.svg",
+    "diagramAlt": "Rotated compound geometric figure with a vertical mirror line and options A through D."
   },
   {
-    "question": "What is 16²?",
+    "id": "OIR-HARD-MW-004",
+    "question": "Compound Water Image H4: Identify the exact water reflection of the rotated compound figure (A–D).",
     "options": [
-      "256",
-      "255",
-      "257",
-      "259"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "256",
-    "explanation": "16×16=256.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Reflecting every vertex across the horizontal water line (y → 100 − y, keeping x unchanged) yields Figure B.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-004.svg",
+    "diagramAlt": "Rotated compound geometric figure with a horizontal water line and options A through D."
   },
   {
-    "question": "What is 17²?",
+    "id": "OIR-HARD-MW-005",
+    "question": "Compound Mirror Image H5: Identify the exact mirror reflection of the rotated compound figure (A–D).",
     "options": [
-      "288",
-      "290",
-      "292",
-      "289"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "289",
-    "explanation": "17×17=289.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Reflecting every vertex across the vertical mirror (x → 100 − x, keeping y unchanged) yields Figure A.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-005.svg",
+    "diagramAlt": "Rotated compound geometric figure with a vertical mirror line and options A through D."
   },
   {
-    "question": "What is 18²?",
+    "id": "OIR-HARD-MW-006",
+    "question": "Compound Water Image H6: Identify the exact water reflection of the rotated compound figure (A–D).",
     "options": [
-      "325",
-      "327",
-      "324",
-      "323"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "324",
-    "explanation": "18×18=324.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Reflecting every vertex across the horizontal water line (y → 100 − y, keeping x unchanged) yields Figure B.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-006.svg",
+    "diagramAlt": "Rotated compound geometric figure with a horizontal water line and options A through D."
   },
   {
-    "question": "What is 19²?",
+    "id": "OIR-HARD-MW-007",
+    "question": "Compound Mirror Image H7: Identify the exact mirror reflection of the rotated compound figure (A–D).",
     "options": [
-      "364",
-      "361",
-      "360",
-      "362"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "361",
-    "explanation": "19×19=361.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure D",
+    "explanation": "Reflecting every vertex across the vertical mirror (x → 100 − x, keeping y unchanged) yields Figure D.",
+    "category": "Mirror and Water Images",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-007.svg",
+    "diagramAlt": "Rotated compound geometric figure with a vertical mirror line and options A through D."
   },
   {
-    "question": "What is 20²?",
+    "id": "OIR-HARD-PF-001",
+    "question": "Paper Folding H1: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "400",
-      "399",
-      "401",
-      "403"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "400",
-    "explanation": "20×20=400.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure D",
+    "explanation": "Two folds multiply both punches by 4 (8 total holes: 4 inner circles + 4 corner diamonds). Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure D.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-001.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 21²?",
+    "id": "OIR-HARD-PF-002",
+    "question": "Paper Folding H2: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "440",
-      "442",
-      "444",
-      "441"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "441",
-    "explanation": "21×21=441.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure D",
+    "explanation": "Two folds reflect both square and circle punches into every quadrant (8 total holes). Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure D.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-002.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 22²?",
+    "id": "OIR-HARD-PF-003",
+    "question": "Paper Folding H3: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "485",
-      "487",
-      "484",
-      "483"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "484",
-    "explanation": "22×22=484.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Both punches unfold across horizontal then vertical axes into 8 symmetric circles. Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure B.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-003.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 23²?",
+    "id": "OIR-HARD-PF-004",
+    "question": "Paper Folding H4: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "532",
-      "529",
-      "528",
-      "530"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "529",
-    "explanation": "23×23=529.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Unfolding mirrors the two asymmetric punches into all four quadrants (8 total holes). Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-004.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 27²?",
+    "id": "OIR-HARD-PF-005",
+    "question": "Paper Folding H5: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "729",
-      "728",
-      "731",
-      "726"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "729",
-    "explanation": "27×27=729.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure A",
+    "explanation": "Two punches placed at distinct radii reflect into 8 balanced holes across all four quadrants. Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure A.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-005.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 28²?",
+    "id": "OIR-HARD-PF-006",
+    "question": "Paper Folding H6: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "782",
-      "784",
-      "786",
-      "781"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "784",
-    "explanation": "28×28=784.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Both right-edge punches unfold into twin holes along both left and right edges (8 total). Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure B.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-006.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 29²?",
+    "id": "OIR-HARD-PF-007",
+    "question": "Paper Folding H7: A square sheet is folded along the dashed line(s) and punched as shown. Which option (A–D) shows how the sheet appears when completely unfolded?",
     "options": [
-      "843",
-      "840",
-      "841",
-      "845"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "841",
-    "explanation": "29×29=841.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Unfolding across vertical and horizontal axes yields 4 triangles and 4 diamonds (8 total holes). Reflecting every punch back across each fold line in reverse order produces 8 symmetrically placed hole(s), matching Figure B.",
+    "category": "Paper Folding and Cutting",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-007.svg",
+    "diagramAlt": "Square sheet folded 2 time(s) and punched, with four unfolded candidate sheets A through D."
   },
   {
-    "question": "What is 31²?",
+    "id": "OIR-HARD-EF-001",
+    "question": "Embedded Figure H1: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
     "options": [
-      "963",
-      "961",
-      "959",
-      "962"
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
     ],
-    "correctAnswer": "961",
-    "explanation": "31×31=961.",
-    "category": "Arithmetic",
+    "correctAnswer": "Figure B",
+    "explanation": "Tracing every line segment of the Z-shape (X) confirms that only Figure B contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
     "difficulty": "Hard",
-    "marks": 3
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-001.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-EF-002",
+    "question": "Embedded Figure H2: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Tracing every line segment of the flag (X) confirms that only Figure D contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-002.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-EF-003",
+    "question": "Embedded Figure H3: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Tracing every line segment of the stepped hook (X) confirms that only Figure D contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-003.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-EF-004",
+    "question": "Embedded Figure H4: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Tracing every line segment of the K-junction (X) confirms that only Figure B contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-004.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-EF-005",
+    "question": "Embedded Figure H5: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Tracing every line segment of the crossed triangle (X) confirms that only Figure C contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-005.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-EF-006",
+    "question": "Embedded Figure H6: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Tracing every line segment of the M-crown (X) confirms that only Figure B contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-006.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-EF-007",
+    "question": "Embedded Figure H7: In which of the four complex figures (A–D) is the target shape (X) embedded exactly in the same orientation?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Tracing every line segment of the angled bolt (X) confirms that only Figure D contains all required segments continuously; each of the other three options omits at least one connecting segment.",
+    "category": "Embedded Figures",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-EF-007.svg",
+    "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
   }
 ]

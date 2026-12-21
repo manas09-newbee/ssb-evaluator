@@ -12,6 +12,8 @@ import { getApiErrorMessage } from "../../../utils/apiError";
 import { getQuestions, submitAnswers } from "../services/oirService";
 import "../styles/oir.css";
 
+const BASE_URL = import.meta.env.VITE_API_URL || "";
+
 function createSubmissionId() {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
@@ -295,6 +297,19 @@ function OIRTest() {
               >
                 {questions[currentIdx]?.question}
               </p>
+
+              {questions[currentIdx]?.diagram && (
+                <div className="oir-diagram-wrap">
+                  <img
+                    src={`${BASE_URL}${questions[currentIdx].diagram}`}
+                    alt={
+                      questions[currentIdx].diagramAlt ||
+                      `${questions[currentIdx].category} visual reasoning diagram`
+                    }
+                    className="oir-diagram-img"
+                  />
+                </div>
+              )}
 
               <div
                 style={{

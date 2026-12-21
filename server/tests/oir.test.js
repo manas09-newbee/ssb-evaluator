@@ -126,3 +126,131 @@ test("OIR: accurate scoring math, idempotent submissionId deduplication, and own
     .set("Authorization", `Bearer ${user1.body.token}`);
   assert.equal(invalidIdRes.status, 400);
 });
+
+test("OIR: question bank passes full automated validation across all 15 categories and serves visual SVGs", async () => {
+  const { validateBank, ALLOWED_CATEGORIES, VISUAL_CATEGORIES } = require("../scripts/validateOirBank");
+  const report = validateBank();
+  assert.equal(report.valid, true, `Validation errors: ${report.errors.join("; ")}`);
+  assert.equal(report.total, 315);
+  assert.equal(report.countsByDifficulty.Easy, 105);
+  assert.equal(report.countsByDifficulty.Medium, 105);
+  assert.equal(report.countsByDifficulty.Hard, 105);
+  assert.equal(report.visualCount, 126);
+
+  for (const cat of ALLOWED_CATEGORIES) {
+    assert.deepEqual(report.countsMatrix[cat], { Easy: 7, Medium: 7, Hard: 7 });
+  }
+
+  // Register user and fetch a full 100-question set covering visual categories
+  const regRes = await request(app).post("/api/auth/register").send({
+    name: "Visual Cadet",
+    email: "visual.cadet@example.com",
+    password: "Password123!",
+  });
+  const token = regRes.body.token;
+
+  const qRes = await request(app)
+    .get("/api/oir/questions?difficulty=all&limit=100")
+    .set("Authorization", `Bearer ${token}`);
+  assert.equal(qRes.status, 200);
+
+  const visualQ = qRes.body.find((q) => VISUAL_CATEGORIES.has(q.category));
+  assert.ok(visualQ, "Expected at least one visual question in a 100-question mixed run");
+  assert.ok(visualQ.id.startsWith("OIR-"), `Expected explicit ID, got ${visualQ.id}`);
+  assert.ok(visualQ.diagram && visualQ.diagram.startsWith("/oir_images/"));
+  assert.equal(visualQ.correctAnswer, undefined);
+  assert.equal(visualQ.explanation, undefined);
+
+  // Confirm Express serves the SVG file directly with 200 and SVG content type
+  const svgRes = await request(app).get(visualQ.diagram);
+  assert.equal(svgRes.status, 200);
+  assert.match(svgRes.headers["content-type"] || "", /svg/i);
+  assert.ok(svgRes.body.toString("utf8").includes("<svg") || (svgRes.text || "").includes("<svg"));
+
+  // Submit run and confirm report exposes correctAnswer, explanation, and diagram
+  const lookup = oirService.getQuestionLookupMap();
+  const submitRes = await request(app)
+    .post("/api/oir/submit")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      answers: qRes.body.map((q) => ({
+        questionId: q.id,
+        selectedAnswer: lookup.get(q.id).correctAnswer,
+      })),
+      difficulty: "all",
+      totalQuestions: 100,
+      timeTaken: 900,
+      submissionId: "oir-visual-report-check-001",
+    });
+
+  assert.equal(submitRes.status, 201);
+  assert.equal(submitRes.body.correct, 100);
+  const reportVisualAns = submitRes.body.answers.find((a) => a.diagram === visualQ.diagram);
+  assert.ok(reportVisualAns, "Expected visual diagram preserved in submitted report");
+  assert.equal(reportVisualAns.correctAnswer, lookup.get(visualQ.id).correctAnswer);
+  assert.ok(reportVisualAns.explanation && reportVisualAns.explanation.length >= 25);
+
+  // Reject duplicate questionId in a submission
+  const dupIdSubmit = await request(app)
+    .post("/api/oir/submit")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      answers: qRes.body.slice(0, 25).map(() => ({
+        questionId: qRes.body[0].id,
+        selectedAnswer: qRes.body[0].options[0],
+      })),
+      difficulty: "all",
+      totalQuestions: 25,
+      timeTaken: 60,
+    });
+  assert.equal(dupIdSubmit.status, 400);
+  assert.equal(dupIdSubmit.body.code, "DUPLICATE_QUESTION_ID");
+});
+
+test("OIR: rejects invalid questionId and exposes weighted scoring (Easy=1, Medium=2, Hard=3)", async () => {
+  const regRes = await request(app).post("/api/auth/register").send({
+    name: "Scoring Cadet",
+    email: "scoring.cadet@example.com",
+    password: "Password123!",
+  });
+  const token = regRes.body.token;
+
+  const hardRes = await request(app)
+    .get("/api/oir/questions?difficulty=hard&limit=25")
+    .set("Authorization", `Bearer ${token}`);
+  assert.equal(hardRes.status, 200);
+  const lookup = oirService.getQuestionLookupMap();
+
+  const submitRes = await request(app)
+    .post("/api/oir/submit")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      answers: hardRes.body.map((q, i) => ({
+        questionId: q.id,
+        selectedAnswer: i < 5 ? lookup.get(q.id).correctAnswer : "",
+      })),
+      difficulty: "hard",
+      totalQuestions: 25,
+      timeTaken: 300,
+    });
+  assert.equal(submitRes.status, 201);
+  assert.equal(submitRes.body.score, 15);
+  assert.equal(submitRes.body.maxScore, 75);
+  assert.equal(submitRes.body.accuracy, 20);
+
+  const badIdRes = await request(app)
+    .post("/api/oir/submit")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      answers: hardRes.body.map((q, i) => ({
+        questionId: i === 0 ? "OIR-DOES-NOT-EXIST-999" : q.id,
+        selectedAnswer: "",
+      })),
+      difficulty: "hard",
+      totalQuestions: 25,
+      timeTaken: 30,
+    });
+  assert.equal(badIdRes.status, 400);
+  assert.equal(badIdRes.body.code, "INVALID_QUESTION_ID");
+});
+

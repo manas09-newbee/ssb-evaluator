@@ -146,6 +146,8 @@ const submitOirTest = async (req, res, next) => {
         isCorrect,
         explanation: realQ.explanation,
         category: categoryKey,
+        ...(realQ.diagram ? { diagram: realQ.diagram } : {}),
+        ...(realQ.diagramAlt ? { diagramAlt: realQ.diagramAlt } : {}),
       });
     }
 

@@ -34,6 +34,8 @@ const oirAttemptSchema = new mongoose.Schema(
         isCorrect: Boolean,
         explanation: String,
         category: String,
+        diagram: String,
+        diagramAlt: String,
       },
     ],
   },

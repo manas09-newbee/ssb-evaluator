@@ -35,7 +35,6 @@ function ProfilePage() {
   const [pwForm, setPwForm] = useState({
     currentPassword: "",
     newPassword: "",
-    confirmPassword: "",
   });
   const [pwError, setPwError] = useState("");
   const [pwFieldErrors, setPwFieldErrors] = useState({});
@@ -142,11 +141,6 @@ function ProfilePage() {
     } else if (pwForm.newPassword === pwForm.currentPassword) {
       nextErrors.newPassword = "New password must differ from your current password.";
     }
-    if (!pwForm.confirmPassword) {
-      nextErrors.confirmPassword = "Confirm your new password.";
-    } else if (pwForm.newPassword !== pwForm.confirmPassword) {
-      nextErrors.confirmPassword = "New passwords do not match.";
-    }
 
     if (Object.keys(nextErrors).length > 0) {
       setPwFieldErrors(nextErrors);
@@ -171,7 +165,7 @@ function ProfilePage() {
       if (res.data?.token) {
         setSession(res.data);
       }
-      setPwForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      setPwForm({ currentPassword: "", newPassword: "" });
       toast.success("Password updated. Other active sessions have been signed out.");
     } catch (err) {
       setPwError(getApiErrorMessage(err, "Failed to update password. Please try again."));
@@ -545,31 +539,6 @@ function ProfilePage() {
                   {pwFieldErrors.newPassword && (
                     <span className="form-feedback form-feedback-error" role="alert">
                       {pwFieldErrors.newPassword}
-                    </span>
-                  )}
-                </div>
-
-                <div className={`form-group${pwFieldErrors.confirmPassword ? " form-group-error" : ""}`}>
-                  <label className="form-label form-label-required" htmlFor="pw-confirm">
-                    Confirm New Password
-                  </label>
-                  <PasswordInput
-                    id="pw-confirm"
-                    name="confirmPassword"
-                    autoComplete="new-password"
-                    value={pwForm.confirmPassword}
-                    disabled={pwSaving}
-                    onChange={(e) => {
-                      setPwForm((prev) => ({ ...prev, confirmPassword: e.target.value }));
-                      setPwFieldErrors((prev) => ({ ...prev, confirmPassword: "" }));
-                      setPwError("");
-                    }}
-                    placeholder="Re-enter new password"
-                    ariaInvalid={Boolean(pwFieldErrors.confirmPassword)}
-                  />
-                  {pwFieldErrors.confirmPassword && (
-                    <span className="form-feedback form-feedback-error" role="alert">
-                      {pwFieldErrors.confirmPassword}
                     </span>
                   )}
                 </div>

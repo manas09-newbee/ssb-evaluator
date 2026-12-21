@@ -6,6 +6,8 @@ import { getApiErrorMessage } from "../../../utils/apiError";
 import { getReportDetails } from "../services/oirService";
 import "../styles/oir.css";
 
+const BASE_URL = import.meta.env.VITE_API_URL || "";
+
 function OIRReport() {
   const { id } = useParams();
   const [report, setReport] = useState(null);
@@ -314,6 +316,16 @@ function OIRReport() {
                       <p style={{ fontWeight: "bold", marginBottom: "var(--space-sm)" }}>
                         {ans.question}
                       </p>
+
+                      {ans.diagram && (
+                        <div className="oir-diagram-wrap oir-diagram-wrap-report">
+                          <img
+                            src={`${BASE_URL}${ans.diagram}`}
+                            alt={ans.diagramAlt || `${ans.category} visual reasoning diagram`}
+                            className="oir-diagram-img"
+                          />
+                        </div>
+                      )}
 
                       <div
                         style={{

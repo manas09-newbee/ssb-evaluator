@@ -11,9 +11,13 @@ if (!fs.existsSync(oirDataDir)) {
 }
 
 const hashQuestionId = (q) => {
+  if (typeof q?.id === "string" && q.id.trim()) {
+    return q.id.trim();
+  }
   const diff = String(q?.difficulty || "").trim().toLowerCase();
   const text = String(q?.question || "").trim();
-  return crypto.createHash("sha256").update(`${diff}::${text}`).digest("hex");
+  const diagram = String(q?.diagram || "").trim();
+  return crypto.createHash("sha256").update(`${diff}::${text}::${diagram}`).digest("hex");
 };
 
 function shuffleArray(items) {
@@ -97,16 +101,18 @@ const getTestQuestions = (difficulty = "all", limit = 25) => {
     );
   }
 
-  // Deduplicate cleanly by normalized question text so no question repeats inside a single test
-  const uniqueByQuestionText = new Map();
+  // Deduplicate cleanly by normalized question text + diagram so no question repeats inside a single test
+  const uniqueByQuestionKey = new Map();
   for (const q of filtered) {
     const textKey = String(q.question || "").trim().toLowerCase();
-    if (!uniqueByQuestionText.has(textKey)) {
-      uniqueByQuestionText.set(textKey, { ...q, id: hashQuestionId(q) });
+    const diagramKey = String(q.diagram || "").trim().toLowerCase();
+    const dedupeKey = `${textKey}::${diagramKey}`;
+    if (!uniqueByQuestionKey.has(dedupeKey)) {
+      uniqueByQuestionKey.set(dedupeKey, { ...q, id: hashQuestionId(q) });
     }
   }
 
-  const uniquePool = Array.from(uniqueByQuestionText.values());
+  const uniquePool = Array.from(uniqueByQuestionKey.values());
   if (uniquePool.length === 0) {
     const err = new Error(`No questions available for difficulty '${normalizedDifficulty}'.`);
     err.statusCode = 404;

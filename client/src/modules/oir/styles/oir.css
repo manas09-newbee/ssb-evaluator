@@ -30,6 +30,28 @@
   font-weight: 700 !important;
 }
 
+.oir-diagram-wrap {
+  margin: var(--space-md) 0;
+  display: flex;
+  justify-content: center;
+  background-color: #f6f8f6;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+}
+
+.oir-diagram-wrap-report {
+  margin: var(--space-sm) 0;
+}
+
+.oir-diagram-img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
 @media (max-width: 768px) {
   .oir-grid {
     grid-template-columns: 1fr !important;
