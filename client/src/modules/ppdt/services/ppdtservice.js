@@ -1,21 +1,17 @@
-import axios from "axios";
+import apiClient from "../../../utils/apiClient";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "";
-const API = `${BASE_URL}/api/ppdt`;
+const API = "/api/ppdt";
 
-const getHeaders = () => {
-  const token = localStorage.getItem("olqinsight_token");
-  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-};
-
-export const evaluateHandwrittenStory = async (
+/**
+ * Stage 1 (Fast Vision OCR): Returns { transcription, handwritingScore, provider, durationMs }
+ */
+export const extractHandwritingOcr = async (
   imageBase64,
   pictureId = null,
-  piqId = null,
   onUploadProgress = null
 ) => {
   const config = {
-    ...getHeaders(),
+    retryable: true,
     ...(typeof onUploadProgress === "function"
       ? {
           onUploadProgress: (progressEvent) => {
@@ -31,7 +27,65 @@ export const evaluateHandwrittenStory = async (
       : {}),
   };
 
-  const response = await axios.post(
+  const response = await apiClient.post(
+    `${API}/ocr`,
+    {
+      image: imageBase64,
+      pictureId,
+    },
+    config
+  );
+
+  return response.data;
+};
+
+/**
+ * Stage 2 (Fast Text-Only Grading): Evaluates transcribed story with Groq-primary (~2s).
+ */
+export const evaluateTranscribedStory = async ({
+  transcription,
+  handwritingScore = 7,
+  pictureId = null,
+  piqId = null,
+}) => {
+  const response = await apiClient.post(
+    `${API}/evaluate`,
+    {
+      transcription,
+      handwritingScore,
+      pictureId,
+      piqId,
+    },
+    { retryable: true }
+  );
+
+  return response.data;
+};
+
+export const evaluateHandwrittenStory = async (
+  imageBase64,
+  pictureId = null,
+  piqId = null,
+  onUploadProgress = null
+) => {
+  const config = {
+    retryable: true,
+    ...(typeof onUploadProgress === "function"
+      ? {
+          onUploadProgress: (progressEvent) => {
+            if (progressEvent.total) {
+              const pct = Math.min(
+                100,
+                Math.round((progressEvent.loaded * 100) / progressEvent.total)
+              );
+              onUploadProgress(pct);
+            }
+          },
+        }
+      : {}),
+  };
+
+  const response = await apiClient.post(
     `${API}/evaluate`,
     {
       image: imageBase64,
@@ -45,11 +99,11 @@ export const evaluateHandwrittenStory = async (
 };
 
 export const getPpdtImages = async () => {
-  const response = await axios.get(`${API}/images`, getHeaders());
+  const response = await apiClient.get(`${API}/images`);
   return response.data;
 };
 
 export const getPpdtHistory = async () => {
-  const response = await axios.get(`${API}/history`, getHeaders());
+  const response = await apiClient.get(`${API}/history`);
   return response.data;
 };

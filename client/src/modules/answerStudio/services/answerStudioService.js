@@ -1,12 +1,6 @@
-import axios from "axios";
+import apiClient from "../../../utils/apiClient";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "";
-const API = `${BASE_URL}/api/answer-studio`;
-
-const getHeaders = () => {
-  const token = localStorage.getItem("olqinsight_token");
-  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-};
+const API = "/api/answer-studio";
 
 export const generatePreparation = async (piq, options = {}) => {
   const payload = {
@@ -14,22 +8,25 @@ export const generatePreparation = async (piq, options = {}) => {
     ...(options.forceRegenerate ? { forceRegenerate: true } : {}),
     ...(options.generationKey ? { generationKey: options.generationKey } : {}),
   };
-  const res = await axios.post(`${API}/generate`, payload, getHeaders());
+  const res = await apiClient.post(`${API}/generate`, payload, {
+    retryable: true,
+    timeout: 90000,
+  });
   return res.data;
 };
 
 export const listPreparations = async () => {
-  const res = await axios.get(API, getHeaders());
+  const res = await apiClient.get(API);
   return res.data;
 };
 
 export const getLatestPreparation = async () => {
-  const res = await axios.get(`${API}/latest`, getHeaders());
+  const res = await apiClient.get(`${API}/latest`);
   return res.data;
 };
 
 export const getPreparation = async (id) => {
-  const res = await axios.get(`${API}/${encodeURIComponent(id)}`, getHeaders());
+  const res = await apiClient.get(`${API}/${encodeURIComponent(id)}`);
   return res.data;
 };
 
@@ -38,10 +35,10 @@ export const saveCandidateAnswer = async (
   questionId,
   { text, mode = "draft", expectedUpdatedAt = null }
 ) => {
-  const res = await axios.patch(
+  const res = await apiClient.patch(
     `${API}/${encodeURIComponent(preparationId)}/answers/${encodeURIComponent(questionId)}`,
     { text, mode, expectedUpdatedAt },
-    getHeaders()
+    { retryable: true }
   );
   return res.data;
 };
@@ -51,20 +48,20 @@ export const reviewCandidateAnswer = async (
   questionId,
   { action, answerText }
 ) => {
-  const res = await axios.post(
+  const res = await apiClient.post(
     `${API}/${encodeURIComponent(preparationId)}/review/${encodeURIComponent(questionId)}`,
     { action, answerText },
-    getHeaders()
+    { retryable: true }
   );
   return res.data;
 };
 
 export const regeneratePreparation = async (preparationId, piqOverride = null) => {
   const payload = piqOverride ? { piq: piqOverride } : {};
-  const res = await axios.post(
+  const res = await apiClient.post(
     `${API}/${encodeURIComponent(preparationId)}/regenerate`,
     payload,
-    getHeaders()
+    { retryable: true, timeout: 90000 }
   );
   return res.data;
 };

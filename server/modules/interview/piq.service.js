@@ -150,9 +150,23 @@ Rules:
 
   try {
     const { data: validatedBank, provider } = await callWithFallback({
-      geminiCall: (signal) => generateWithGemini(prompt, { signal }),
+      label: "Interview-PIQBank",
+      geminiCall: (signal) =>
+        generateWithGemini(prompt, {
+          signal,
+          responseMimeType: "application/json",
+          thinkingLevel: "minimal",
+          maxOutputTokens: 4096,
+          temperature: 0.25,
+        }),
       prompt,
       timeoutMs: 15000,
+      groqTimeoutMs: 15000,
+      groqOptions: {
+        jsonMode: true,
+        maxCompletionTokens: 4096,
+        temperature: 0.2,
+      },
       schema: questionBankSchema,
       returnMetadata: true,
       dedupeKey,

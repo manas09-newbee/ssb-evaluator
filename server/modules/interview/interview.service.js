@@ -295,9 +295,23 @@ Expected Structure:
 
   try {
     const analysis = await callWithFallback({
-      geminiCall: (signal) => generateWithGemini(prompt, { signal }),
+      label: "Interview-Contradiction",
+      geminiCall: (signal) =>
+        generateWithGemini(prompt, {
+          signal,
+          responseMimeType: "application/json",
+          thinkingLevel: "minimal",
+          maxOutputTokens: 1024,
+          temperature: 0.2,
+        }),
       prompt,
-      timeoutMs: 25000,
+      timeoutMs: 15000,
+      groqTimeoutMs: 12000,
+      groqOptions: {
+        jsonMode: true,
+        maxCompletionTokens: 1024,
+        temperature: 0.15,
+      },
       schema: contradictionAnalysisSchema,
       dedupeKey,
     });

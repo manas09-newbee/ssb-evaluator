@@ -426,6 +426,9 @@ function resetState() {
   googleVerifyMockImpl = async () => {
     throw new Error("Invalid Google token");
   };
+  if (typeof groqServiceMod.resetProviderCircuits === "function") {
+    groqServiceMod.resetProviderCircuits();
+  }
 }
 
 function makeSampleQuestionBank(suffix = "") {

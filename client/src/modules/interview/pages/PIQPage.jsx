@@ -140,7 +140,11 @@ function PIQPage() {
     try {
       setLoadingMode("studio");
       setLoading(true);
-      const data = await generatePreparation(piq);
+      const generationKey =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `prep_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      const data = await generatePreparation(piq, { generationKey });
 
       if (data?.preparation?._id) {
         toast.success("Your 20 personalized questions are ready.");

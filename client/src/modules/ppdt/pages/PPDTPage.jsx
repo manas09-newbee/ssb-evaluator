@@ -8,13 +8,19 @@ import {
   InlineSpinner,
 } from "../../../components/common/FeedbackUI";
 import { getApiErrorMessage } from "../../../utils/apiError";
-import { evaluateHandwrittenStory, getPpdtImages } from "../services/ppdtservice";
+import { warmUpServer } from "../../../utils/apiClient";
+import {
+  extractHandwritingOcr,
+  evaluateTranscribedStory,
+  getPpdtImages,
+  getPpdtHistory,
+} from "../services/ppdtservice";
 
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024; // 15 MB pre-compression cap
-const MAX_DIMENSION_PX = 1600;
+const MAX_DIMENSION_PX = 1200; // Crisp for A4 handwriting while ~55% smaller upload
 
-function compressHandwritingImage(file) {
+function compressHandwritingImage(file, rotationDeg = 0) {
   return new Promise((resolve, reject) => {
     const objectUrl = URL.createObjectURL(file);
     const img = new Image();
@@ -34,9 +40,12 @@ function compressHandwritingImage(file) {
           height = Math.round(height * ratio);
         }
 
+        const normalizedRot = ((rotationDeg % 360) + 360) % 360;
+        const swapAxes = normalizedRot === 90 || normalizedRot === 270;
         const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
+        canvas.width = swapAxes ? height : width;
+        canvas.height = swapAxes ? width : height;
+
         const ctx = canvas.getContext("2d");
         if (!ctx) {
           URL.revokeObjectURL(objectUrl);
@@ -45,10 +54,33 @@ function compressHandwritingImage(file) {
         }
 
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, width, height);
-        ctx.drawImage(img, 0, 0, width, height);
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate((normalizedRot * Math.PI) / 180);
+        ctx.drawImage(img, -width / 2, -height / 2, width, height);
+        ctx.restore();
+
+        // Convert to clean high-contrast grayscale so pen ink stands out for Vision OCR and JPEG shrinks ~55%
+        try {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const pixels = imgData.data;
+          const contrast = 1.18;
+          const intercept = 128 * (1 - contrast);
+          for (let i = 0; i < pixels.length; i += 4) {
+            const lum = 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+            const boosted = Math.max(0, Math.min(255, lum * contrast + intercept));
+            pixels[i] = boosted;
+            pixels[i + 1] = boosted;
+            pixels[i + 2] = boosted;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        } catch {
+          // Proceed with standard color render if getImageData is restricted
+        }
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.76);
         URL.revokeObjectURL(objectUrl);
         resolve(dataUrl);
       } catch (err) {
@@ -75,12 +107,17 @@ function PPDTPage() {
   const [step, setStep] = useState("init"); // 'init' | 'viewing' | 'writing' | 'upload'
   const [timeLeft, setTimeLeft] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [evalPhase, setEvalPhase] = useState("idle"); // 'idle' | 'ocr' | 'grading'
+  const [liveOcrPreview, setLiveOcrPreview] = useState(null);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [evaluation, setEvaluation] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [rotationDeg, setRotationDeg] = useState(0);
   const [selectedImage, setSelectedImage] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [confirmDiscardOpen, setConfirmDiscardOpen] = useState(false);
+  const [history, setHistory] = useState([]);
 
   const timerRef = useRef(null);
   const audioContextRef = useRef(null);
@@ -93,6 +130,22 @@ function PPDTPage() {
     setCardsError("");
     setReloadKey((k) => k + 1);
   }, []);
+
+  const loadHistory = useCallback(() => {
+    getPpdtHistory()
+      .then((res) => {
+        if (Array.isArray(res?.reports)) {
+          setHistory(res.reports.slice(0, 6));
+        }
+      })
+      .catch(() => {
+        // Non-blocking background history fetch
+      });
+  }, []);
+
+  useEffect(() => {
+    loadHistory();
+  }, [loadHistory]);
 
   useEffect(() => {
     let cancelled = false;
@@ -199,6 +252,8 @@ function PPDTPage() {
 
   const startViewingPhase = () => {
     setErrorMessage("");
+    // Wake Render early during the 30s viewing + 4m writing window
+    warmUpServer(true);
     try {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (AudioContext && !audioContextRef.current) {
@@ -209,6 +264,9 @@ function PPDTPage() {
     }
 
     setEvaluation(null);
+    setLiveOcrPreview(null);
+    setSelectedFile(null);
+    setRotationDeg(0);
     setSelectedImage(null);
     if (previewUrl) {
       URL.revokeObjectURL(previewUrl);
@@ -223,7 +281,10 @@ function PPDTPage() {
       URL.revokeObjectURL(previewUrl);
     }
     setPreviewUrl(null);
+    setSelectedFile(null);
+    setRotationDeg(0);
     setSelectedImage(null);
+    setLiveOcrPreview(null);
     setUploadProgress(0);
   };
 
@@ -233,6 +294,7 @@ function PPDTPage() {
     if (!file) return;
 
     setErrorMessage("");
+    warmUpServer();
 
     if (!ALLOWED_IMAGE_TYPES.has(file.type.toLowerCase())) {
       setErrorMessage("Unsupported image format. Please select a JPEG, PNG, or WEBP photo.");
@@ -245,17 +307,57 @@ function PPDTPage() {
     }
 
     try {
-      const compressedDataUrl = await compressHandwritingImage(file);
+      const compressedDataUrl = await compressHandwritingImage(file, 0);
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);
       }
-      const localUrl = URL.createObjectURL(file);
-      setPreviewUrl(localUrl);
+      setSelectedFile(file);
+      setRotationDeg(0);
+      setPreviewUrl(compressedDataUrl);
       setSelectedImage(compressedDataUrl);
     } catch (err) {
       resetImageSelection();
       setErrorMessage(err.message || "Failed to process selected image file.");
     }
+  };
+
+  const handleRotateImage = async () => {
+    if (!selectedFile || loading) return;
+    const nextRot = (rotationDeg + 90) % 360;
+    try {
+      const rotatedDataUrl = await compressHandwritingImage(selectedFile, nextRot);
+      setRotationDeg(nextRot);
+      setPreviewUrl(rotatedDataUrl);
+      setSelectedImage(rotatedDataUrl);
+    } catch (err) {
+      setErrorMessage(err.message || "Could not rotate image.");
+    }
+  };
+
+  const handleOpenPastReport = (reportDoc) => {
+    if (!reportDoc) return;
+    setErrorMessage("");
+    setEvaluation({
+      reportId: reportDoc._id,
+      attemptNumber: reportDoc.attemptNumber,
+      pictureId: reportDoc.pictureId,
+      provider: reportDoc.provider || null,
+      transcription: reportDoc.extractedText || reportDoc.handwrittenStory || "",
+      handwritingScore: reportDoc.handwritingScore ?? 0,
+      grammarScore: reportDoc.grammarScore ?? 0,
+      storyScore: reportDoc.storyScore ?? 0,
+      narration: reportDoc.evaluation?.narration || "",
+      imagination: reportDoc.evaluation?.imagination || "",
+      positivity: reportDoc.evaluation?.positivity || "",
+      officerLikeQualities: reportDoc.evaluation?.officerLikeQualities || "",
+      positiveIndicators: reportDoc.positiveIndicators || [],
+      negativeIndicators: reportDoc.negativeIndicators || [],
+      strengths: reportDoc.strengths || [],
+      weaknesses: reportDoc.weaknesses || [],
+      recommendations: reportDoc.recommendations || [],
+      olqScores: reportDoc.olqScores || {},
+    });
+    setStep("upload");
   };
 
   const triggerEvaluation = async () => {
@@ -267,19 +369,34 @@ function PPDTPage() {
       return;
     }
 
+    const pictureId = selectedCard?.id || "unknown_picture";
+
     try {
       submittingRef.current = true;
       setLoading(true);
+      setEvalPhase("ocr");
+      setLiveOcrPreview(null);
       setUploadProgress(0);
 
-      const data = await evaluateHandwrittenStory(
+      // Stage 1: Fast Vision OCR (~2-4s) so the student sees their transcribed handwriting immediately
+      const ocrData = await extractHandwritingOcr(
         selectedImage,
-        selectedCard?.id || "unknown_picture",
-        null,
+        pictureId,
         (pct) => setUploadProgress(pct)
       );
 
+      setLiveOcrPreview(ocrData);
+      setEvalPhase("grading");
+
+      // Stage 2: Fast text-only OLQ grading (~1.5-2.5s via Groq primary)
+      const data = await evaluateTranscribedStory({
+        transcription: ocrData.transcription,
+        handwritingScore: ocrData.handwritingScore,
+        pictureId,
+      });
+
       setEvaluation(data);
+      loadHistory();
       toast.success("PPDT story evaluated.");
     } catch (error) {
       const msg = getApiErrorMessage(
@@ -290,6 +407,7 @@ function PPDTPage() {
       toast.error(msg);
     } finally {
       setLoading(false);
+      setEvalPhase("idle");
       submittingRef.current = false;
     }
   };
@@ -429,6 +547,68 @@ function PPDTPage() {
                 >
                   Start PPDT Assessment Run
                 </button>
+
+                {history.length > 0 && (
+                  <div className="card" style={{ marginTop: "var(--space-xl)" }}>
+                    <div className="card-header card-header-accent">
+                      <h3 className="card-title" style={{ fontSize: "var(--font-size-md)" }}>
+                        Recent PPDT Attempts
+                      </h3>
+                      <span className="badge badge-info">{history.length} saved</span>
+                    </div>
+                    <div className="card-body">
+                      <ul style={{ padding: 0, margin: 0, listStyle: "none" }}>
+                        {history.map((item) => (
+                          <li
+                            key={item._id}
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              gap: "var(--space-sm)",
+                              padding: "var(--space-xs) 0",
+                              borderBottom: "1px solid var(--color-border)",
+                            }}
+                          >
+                            <div>
+                              <strong style={{ fontSize: "var(--font-size-sm)" }}>
+                                Attempt #{item.attemptNumber || 1}
+                              </strong>
+                              <span
+                                className="tech-text"
+                                style={{
+                                  marginLeft: "var(--space-xs)",
+                                  fontSize: "var(--font-size-xs)",
+                                  color: "var(--color-text-muted)",
+                                }}
+                              >
+                                {item.createdAt
+                                  ? new Date(item.createdAt).toLocaleDateString("en-GB", {
+                                      day: "2-digit",
+                                      month: "short",
+                                      year: "numeric",
+                                    })
+                                  : ""}
+                              </span>
+                            </div>
+                            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-sm)" }}>
+                              <span className="badge badge-outline badge-info">
+                                Story {item.storyScore ?? 0}/10
+                              </span>
+                              <button
+                                type="button"
+                                className="btn btn-outline btn-sm"
+                                onClick={() => handleOpenPastReport(item)}
+                              >
+                                View Report
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -538,27 +718,32 @@ function PPDTPage() {
                   <div
                     role="status"
                     aria-live="polite"
-                    style={{ textAlign: "center", padding: "var(--space-xxl) 0" }}
+                    style={{ textAlign: "center", padding: "var(--space-xl) 0" }}
                   >
                     <div style={{ marginBottom: "var(--space-sm)", color: "var(--color-primary)" }}>
                       <InlineSpinner size={24} />
                     </div>
-                    <h3>Transcribing Penmanship &amp; Analyzing Narrative…</h3>
+                    <h3>
+                      {evalPhase === "grading"
+                        ? "Step 2/2: Scoring Story & 9 OLQs…"
+                        : "Step 1/2: Reading Handwriting (Fast OCR)…"}
+                    </h3>
 
                     <p
                       className="form-feedback"
-                      style={{ maxWidth: "600px", margin: "var(--space-md) auto" }}
+                      style={{ maxWidth: "600px", margin: "var(--space-sm) auto" }}
                     >
-                      Running OCR transcription on your handwritten sheet, evaluating grammar and
-                      story structure, and scoring Officer Like Qualities.
+                      {evalPhase === "grading"
+                        ? "Handwriting captured cleanly. Evaluating grammar, thematic flow, and Officer Like Qualities now."
+                        : "Uploading high-contrast sheet and transcribing your handwritten narrative."}
                     </p>
 
                     <div
                       role="progressbar"
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      aria-valuenow={uploadProgress}
-                      aria-label="Upload progress"
+                      aria-valuenow={evalPhase === "grading" ? 75 : Math.min(60, Math.round(uploadProgress * 0.6))}
+                      aria-label="Evaluation progress"
                       style={{
                         maxWidth: "360px",
                         margin: "var(--space-md) auto",
@@ -570,18 +755,50 @@ function PPDTPage() {
                     >
                       <div
                         style={{
-                          width: `${uploadProgress}%`,
+                          width: `${
+                            evalPhase === "grading"
+                              ? 78
+                              : Math.max(12, Math.round(uploadProgress * 0.55))
+                          }%`,
                           height: "10px",
                           backgroundColor: "var(--color-primary)",
-                          transition: "width 0.2s ease",
+                          transition: "width 0.3s ease",
                         }}
                       />
                     </div>
                     <div className="tech-text" style={{ color: "var(--color-text-muted)" }}>
-                      {uploadProgress < 100
+                      {evalPhase === "grading"
+                        ? "OCR complete — finalizing OLQ scorecard…"
+                        : uploadProgress < 100
                         ? `Uploading sheet: ${uploadProgress}%`
-                        : "Upload complete — awaiting AI evaluation…"}
+                        : "Upload complete — transcribing handwriting…"}
                     </div>
+
+                    {liveOcrPreview?.transcription && (
+                      <div
+                        className="card"
+                        style={{
+                          maxWidth: "620px",
+                          margin: "var(--space-lg) auto 0",
+                          textAlign: "left",
+                          backgroundColor: "var(--color-bg-base)",
+                        }}
+                      >
+                        <div className="card-header">
+                          <span className="tech-text" style={{ fontWeight: 700 }}>
+                            TRANSCRIBED STORY (LIVE PREVIEW)
+                          </span>
+                          <span className="badge badge-success">
+                            Handwriting {liveOcrPreview.handwritingScore}/10
+                          </span>
+                        </div>
+                        <div className="card-body">
+                          <p style={{ margin: 0, fontStyle: "italic", lineHeight: 1.6 }}>
+                            &ldquo;{liveOcrPreview.transcription}&rdquo;
+                          </p>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div>
@@ -682,8 +899,8 @@ function PPDTPage() {
                                 className="form-feedback"
                                 style={{ marginBottom: "var(--space-sm)" }}
                               >
-                                Make sure the handwriting is clearly visible and well-lit. Large
-                                photos are automatically optimized before upload.
+                                Auto-enhanced in high-contrast grayscale for faster, sharper OCR.
+                                Rotate if the sheet is sideways.
                               </p>
 
                               <img
@@ -703,8 +920,9 @@ function PPDTPage() {
                               <div
                                 style={{
                                   display: "flex",
-                                  gap: "var(--space-md)",
+                                  gap: "var(--space-sm)",
                                   justifyContent: "center",
+                                  flexWrap: "wrap",
                                 }}
                               >
                                 <button
@@ -715,6 +933,17 @@ function PPDTPage() {
                                 >
                                   Confirm &amp; Evaluate
                                 </button>
+
+                                {selectedFile && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={handleRotateImage}
+                                    disabled={loading}
+                                  >
+                                    Rotate 90&deg;
+                                  </button>
+                                )}
 
                                 <button
                                   type="button"

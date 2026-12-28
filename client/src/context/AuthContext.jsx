@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import apiClient from "../utils/apiClient";
 import { AuthContext } from "./useAuth";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "";
@@ -61,7 +62,7 @@ export function AuthProvider({ children }) {
     }
 
     try {
-      const res = await axios.get(`${BASE_URL}/api/auth/me`, {
+      const res = await apiClient.get("/api/auth/me", {
         headers: { Authorization: `Bearer ${token}` },
       });
       const restoredUser = res.data?.user || res.data;
@@ -100,8 +101,8 @@ export function AuthProvider({ children }) {
     const token = localStorage.getItem(TOKEN_KEY);
     if (!token) return undefined;
 
-    axios
-      .get(`${BASE_URL}/api/auth/me`, {
+    apiClient
+      .get("/api/auth/me", {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -135,32 +136,39 @@ export function AuthProvider({ children }) {
   }, [clearLocalSession]);
 
   useEffect(() => {
-    const interceptorId = axios.interceptors.response.use(
-      (response) => response,
-      (error) => {
-        const status = error.response?.status;
-        const requestUrl = error.config?.url || "";
-        const hadAuthHeader = Boolean(
-          error.config?.headers?.Authorization || error.config?.headers?.authorization
-        );
+    const handleUnauthorized = (error) => {
+      const status = error.response?.status;
+      const requestUrl = error.config?.url || "";
+      const hadAuthHeader = Boolean(
+        error.config?.headers?.Authorization || error.config?.headers?.authorization
+      );
 
-        if (
-          status === 401 &&
-          hadAuthHeader &&
-          !isAuthCredentialEndpoint(requestUrl) &&
-          !isLoggingOutRef.current
-        ) {
-          clearLocalSession();
-          window.dispatchEvent(new CustomEvent("olq:session-expired"));
-          navigate("/login?expired=true", { replace: true });
-        }
-
-        return Promise.reject(error);
+      if (
+        status === 401 &&
+        hadAuthHeader &&
+        !isAuthCredentialEndpoint(requestUrl) &&
+        !isLoggingOutRef.current
+      ) {
+        clearLocalSession();
+        window.dispatchEvent(new CustomEvent("olq:session-expired"));
+        navigate("/login?expired=true", { replace: true });
       }
+
+      return Promise.reject(error);
+    };
+
+    const axiosInterceptorId = axios.interceptors.response.use(
+      (response) => response,
+      handleUnauthorized
+    );
+    const clientInterceptorId = apiClient.interceptors.response.use(
+      (response) => response,
+      handleUnauthorized
     );
 
     return () => {
-      axios.interceptors.response.eject(interceptorId);
+      axios.interceptors.response.eject(axiosInterceptorId);
+      apiClient.interceptors.response.eject(clientInterceptorId);
     };
   }, [clearLocalSession, navigate]);
 

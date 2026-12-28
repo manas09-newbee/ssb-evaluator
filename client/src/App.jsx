@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
+import { warmUpServer } from "./utils/apiClient";
 import PIQPage from "./modules/interview/pages/PIQPage";
 import HomePage from "./modules/home/pages/HomePage";
 import PPDTPage from "./modules/ppdt/pages/PPDTPage";
@@ -37,6 +38,9 @@ function RouteTitleSync() {
   useEffect(() => {
     document.title = getPageTitle(pathname);
   }, [pathname]);
+  useEffect(() => {
+    warmUpServer();
+  }, []);
   return null;
 }
 

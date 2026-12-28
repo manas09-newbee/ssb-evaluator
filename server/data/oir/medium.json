@@ -1008,6 +1008,982 @@
     "source": "Original (OLQInsight)"
   },
   {
+    "id": "OIR-MEDIUM-AQ-001",
+    "question": "Rs. 420 is divided between two cadets in the ratio 3:4. What is the larger share?",
+    "options": [
+      "Rs. 210",
+      "Rs. 280",
+      "Rs. 240",
+      "Rs. 260"
+    ],
+    "correctAnswer": "Rs. 240",
+    "explanation": "Total ratio parts = 3 + 4 = 7. One part = 420/7 = Rs. 60. The larger share = 4 × 60 = Rs. 240.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-002",
+    "question": "Rs. 550 is divided between two cadets in the ratio 4:7. What is the smaller share?",
+    "options": [
+      "Rs. 240",
+      "Rs. 220",
+      "Rs. 200",
+      "Rs. 170"
+    ],
+    "correctAnswer": "Rs. 200",
+    "explanation": "Total ratio parts = 4 + 7 = 11. One part = 550/11 = Rs. 50. The smaller share = 4 × 50 = Rs. 200.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-003",
+    "question": "Rs. 630 is divided between two cadets in the ratio 2:7. What is the larger share?",
+    "options": [
+      "Rs. 510",
+      "Rs. 530",
+      "Rs. 490",
+      "Rs. 460"
+    ],
+    "correctAnswer": "Rs. 490",
+    "explanation": "Total ratio parts = 2 + 7 = 9. One part = 630/9 = Rs. 70. The larger share = 7 × 70 = Rs. 490.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-004",
+    "question": "Rs. 720 is divided between two cadets in the ratio 5:7. What is the smaller share?",
+    "options": [
+      "Rs. 270",
+      "Rs. 320",
+      "Rs. 340",
+      "Rs. 300"
+    ],
+    "correctAnswer": "Rs. 300",
+    "explanation": "Total ratio parts = 5 + 7 = 12. One part = 720/12 = Rs. 60. The smaller share = 5 × 60 = Rs. 300.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-005",
+    "question": "Rs. 840 is divided between two cadets in the ratio 5:9. What is the larger share?",
+    "options": [
+      "Rs. 510",
+      "Rs. 540",
+      "Rs. 560",
+      "Rs. 580"
+    ],
+    "correctAnswer": "Rs. 540",
+    "explanation": "Total ratio parts = 5 + 9 = 14. One part = 840/14 = Rs. 60. The larger share = 9 × 60 = Rs. 540.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-006",
+    "question": "An item bought for Rs. 400 is sold at a 15% profit. What is its selling price?",
+    "options": [
+      "Rs. 340",
+      "Rs. 460",
+      "Rs. 480",
+      "Rs. 435"
+    ],
+    "correctAnswer": "Rs. 460",
+    "explanation": "15% of 400 = Rs. 60. Selling Price = 400 + 60 = Rs. 460.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-007",
+    "question": "An item bought for Rs. 600 is sold at a 20% profit. What is its selling price?",
+    "options": [
+      "Rs. 720",
+      "Rs. 740",
+      "Rs. 695",
+      "Rs. 480"
+    ],
+    "correctAnswer": "Rs. 720",
+    "explanation": "20% of 600 = Rs. 120. Selling Price = 600 + 120 = Rs. 720.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-008",
+    "question": "An item bought for Rs. 750 is sold at a 12% loss. What is its selling price?",
+    "options": [
+      "Rs. 840",
+      "Rs. 680",
+      "Rs. 660",
+      "Rs. 635"
+    ],
+    "correctAnswer": "Rs. 660",
+    "explanation": "12% of 750 = Rs. 90. Selling Price = 750 − 90 = Rs. 660.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-009",
+    "question": "An item bought for Rs. 800 is sold at a 25% profit. What is its selling price?",
+    "options": [
+      "Rs. 1000",
+      "Rs. 975",
+      "Rs. 1020",
+      "Rs. 600"
+    ],
+    "correctAnswer": "Rs. 1000",
+    "explanation": "25% of 800 = Rs. 200. Selling Price = 800 + 200 = Rs. 1000.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-010",
+    "question": "An item bought for Rs. 900 is sold at a 10% loss. What is its selling price?",
+    "options": [
+      "Rs. 830",
+      "Rs. 785",
+      "Rs. 810",
+      "Rs. 990"
+    ],
+    "correctAnswer": "Rs. 810",
+    "explanation": "10% of 900 = Rs. 90. Selling Price = 900 − 90 = Rs. 810.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-011",
+    "question": "Squad A can complete a trench in 12 days and Squad B can complete it in 24 days. Working together, in how many days will they finish it?",
+    "options": [
+      "8 days",
+      "6 days",
+      "10 days",
+      "12 days"
+    ],
+    "correctAnswer": "8 days",
+    "explanation": "Combined 1-day work = 1/12 + 1/24 = (36)/288. Time taken together = (12 × 24) / (12 + 24) = 8 days.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-012",
+    "question": "Squad A can complete a trench in 10 days and Squad B can complete it in 15 days. Working together, in how many days will they finish it?",
+    "options": [
+      "8 days",
+      "4 days",
+      "6 days",
+      "10 days"
+    ],
+    "correctAnswer": "6 days",
+    "explanation": "Combined 1-day work = 1/10 + 1/15 = (25)/150. Time taken together = (10 × 15) / (10 + 15) = 6 days.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-013",
+    "question": "Squad A can complete a trench in 12 days and Squad B can complete it in 36 days. Working together, in how many days will they finish it?",
+    "options": [
+      "11 days",
+      "9 days",
+      "13 days",
+      "7 days"
+    ],
+    "correctAnswer": "9 days",
+    "explanation": "Combined 1-day work = 1/12 + 1/36 = (48)/432. Time taken together = (12 × 36) / (12 + 36) = 9 days.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-014",
+    "question": "Squad A can complete a trench in 20 days and Squad B can complete it in 30 days. Working together, in how many days will they finish it?",
+    "options": [
+      "12 days",
+      "16 days",
+      "14 days",
+      "10 days"
+    ],
+    "correctAnswer": "12 days",
+    "explanation": "Combined 1-day work = 1/20 + 1/30 = (50)/600. Time taken together = (20 × 30) / (20 + 30) = 12 days.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AQ-015",
+    "question": "Squad A can complete a trench in 15 days and Squad B can complete it in 30 days. Working together, in how many days will they finish it?",
+    "options": [
+      "12 days",
+      "10 days",
+      "14 days",
+      "8 days"
+    ],
+    "correctAnswer": "10 days",
+    "explanation": "Combined 1-day work = 1/15 + 1/30 = (45)/450. Time taken together = (15 × 30) / (15 + 30) = 10 days.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-001",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 2:30?",
+    "options": [
+      "120°",
+      "95°",
+      "105°",
+      "130°"
+    ],
+    "correctAnswer": "105°",
+    "explanation": "Angle = |30H − 5.5M| = |30(2) − 5.5(30)| = |60 − 165| = 105°. Smaller angle = 105°.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-002",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 3:20?",
+    "options": [
+      "35°",
+      "45°",
+      "20°",
+      "10°"
+    ],
+    "correctAnswer": "20°",
+    "explanation": "Angle = |30H − 5.5M| = |30(3) − 5.5(20)| = |90 − 110| = 20°. Smaller angle = 20°.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-003",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 4:10?",
+    "options": [
+      "55°",
+      "80°",
+      "65°",
+      "90°"
+    ],
+    "correctAnswer": "65°",
+    "explanation": "Angle = |30H − 5.5M| = |30(4) − 5.5(10)| = |120 − 55| = 65°. Smaller angle = 65°.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-004",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 5:40?",
+    "options": [
+      "85°",
+      "60°",
+      "70°",
+      "95°"
+    ],
+    "correctAnswer": "70°",
+    "explanation": "Angle = |30H − 5.5M| = |30(5) − 5.5(40)| = |150 − 220| = 70°. Smaller angle = 70°.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-005",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 7:20?",
+    "options": [
+      "90°",
+      "100°",
+      "125°",
+      "115°"
+    ],
+    "correctAnswer": "100°",
+    "explanation": "Angle = |30H − 5.5M| = |30(7) − 5.5(20)| = |210 − 110| = 100°. Smaller angle = 100°.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-006",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 8:30?",
+    "options": [
+      "100°",
+      "65°",
+      "75°",
+      "90°"
+    ],
+    "correctAnswer": "75°",
+    "explanation": "Angle = |30H − 5.5M| = |30(8) − 5.5(30)| = |240 − 165| = 75°. Smaller angle = 75°.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-007",
+    "question": "Find the missing number (?) following the row pattern: Row 1: (4, 5, 20) | Row 2: (6, 7, 42) | Row 3: (8, 9, ?).",
+    "options": [
+      "81",
+      "76",
+      "69",
+      "72"
+    ],
+    "correctAnswer": "72",
+    "explanation": "Each row follows (First × Second) = Third: 8 × 9 = 72.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-008",
+    "question": "Find the missing number (?) following the row pattern: Row 1: (3, 4, 25) | Row 2: (5, 12, 169) | Row 3: (6, 8, ?).",
+    "options": [
+      "100",
+      "109",
+      "104",
+      "97"
+    ],
+    "correctAnswer": "100",
+    "explanation": "Each row follows (First² + Second²) = Third: 6² + 8² = 36 + 64 = 100.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-009",
+    "question": "Find the missing number (?) following the row pattern: Row 1: (7, 3, 20) | Row 2: (9, 4, 26) | Row 3: (11, 5, ?).",
+    "options": [
+      "36",
+      "29",
+      "32",
+      "41"
+    ],
+    "correctAnswer": "32",
+    "explanation": "Each row follows 2 × (First + Second) = Third: 2 × (11 + 5) = 32.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-010",
+    "question": "Find the missing number (?) following the row pattern: Row 1: (5, 3, 16) | Row 2: (8, 2, 60) | Row 3: (7, 4, ?).",
+    "options": [
+      "33",
+      "42",
+      "37",
+      "30"
+    ],
+    "correctAnswer": "33",
+    "explanation": "Each row follows (First² − Second²) = Third: 7² − 4² = 49 − 16 = 33.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-011",
+    "question": "Find the missing number (?) following the row pattern: Row 1: (6, 4, 15) | Row 2: (8, 6, 21) | Row 3: (10, 4, ?).",
+    "options": [
+      "21",
+      "30",
+      "25",
+      "18"
+    ],
+    "correctAnswer": "21",
+    "explanation": "Each row follows 1.5 × (First + Second) = Third: 1.5 × (10 + 4) = 21.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-CC-012",
+    "question": "Find the missing number (?) following the row pattern: Row 1: (4, 3, 19) | Row 2: (5, 6, 35) | Row 3: (7, 4, ?).",
+    "options": [
+      "44",
+      "32",
+      "39",
+      "35"
+    ],
+    "correctAnswer": "35",
+    "explanation": "Each row follows (First × Second) + First = Third: (7 × 4) + 7 = 35.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-001",
+    "question": "Arrange in logical chronological order: (1) Written Exam, (2) Academy Training, (3) Notification, (4) Merit List, (5) SSB Interview",
+    "options": [
+      "3, 1, 4, 5, 2",
+      "3, 5, 1, 4, 2",
+      "3, 1, 5, 4, 2",
+      "1, 3, 5, 4, 2"
+    ],
+    "correctAnswer": "3, 1, 5, 4, 2",
+    "explanation": "Logical entry progression: Notification (3) → Written Exam (1) → SSB Interview (5) → Merit List (4) → Academy Training (2).",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-002",
+    "question": "Arrange in ascending order of Army officer rank: (1) Major, (2) Lieutenant, (3) Colonel, (4) Captain, (5) Brigadier",
+    "options": [
+      "2, 4, 1, 3, 5",
+      "2, 1, 4, 3, 5",
+      "2, 4, 3, 1, 5",
+      "4, 2, 1, 3, 5"
+    ],
+    "correctAnswer": "2, 4, 1, 3, 5",
+    "explanation": "Indian Army officer rank order from junior to senior: Lieutenant (2) → Captain (4) → Major (1) → Colonel (3) → Brigadier (5).",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-003",
+    "question": "Arrange from smallest to largest geographical unit: (1) State, (2) Village, (3) Country, (4) District, (5) Continent",
+    "options": [
+      "2, 4, 1, 3, 5",
+      "4, 2, 1, 3, 5",
+      "2, 1, 4, 3, 5",
+      "2, 4, 3, 1, 5"
+    ],
+    "correctAnswer": "2, 4, 1, 3, 5",
+    "explanation": "Increasing scale: Village (2) → District (4) → State (1) → Country (3) → Continent (5).",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-004",
+    "question": "Arrange in logical sequence of plant growth: (1) Fruit, (2) Seed, (3) Flower, (4) Sapling, (5) Tree",
+    "options": [
+      "4, 2, 5, 3, 1",
+      "2, 4, 3, 5, 1",
+      "2, 4, 5, 3, 1",
+      "2, 5, 4, 3, 1"
+    ],
+    "correctAnswer": "2, 4, 5, 3, 1",
+    "explanation": "Growth sequence: Seed (2) → Sapling (4) → Tree (5) → Flower (3) → Fruit (1).",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-005",
+    "question": "Arrange in ascending order of military formation size: (1) Battalion, (2) Section, (3) Platoon, (4) Brigade, (5) Company",
+    "options": [
+      "2, 3, 5, 1, 4",
+      "2, 5, 3, 1, 4",
+      "2, 3, 1, 5, 4",
+      "3, 2, 5, 1, 4"
+    ],
+    "correctAnswer": "2, 3, 5, 1, 4",
+    "explanation": "Standard army hierarchy smallest to largest: Section (2) → Platoon (3) → Company (5) → Battalion (1) → Brigade (4).",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-006",
+    "question": "Arrange in logical order of publishing a book: (1) Printing, (2) Writing, (3) Editing, (4) Distribution, (5) Binding",
+    "options": [
+      "3, 2, 1, 5, 4",
+      "2, 1, 3, 5, 4",
+      "2, 3, 1, 5, 4",
+      "2, 3, 5, 1, 4"
+    ],
+    "correctAnswer": "2, 3, 1, 5, 4",
+    "explanation": "Publishing workflow: Writing (2) → Editing (3) → Printing (1) → Binding (5) → Distribution (4).",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-007",
+    "question": "Rearrange the jumbled letters \"G L A R E N E\" to form a meaningful word (a senior military rank). What is the LAST letter of that word?",
+    "options": [
+      "G",
+      "L",
+      "E",
+      "N"
+    ],
+    "correctAnswer": "L",
+    "explanation": "Rearranging \"G L A R E N E\" forms \"GENERAL\", whose last letter is 'L'.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-008",
+    "question": "Rearrange the jumbled letters \"P A C S S O M\" to form a meaningful word (a navigation instrument). What is the LAST letter of that word?",
+    "options": [
+      "M",
+      "C",
+      "S",
+      "O"
+    ],
+    "correctAnswer": "S",
+    "explanation": "Rearranging \"P A C S S O M\" forms \"COMPASS\", whose last letter is 'S'.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-009",
+    "question": "Rearrange the jumbled letters \"R E A D L E\" to form a meaningful word (one who guides a team). What is the LAST letter of that word?",
+    "options": [
+      "L",
+      "A",
+      "R",
+      "E"
+    ],
+    "correctAnswer": "R",
+    "explanation": "Rearranging \"R E A D L E\" forms \"LEADER\", whose last letter is 'R'.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-010",
+    "question": "Rearrange the jumbled letters \"D A R E P A\" to form a meaningful word (a ceremonial military march). What is the LAST letter of that word?",
+    "options": [
+      "P",
+      "E",
+      "A",
+      "R"
+    ],
+    "correctAnswer": "E",
+    "explanation": "Rearranging \"D A R E P A\" forms \"PARADE\", whose last letter is 'E'.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-011",
+    "question": "Rearrange the jumbled letters \"C R A T F I R A\" to form a meaningful word (a flying machine). What is the LAST letter of that word?",
+    "options": [
+      "A",
+      "I",
+      "R",
+      "T"
+    ],
+    "correctAnswer": "T",
+    "explanation": "Rearranging \"C R A T F I R A\" forms \"AIRCRAFT\", whose last letter is 'T'.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-WL-012",
+    "question": "Rearrange the jumbled letters \"T E A L S H T\" to form a meaningful word (cautious, undetected movement). What is the LAST letter of that word?",
+    "options": [
+      "S",
+      "H",
+      "T",
+      "E"
+    ],
+    "correctAnswer": "H",
+    "explanation": "Rearranging \"T E A L S H T\" forms \"STEALTH\", whose last letter is 'H'.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-NS-008",
+    "question": "Find the next number in the series: 4, 7, 12, 19, 28, ?",
+    "options": [
+      "39",
+      "44",
+      "36",
+      "41"
+    ],
+    "correctAnswer": "39",
+    "explanation": "Consecutive differences increase by +2 each term (3, 5, 7, 9, 11). Next = 28 + 11 = 39.",
+    "category": "Number Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-NS-009",
+    "question": "Find the next number in the series: 6, 10, 17, 27, 40, ?",
+    "options": [
+      "58",
+      "53",
+      "56",
+      "61"
+    ],
+    "correctAnswer": "56",
+    "explanation": "Consecutive differences increase by +3 each term (4, 7, 10, 13, 16). Next = 40 + 16 = 56.",
+    "category": "Number Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-NS-010",
+    "question": "Find the next number in the series: 10, 15, 22, 31, 42, ?",
+    "options": [
+      "52",
+      "57",
+      "55",
+      "60"
+    ],
+    "correctAnswer": "55",
+    "explanation": "Consecutive differences increase by +2 each term (5, 7, 9, 11, 13). Next = 42 + 13 = 55.",
+    "category": "Number Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-NS-011",
+    "question": "Find the next number in the series: 7, 13, 23, 37, 55, ?",
+    "options": [
+      "77",
+      "79",
+      "82",
+      "74"
+    ],
+    "correctAnswer": "77",
+    "explanation": "Consecutive differences increase by +4 each term (6, 10, 14, 18, 22). Next = 55 + 22 = 77.",
+    "category": "Number Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-NS-012",
+    "question": "Find the next number in the series: 9, 11, 16, 24, 35, ?",
+    "options": [
+      "49",
+      "46",
+      "51",
+      "54"
+    ],
+    "correctAnswer": "49",
+    "explanation": "Consecutive differences increase by +3 each term (2, 5, 8, 11, 14). Next = 35 + 14 = 49.",
+    "category": "Number Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-MEDIUM-AS-008",
+    "question": "Find the next letter-pair in the series: AZ, CX, EV, GT, ?",
+    "options": [
+      "IQ",
+      "JR",
+      "HS",
+      "IR"
+    ],
+    "correctAnswer": "IR",
+    "explanation": "First letter shifts by +2 and second letter shifts by -2 at each step, yielding IR.",
+    "category": "Alphabet Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-AS-009",
+    "question": "Find the next letter-pair in the series: BY, EV, HS, KP, ?",
+    "options": [
+      "NL",
+      "OM",
+      "MN",
+      "NM"
+    ],
+    "correctAnswer": "NM",
+    "explanation": "First letter shifts by +3 and second letter shifts by -3 at each step, yielding NM.",
+    "category": "Alphabet Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-AS-010",
+    "question": "Find the next letter-pair in the series: CW, ET, GQ, IN, ?",
+    "options": [
+      "KJ",
+      "KK",
+      "JL",
+      "LK"
+    ],
+    "correctAnswer": "KK",
+    "explanation": "First letter shifts by +2 and second letter shifts by -3 at each step, yielding KK.",
+    "category": "Alphabet Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-AS-011",
+    "question": "Find the next letter-pair in the series: DX, HV, LT, PR, ?",
+    "options": [
+      "TP",
+      "SQ",
+      "UP",
+      "TO"
+    ],
+    "correctAnswer": "TP",
+    "explanation": "First letter shifts by +4 and second letter shifts by -2 at each step, yielding TP.",
+    "category": "Alphabet Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-CD-008",
+    "question": "In a code system, \"SIGNAL\" is encoded as \"THHMBK\". Using the exact same rule, how is \"TARGET\" encoded?",
+    "options": [
+      "UZSFFS",
+      "TARGET",
+      "UYSEFR",
+      "VZTFGS"
+    ],
+    "correctAnswer": "UZSFFS",
+    "explanation": "Odd-indexed letters shift by +1 and even-indexed letters shift by -1. Applying this alternating pattern to \"TARGET\" gives \"UZSFFS\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-CD-009",
+    "question": "In a code system, \"PATROL\" is encoded as \"RZVQQK\". Using the exact same rule, how is \"BRIDGE\" encoded?",
+    "options": [
+      "EQLCJD",
+      "DQKCID",
+      "CRJDHE",
+      "DPKBIC"
+    ],
+    "correctAnswer": "DQKCID",
+    "explanation": "Odd-indexed letters shift by +2 and even-indexed letters shift by -1. Applying this alternating pattern to \"BRIDGE\" gives \"DQKCID\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-CD-010",
+    "question": "In a code system, \"OFFICER\" is encoded as \"PHGKDGS\". Using the exact same rule, how is \"COMMAND\" encoded?",
+    "options": [
+      "CRMPAQD",
+      "EQOOCPF",
+      "DQNOBPE",
+      "DPNNBOE"
+    ],
+    "correctAnswer": "DQNOBPE",
+    "explanation": "Odd-indexed letters shift by +1 and even-indexed letters shift by +2. Applying this alternating pattern to \"COMMAND\" gives \"DQNOBPE\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-CD-011",
+    "question": "In a code system, \"DEFENCE\" is encoded as \"FCHCPAG\". Using the exact same rule, how is \"COURAGE\" encoded?",
+    "options": [
+      "FMXPDEH",
+      "EMWPCEG",
+      "ELWOCDG",
+      "DNVQBFF"
+    ],
+    "correctAnswer": "EMWPCEG",
+    "explanation": "Odd-indexed letters shift by +2 and even-indexed letters shift by -2. Applying this alternating pattern to \"COURAGE\" gives \"EMWPCEG\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-CD-012",
+    "question": "In a code system, \"SOLDIER\" is encoded as \"VNOCLDU\". Using the exact same rule, how is \"CAPTAIN\" encoded?",
+    "options": [
+      "EARTCIP",
+      "FYSRDGQ",
+      "GZTSEHR",
+      "FZSSDHQ"
+    ],
+    "correctAnswer": "FZSSDHQ",
+    "explanation": "Odd-indexed letters shift by +3 and even-indexed letters shift by -1. Applying this alternating pattern to \"CAPTAIN\" gives \"FZSSDHQ\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-DD-008",
+    "question": "A patrol moves 12 km North, 9 km East, 4 km South, and 3 km West. How far is it from the base camp?",
+    "options": [
+      "10 km",
+      "12 km",
+      "8 km",
+      "14 km"
+    ],
+    "correctAnswer": "10 km",
+    "explanation": "Net North = 12 − 4 = 8 km; Net East = 9 − 3 = 6 km. Shortest distance = √(8² + 6²) = 10 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-DD-009",
+    "question": "A patrol moves 15 km North, 16 km East, 3 km South, and 7 km West. How far is it from the base camp?",
+    "options": [
+      "21 km",
+      "15 km",
+      "13 km",
+      "17 km"
+    ],
+    "correctAnswer": "15 km",
+    "explanation": "Net North = 15 − 3 = 12 km; Net East = 16 − 7 = 9 km. Shortest distance = √(12² + 9²) = 15 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-DD-010",
+    "question": "A patrol moves 10 km North, 18 km East, 5 km South, and 6 km West. How far is it from the base camp?",
+    "options": [
+      "11 km",
+      "17 km",
+      "15 km",
+      "13 km"
+    ],
+    "correctAnswer": "13 km",
+    "explanation": "Net North = 10 − 5 = 5 km; Net East = 18 − 6 = 12 km. Shortest distance = √(5² + 12²) = 13 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-DD-011",
+    "question": "A patrol moves 20 km North, 14 km East, 5 km South, and 6 km West. How far is it from the base camp?",
+    "options": [
+      "23 km",
+      "19 km",
+      "15 km",
+      "17 km"
+    ],
+    "correctAnswer": "17 km",
+    "explanation": "Net North = 20 − 5 = 15 km; Net East = 14 − 6 = 8 km. Shortest distance = √(15² + 8²) = 17 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-RO-008",
+    "question": "In a line of 52 candidates, Ananya is 13th from the left and Rohan is 16th from the right. How many candidates stand strictly between them?",
+    "options": [
+      "25",
+      "24",
+      "22",
+      "23"
+    ],
+    "correctAnswer": "23",
+    "explanation": "Rohan from left = 52 − 16 + 1 = 37. Strictly between 13 and 37 = 37 − 13 − 1 = 23.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-RO-009",
+    "question": "In a line of 60 candidates, Ananya is 17th from the left and Rohan is 21st from the right. How many candidates stand strictly between them?",
+    "options": [
+      "24",
+      "23",
+      "21",
+      "22"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Rohan from left = 60 − 21 + 1 = 40. Strictly between 17 and 40 = 40 − 17 − 1 = 22.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-RO-010",
+    "question": "In a line of 45 candidates, Ananya is 11th from the left and Rohan is 15th from the right. How many candidates stand strictly between them?",
+    "options": [
+      "20",
+      "18",
+      "21",
+      "19"
+    ],
+    "correctAnswer": "19",
+    "explanation": "Rohan from left = 45 − 15 + 1 = 31. Strictly between 11 and 31 = 31 − 11 − 1 = 19.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-MEDIUM-RO-011",
+    "question": "In a line of 58 candidates, Ananya is 14th from the left and Rohan is 19th from the right. How many candidates stand strictly between them?",
+    "options": [
+      "27",
+      "24",
+      "26",
+      "25"
+    ],
+    "correctAnswer": "25",
+    "explanation": "Rohan from left = 58 − 19 + 1 = 40. Strictly between 14 and 40 = 40 − 14 − 1 = 25.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)"
+  },
+  {
     "id": "OIR-MEDIUM-SR-001",
     "question": "Spatial Puzzle M1: Which option shows the given figure rotated 270° clockwise in the plane (without flipping it over)? (equivalent to 90° counter-clockwise)",
     "options": [
@@ -1762,5 +2738,491 @@
     "source": "Original (OLQInsight)",
     "diagram": "/oir_images/OIR-MEDIUM-EF-007.svg",
     "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-MW-008",
+    "question": "Mirror Image Set M8: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Stepped Arrow, accent dot, and bar uniquely matches Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-MW-008.svg",
+    "diagramAlt": "Asymmetric Stepped Arrow figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-MW-009",
+    "question": "Water Image Set M9: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Asymmetric Wing, accent dot, and bar uniquely matches Figure B.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-MW-009.svg",
+    "diagramAlt": "Asymmetric Asymmetric Wing figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-MW-010",
+    "question": "Mirror Image Set M10: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Signal Wrench, accent dot, and bar uniquely matches Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-MW-010.svg",
+    "diagramAlt": "Asymmetric Signal Wrench figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-MW-011",
+    "question": "Water Image Set M11: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Bent Shield, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-MW-011.svg",
+    "diagramAlt": "Asymmetric Bent Shield figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-MW-012",
+    "question": "Mirror Image Set M12: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Flag Crest, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-MW-012.svg",
+    "diagramAlt": "Asymmetric Flag Crest figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-MW-013",
+    "question": "Water Image Set M13: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Hooked L-Bracket, accent dot, and bar uniquely matches Figure B.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-MW-013.svg",
+    "diagramAlt": "Asymmetric Hooked L-Bracket figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-SR-008",
+    "question": "Spatial Rotation M8: Which option (A–D) shows figure (X) rotated exactly 90° clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "A pure 90° clockwise rotation preserves handedness (no mirror inversion) and moves the Stepped Arrow, accent dot, and bar to the exact orientation shown in Figure A.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-SR-008.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-SR-009",
+    "question": "Spatial Rotation M9: Which option (A–D) shows figure (X) rotated exactly 180° without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A pure 180° rotation preserves handedness (no mirror inversion) and moves the Asymmetric Wing, accent dot, and bar to the exact orientation shown in Figure C.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-SR-009.svg",
+    "diagramAlt": "Target figure (X) to rotate 180°, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-SR-010",
+    "question": "Spatial Rotation M10: Which option (A–D) shows figure (X) rotated exactly 90° counter-clockwise (270° CW) without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A pure 90° counter-clockwise (270° CW) rotation preserves handedness (no mirror inversion) and moves the Signal Wrench, accent dot, and bar to the exact orientation shown in Figure C.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-SR-010.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° counter-clockwise (270° CW), with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-SR-011",
+    "question": "Spatial Rotation M11: Which option (A–D) shows figure (X) rotated exactly 90° clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A pure 90° clockwise rotation preserves handedness (no mirror inversion) and moves the Bent Shield, accent dot, and bar to the exact orientation shown in Figure D.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-SR-011.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-SR-012",
+    "question": "Spatial Rotation M12: Which option (A–D) shows figure (X) rotated exactly 90° counter-clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A pure 90° counter-clockwise rotation preserves handedness (no mirror inversion) and moves the Flag Crest, accent dot, and bar to the exact orientation shown in Figure C.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-SR-012.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° counter-clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-CB-008",
+    "question": "Cube Net M8: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"3\"?",
+    "options": [
+      "1",
+      "6",
+      "4",
+      "2"
+    ],
+    "correctAnswer": "2",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (4↔6, 1↔5) and the two side wings fold opposite each other (3↔2). Thus \"3\" is opposite \"2\".",
+    "category": "Cube and Dice",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-CB-008.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels 4, 3, 1, 2, 6, 5, highlighting face 3."
+  },
+  {
+    "id": "OIR-MEDIUM-CB-009",
+    "question": "Cube Net M9: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"S\"?",
+    "options": [
+      "R",
+      "P",
+      "Q",
+      "T"
+    ],
+    "correctAnswer": "R",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (T↔U, S↔R) and the two side wings fold opposite each other (Q↔P). Thus \"S\" is opposite \"R\".",
+    "category": "Cube and Dice",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-CB-009.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels T, Q, S, P, U, R, highlighting face S."
+  },
+  {
+    "id": "OIR-MEDIUM-CB-010",
+    "question": "Cube Net M10: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"X\"?",
+    "options": [
+      "K",
+      "M",
+      "N",
+      "L"
+    ],
+    "correctAnswer": "M",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (X↔M, N↔O) and the two side wings fold opposite each other (K↔L). Thus \"X\" is opposite \"M\".",
+    "category": "Cube and Dice",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-CB-010.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels X, K, N, L, M, O, highlighting face X."
+  },
+  {
+    "id": "OIR-MEDIUM-CB-011",
+    "question": "A solid 5×5×5 cube has all 6 outer faces painted as shown and cut into 125 equal unit cubes. How many unit cubes have exactly 2 painted faces?",
+    "options": [
+      "48",
+      "24",
+      "54",
+      "36"
+    ],
+    "correctAnswer": "36",
+    "explanation": "All 6 outer faces are painted. Unit cubes with exactly 2 painted faces lie along the 12 edges excluding corners: 12 × (n − 2) = 12 × (5 − 2) = 36.",
+    "category": "Cube and Dice",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-CB-011.svg",
+    "diagramAlt": "Isometric diagram of a painted 5 by 5 by 5 cube divided into 125 unit cubes."
+  },
+  {
+    "id": "OIR-MEDIUM-CB-012",
+    "question": "A solid 6×6×6 cube has all 6 outer faces painted as shown and cut into 216 equal unit cubes. How many unit cubes have exactly 1 painted face?",
+    "options": [
+      "48",
+      "72",
+      "96",
+      "216"
+    ],
+    "correctAnswer": "96",
+    "explanation": "All 6 outer faces are painted. Unit cubes with exactly 1 painted face lie in the interior of the 6 faces: 6 × (n − 2)² = 6 × (6 − 2)² = 96.",
+    "category": "Cube and Dice",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-CB-012.svg",
+    "diagramAlt": "Isometric diagram of a painted 6 by 6 by 6 cube divided into 216 unit cubes."
+  },
+  {
+    "id": "OIR-MEDIUM-FS-008",
+    "question": "Figure Series M8: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "At every step, the pointer rotates +45° CW while gold dot advances +90° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-FS-008.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-FS-009",
+    "question": "Figure Series M9: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "At every step, the pointer rotates +90° CW while gold dot moves −45° CCW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-FS-009.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-FS-010",
+    "question": "Figure Series M10: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "At every step, the pointer rotates +135° CW while gold dot moves +45° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-FS-010.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-FS-011",
+    "question": "Figure Series M11: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "At every step, the pointer rotates −90° CCW while gold dot moves +135° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-FS-011.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-FS-012",
+    "question": "Figure Series M12: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "At every step, the pointer rotates +45° CW while gold dot moves −90° CCW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-FS-012.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-PF-008",
+    "question": "Paper Folding M8: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-PF-008.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-PF-009",
+    "question": "Paper Folding M9: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure B.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-PF-009.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-PF-010",
+    "question": "Paper Folding M10: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-PF-010.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-PF-011",
+    "question": "Paper Folding M11: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure D.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-PF-011.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-PF-012",
+    "question": "Paper Folding M12: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure B.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-PF-012.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-MEDIUM-PF-013",
+    "question": "Paper Folding M13: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Medium",
+    "marks": 2,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-MEDIUM-PF-013.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
   }
 ]

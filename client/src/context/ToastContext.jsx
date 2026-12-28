@@ -89,14 +89,23 @@ export function ToastProvider({ children }) {
         duration: 0,
       });
     };
+    const onServerWaking = () => {
+      showToast("Evaluation server is waking up — retrying automatically…", {
+        type: "info",
+        title: "Reconnecting",
+        duration: 4500,
+      });
+    };
 
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
     window.addEventListener("olq:session-expired", onSessionExpired);
+    window.addEventListener("olq:server-waking", onServerWaking);
     return () => {
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("olq:session-expired", onSessionExpired);
+      window.removeEventListener("olq:server-waking", onServerWaking);
     };
   }, [showToast]);
 

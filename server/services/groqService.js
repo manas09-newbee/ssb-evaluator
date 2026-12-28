@@ -296,10 +296,93 @@ function isRecoverableFormatError(err) {
   );
 }
 
+const DEFAULT_CIRCUIT_COOLDOWN_MS = 90000;
+
+const providerCircuits = {
+  gemini: { consecutiveFailures: 0, openUntil: 0, lastReason: null },
+  groq: { consecutiveFailures: 0, openUntil: 0, lastReason: null },
+};
+
+function getCircuitCooldownMs() {
+  const parsed = Number.parseInt(String(process.env.AI_CIRCUIT_COOLDOWN_MS || ""), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_CIRCUIT_COOLDOWN_MS;
+}
+
+function isCircuitTrippingError(err) {
+  if (!err) return false;
+  const status = err.statusCode || err.status;
+  if (status === 429 || status === 502 || status === 503 || status === 504) return true;
+  if (err.code === "AI_TIMEOUT") return true;
+  const msg = String(err.message || "").toLowerCase();
+  return msg.includes("429") || msg.includes("rate limit") || msg.includes("quota") || msg.includes("resource_exhausted");
+}
+
+function recordProviderSuccess(provider) {
+  const circuit = providerCircuits[provider];
+  if (!circuit) return;
+  circuit.consecutiveFailures = 0;
+  circuit.openUntil = 0;
+  circuit.lastReason = null;
+}
+
+function recordProviderFailure(provider, err) {
+  const circuit = providerCircuits[provider];
+  if (!circuit || !isCircuitTrippingError(err)) return;
+  const status = err?.statusCode || err?.status;
+  const msg = String(err?.message || "").toLowerCase();
+  const isRateLimit = status === 429 || msg.includes("429") || msg.includes("rate limit") || msg.includes("quota") || msg.includes("resource_exhausted");
+
+  circuit.consecutiveFailures += 1;
+  circuit.lastReason = sanitizeDiagnosticText(err?.message);
+
+  // Open immediately on 429/quota exhaustion, or after 2 consecutive timeouts/5xx
+  if (isRateLimit || circuit.consecutiveFailures >= 2) {
+    circuit.openUntil = Date.now() + getCircuitCooldownMs();
+    console.warn(
+      `[AI Circuit] Opened ${provider} circuit for ${getCircuitCooldownMs()}ms (${circuit.lastReason})`
+    );
+  }
+}
+
+function isProviderCircuitOpen(provider) {
+  const circuit = providerCircuits[provider];
+  if (!circuit || !circuit.openUntil) return false;
+  if (Date.now() >= circuit.openUntil) {
+    circuit.openUntil = 0;
+    circuit.consecutiveFailures = 0;
+    return false;
+  }
+  return true;
+}
+
+function resetProviderCircuits() {
+  for (const key of Object.keys(providerCircuits)) {
+    providerCircuits[key] = { consecutiveFailures: 0, openUntil: 0, lastReason: null };
+  }
+}
+
+function getProviderCircuitState() {
+  const now = Date.now();
+  return {
+    gemini: {
+      open: isProviderCircuitOpen("gemini"),
+      remainingMs: Math.max(0, providerCircuits.gemini.openUntil - now),
+      consecutiveFailures: providerCircuits.gemini.consecutiveFailures,
+      lastReason: providerCircuits.gemini.lastReason,
+    },
+    groq: {
+      open: isProviderCircuitOpen("groq"),
+      remainingMs: Math.max(0, providerCircuits.groq.openUntil - now),
+      consecutiveFailures: providerCircuits.groq.consecutiveFailures,
+      lastReason: providerCircuits.groq.lastReason,
+    },
+  };
+}
+
 /**
- * Unified Gemini-primary, Groq-fallback executor with Zod schema validation,
+ * Unified Gemini/Groq resilient executor with Zod schema validation,
  * AbortController timeout cancellation, bounded concurrency, optional single-flight coalescing,
- * and at most ONE controlled JSON repair/regeneration retry per provider.
+ * per-provider circuit breaker failover, and at most ONE controlled JSON repair/regeneration retry per provider.
  */
 async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = null, timeoutMsArg = 20000) {
   let geminiCall = geminiCallOrOpts;
@@ -314,6 +397,7 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
   let groqOptions = {};
   let repairPromptBuilder = null;
   let label = null;
+  let primaryProvider = "gemini";
 
   if (typeof geminiCallOrOpts === "object" && geminiCallOrOpts !== null) {
     geminiCall = geminiCallOrOpts.geminiCall;
@@ -331,12 +415,13 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
         ? geminiCallOrOpts.repairPromptBuilder
         : null;
     label = geminiCallOrOpts.label || null;
+    primaryProvider = geminiCallOrOpts.primaryProvider === "groq" ? "groq" : "gemini";
   } else {
     groqTimeoutMs = timeoutMs;
   }
 
   return runSingleFlight(dedupeKey, async () => {
-    const hasGemini = Boolean(getGeminiApiKey());
+    const hasGemini = Boolean(getGeminiApiKey()) && typeof geminiCall === "function";
     const hasGroq = Boolean(getGroqApiKey());
 
     if (!hasGemini && !hasGroq) {
@@ -348,11 +433,12 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
       throw configErr;
     }
 
-    let geminiError = null;
-    let geminiDurationMs = 0;
-    let geminiRetried = false;
+    const stats = {
+      gemini: { error: null, durationMs: 0, retried: false, skippedByCircuit: false },
+      groq: { error: null, durationMs: 0, retried: false, skippedByCircuit: false },
+    };
 
-    if (hasGemini && typeof geminiCall === "function") {
+    const runGemini = async () => {
       const gStart = Date.now();
       let lastGeminiRaw = "";
       try {
@@ -361,12 +447,13 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
           signal
         );
         const validated = validateOutput(lastGeminiRaw, schema);
-        geminiDurationMs = Date.now() - gStart;
+        stats.gemini.durationMs = Date.now() - gStart;
+        recordProviderSuccess("gemini");
         return returnMetadata
           ? {
               data: validated,
               provider: "gemini",
-              durationMs: geminiDurationMs,
+              durationMs: stats.gemini.durationMs,
               retryUsed: false,
             }
           : validated;
@@ -374,16 +461,17 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
         if (err.code === "AI_OVERLOADED" || err.code === "AI_ABORTED") {
           throw err;
         }
-        geminiError = err;
-        geminiDurationMs = Date.now() - gStart;
+        stats.gemini.error = err;
+        stats.gemini.durationMs = Date.now() - gStart;
+        recordProviderFailure("gemini", err);
         console.warn(
-          `[AI Fallback]${label ? ` [${label}]` : ""} Gemini failed (${geminiDurationMs}ms):`,
+          `[AI Fallback]${label ? ` [${label}]` : ""} Gemini failed (${stats.gemini.durationMs}ms):`,
           sanitizeDiagnosticText(err.message)
         );
 
         // Controlled single retry ONLY on JSON/schema/truncation failure (never on timeout, 429, 4xx, or abort)
         if (isRecoverableFormatError(err)) {
-          geminiRetried = true;
+          stats.gemini.retried = true;
           const retryStart = Date.now();
           try {
             const retryText = await aiSemaphore.run(
@@ -397,12 +485,13 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
               signal
             );
             const validatedRetry = validateOutput(retryText, schema);
-            geminiDurationMs += Date.now() - retryStart;
+            stats.gemini.durationMs += Date.now() - retryStart;
+            recordProviderSuccess("gemini");
             return returnMetadata
               ? {
                   data: validatedRetry,
                   provider: "gemini",
-                  durationMs: geminiDurationMs,
+                  durationMs: stats.gemini.durationMs,
                   retryUsed: true,
                 }
               : validatedRetry;
@@ -410,23 +499,22 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
             if (retryErr.code === "AI_OVERLOADED" || retryErr.code === "AI_ABORTED") {
               throw retryErr;
             }
-            geminiError = retryErr;
-            geminiDurationMs += Date.now() - retryStart;
+            stats.gemini.error = retryErr;
+            stats.gemini.durationMs += Date.now() - retryStart;
+            recordProviderFailure("gemini", retryErr);
             console.warn(
               `[AI Fallback]${label ? ` [${label}]` : ""} Gemini retry failed (${Date.now() - retryStart}ms):`,
               sanitizeDiagnosticText(retryErr.message)
             );
           }
         }
+        return null;
       }
-    }
+    };
 
-    if (hasGroq) {
+    const runGroq = async () => {
       const qStart = Date.now();
-      let groqError = null;
-      let groqRetried = false;
       let lastGroqRaw = "";
-
       try {
         lastGroqRaw = await aiSemaphore.run(
           () =>
@@ -443,12 +531,13 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
           signal
         );
         const validatedGroq = validateOutput(lastGroqRaw, schema);
-        const qDuration = Date.now() - qStart;
+        stats.groq.durationMs = Date.now() - qStart;
+        recordProviderSuccess("groq");
         return returnMetadata
           ? {
               data: validatedGroq,
               provider: "groq",
-              durationMs: qDuration,
+              durationMs: stats.groq.durationMs,
               retryUsed: false,
             }
           : validatedGroq;
@@ -456,15 +545,17 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
         if (err.code === "AI_OVERLOADED" || err.code === "AI_ABORTED") {
           throw err;
         }
-        groqError = err;
+        stats.groq.error = err;
+        stats.groq.durationMs = Date.now() - qStart;
+        recordProviderFailure("groq", err);
         console.warn(
-          `[AI Fallback]${label ? ` [${label}]` : ""} Groq failed (${Date.now() - qStart}ms):`,
+          `[AI Fallback]${label ? ` [${label}]` : ""} Groq failed (${stats.groq.durationMs}ms):`,
           sanitizeDiagnosticText(err.message)
         );
 
         // At most ONE controlled repair/regeneration retry on JSON/schema/truncation failure
         if (isRecoverableFormatError(err)) {
-          groqRetried = true;
+          stats.groq.retried = true;
           const retryStart = Date.now();
           const retryPrompt = repairPromptBuilder
             ? repairPromptBuilder(lastGroqRaw, sanitizeDiagnosticText(err.message))
@@ -489,12 +580,13 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
               signal
             );
             const validatedGroqRetry = validateOutput(retryGroqText, schema);
-            const qTotal = Date.now() - qStart;
+            stats.groq.durationMs = Date.now() - qStart;
+            recordProviderSuccess("groq");
             return returnMetadata
               ? {
                   data: validatedGroqRetry,
                   provider: "groq",
-                  durationMs: qTotal,
+                  durationMs: stats.groq.durationMs,
                   retryUsed: true,
                 }
               : validatedGroqRetry;
@@ -502,46 +594,81 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
             if (retryErr.code === "AI_OVERLOADED" || retryErr.code === "AI_ABORTED") {
               throw retryErr;
             }
-            groqError = retryErr;
+            stats.groq.error = retryErr;
+            stats.groq.durationMs = Date.now() - qStart;
+            recordProviderFailure("groq", retryErr);
             console.error(
               `[AI Fallback]${label ? ` [${label}]` : ""} Groq retry failed (${Date.now() - retryStart}ms):`,
               sanitizeDiagnosticText(retryErr.message)
             );
           }
         }
+        return null;
       }
+    };
 
-      const groqDurationMs = Date.now() - qStart;
+    // Build ordered execution plan respecting primaryProvider and circuit breaker state
+    const preferredOrder = primaryProvider === "groq" ? ["groq", "gemini"] : ["gemini", "groq"];
+    const availableOrder = preferredOrder.filter((p) => (p === "gemini" ? hasGemini : hasGroq));
+
+    // If the first provider's circuit is open and a healthy backup exists, promote the backup
+    const executionOrder = [...availableOrder];
+    if (
+      executionOrder.length === 2 &&
+      isProviderCircuitOpen(executionOrder[0]) &&
+      !isProviderCircuitOpen(executionOrder[1])
+    ) {
+      stats[executionOrder[0]].skippedByCircuit = true;
+      executionOrder.reverse();
+    }
+
+    for (const provider of executionOrder) {
+      const outcome = provider === "gemini" ? await runGemini() : await runGroq();
+      if (outcome !== null) {
+        return outcome;
+      }
+    }
+
+    const geminiError = stats.gemini.error;
+    const groqError = stats.groq.error;
+
+    if (hasGroq) {
       const geminiDiag = geminiError
         ? sanitizeDiagnosticText(geminiError.message)
+        : stats.gemini.skippedByCircuit
+        ? "circuit_open"
         : hasGemini
         ? "skipped"
         : "unconfigured";
-      const groqDiag = sanitizeDiagnosticText(groqError?.message);
+      const groqDiag = groqError
+        ? sanitizeDiagnosticText(groqError.message)
+        : stats.groq.skippedByCircuit
+        ? "circuit_open"
+        : "failed";
       const combinedErr = new Error(
         `AI evaluation failed across providers (Gemini: ${geminiDiag}; Groq: ${groqDiag}).`
       );
       combinedErr.code =
-        groqError?.code === "AI_TIMEOUT" && geminiError?.code === "AI_TIMEOUT"
+        groqError?.code === "AI_TIMEOUT" && (!hasGemini || geminiError?.code === "AI_TIMEOUT")
           ? "AI_TIMEOUT"
-          : groqError?.code === "AI_TRUNCATED"
+          : groqError?.code === "AI_TRUNCATED" || geminiError?.code === "AI_TRUNCATED"
           ? "AI_TRUNCATED"
           : "AI_EVALUATION_FAILED";
       combinedErr.statusCode = combinedErr.code === "AI_TIMEOUT" ? 504 : 502;
       combinedErr.diagnostics = {
         gemini: {
           configured: hasGemini,
-          code: geminiError?.code || (hasGemini ? "SKIPPED" : "UNCONFIGURED"),
+          code: geminiError?.code || (stats.gemini.skippedByCircuit ? "CIRCUIT_OPEN" : hasGemini ? "SKIPPED" : "UNCONFIGURED"),
           reason: geminiDiag,
-          durationMs: geminiDurationMs,
-          retried: geminiRetried,
+          durationMs: stats.gemini.durationMs,
+          retried: stats.gemini.retried,
         },
         groq: {
           configured: true,
           code: groqError?.code || "AI_EVALUATION_FAILED",
           reason: groqDiag,
-          durationMs: groqDurationMs,
-          retried: groqRetried,
+          durationMs: stats.groq.durationMs,
+          retried: stats.groq.retried,
         },
       };
       throw combinedErr;
@@ -563,8 +690,8 @@ async function callWithFallback(geminiCallOrOpts, promptArg, imageBase64Arg = nu
         configured: hasGemini,
         code: geminiError?.code || "AI_EVALUATION_FAILED",
         reason: geminiDiag,
-        durationMs: geminiDurationMs,
-        retried: geminiRetried,
+        durationMs: stats.gemini.durationMs,
+        retried: stats.gemini.retried,
       },
       groq: {
         configured: false,
@@ -588,4 +715,7 @@ module.exports = {
   getGroqTextModel,
   getGroqVisionModel,
   getGroqWhisperModel,
+  resetProviderCircuits,
+  getProviderCircuitState,
+  isProviderCircuitOpen,
 };

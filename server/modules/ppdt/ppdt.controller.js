@@ -40,6 +40,48 @@ async function claimNextAttemptNumber(userId) {
   return maxExistingAttempt + 1;
 }
 
+const ocrStory = async (req, res, next) => {
+  try {
+    const parsed = ppdtServices.ppdtOcrRequestSchema.safeParse(req.body || {});
+    if (!parsed.success) {
+      return res.status(400).json({
+        code: "INVALID_IMAGE",
+        message: parsed.error.issues[0]?.message || "Handwritten story image is required.",
+      });
+    }
+
+    const { image, pictureId } = parsed.data;
+    const result = await ppdtServices.extractHandwritingOcr(image, {
+      userId: req.user?._id,
+      pictureId: pictureId || "unknown_picture",
+    });
+
+    return res.status(200).json(result);
+  } catch (error) {
+    if (isDatabaseError(error)) return next(error);
+
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({
+        code: error.code || "PPDT_OCR_ERROR",
+        message: error.message,
+      });
+    }
+
+    if (error.code === "AI_UNCONFIGURED") {
+      return res.status(503).json({
+        code: "AI_UNCONFIGURED",
+        message: "AI OCR service is not configured on the server.",
+      });
+    }
+
+    console.error("[PPDT OCR Error]:", error.message);
+    return res.status(502).json({
+      code: "AI_EVALUATION_FAILED",
+      message: "Failed to transcribe the handwritten story. Please ensure clear lighting and try again.",
+    });
+  }
+};
+
 const evaluateStory = async (req, res, next) => {
   try {
     const parsed = ppdtServices.ppdtRequestSchema.safeParse(req.body || {});
@@ -49,7 +91,7 @@ const evaluateStory = async (req, res, next) => {
       });
     }
 
-    const { image, piqId, pictureId } = parsed.data;
+    const { image, transcription, handwritingScore, piqId, pictureId } = parsed.data;
     const effectiveUserId = req.user?._id;
     let effectivePiqId = piqId || null;
 
@@ -74,11 +116,17 @@ const evaluateStory = async (req, res, next) => {
       }
     }
 
-    // Validate image & run AI evaluation (throws structured error on bad image or AI failure)
-    const result = await ppdtServices.evaluateHandwrittenStory(image, {
-      userId: effectiveUserId,
-      pictureId: pictureId || "unknown_picture",
-    });
+    // Fast Stage-2 text grading when transcription is supplied, or single-shot image OCR+grading
+    const result =
+      transcription && !image
+        ? await ppdtServices.gradeTranscribedStory(transcription, handwritingScore, {
+            userId: effectiveUserId,
+            pictureId: pictureId || "unknown_picture",
+          })
+        : await ppdtServices.evaluateHandwrittenStory(image, {
+            userId: effectiveUserId,
+            pictureId: pictureId || "unknown_picture",
+          });
 
     let reportDoc = null;
     for (let retry = 0; retry < 5; retry++) {
@@ -217,6 +265,7 @@ const getPpdtImages = (req, res) => {
 };
 
 module.exports = {
+  ocrStory,
   evaluateStory,
   getPpdtHistory,
   getPpdtImages,

@@ -1008,6 +1008,982 @@
     "source": "Original (OLQInsight)"
   },
   {
+    "id": "OIR-EASY-AQ-001",
+    "question": "What is 15% of 240?",
+    "options": [
+      "32",
+      "36",
+      "42",
+      "48"
+    ],
+    "correctAnswer": "36",
+    "explanation": "15% of 240 = (15 × 240) / 100 = 36.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-002",
+    "question": "What is 25% of 360?",
+    "options": [
+      "102",
+      "90",
+      "96",
+      "86"
+    ],
+    "correctAnswer": "90",
+    "explanation": "25% of 360 = (25 × 360) / 100 = 90.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-003",
+    "question": "What is 35% of 400?",
+    "options": [
+      "136",
+      "140",
+      "146",
+      "152"
+    ],
+    "correctAnswer": "140",
+    "explanation": "35% of 400 = (35 × 400) / 100 = 140.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-004",
+    "question": "What is 12% of 250?",
+    "options": [
+      "30",
+      "26",
+      "42",
+      "36"
+    ],
+    "correctAnswer": "30",
+    "explanation": "12% of 250 = (12 × 250) / 100 = 30.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-005",
+    "question": "What is 45% of 180?",
+    "options": [
+      "87",
+      "81",
+      "77",
+      "93"
+    ],
+    "correctAnswer": "81",
+    "explanation": "45% of 180 = (45 × 180) / 100 = 81.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-006",
+    "question": "Find the average of the numbers: 14, 18, 22, 26, 30.",
+    "options": [
+      "22",
+      "24",
+      "26",
+      "20"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Sum = 110 across 5 numbers, so Average = 110 / 5 = 22.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-007",
+    "question": "Find the average of the numbers: 12, 16, 20, 24, 28, 32.",
+    "options": [
+      "20",
+      "22",
+      "24",
+      "26"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Sum = 132 across 6 numbers, so Average = 132 / 6 = 22.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-008",
+    "question": "Find the average of the numbers: 15, 25, 35, 45.",
+    "options": [
+      "34",
+      "28",
+      "32",
+      "30"
+    ],
+    "correctAnswer": "30",
+    "explanation": "Sum = 120 across 4 numbers, so Average = 120 / 4 = 30.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-009",
+    "question": "Find the average of the numbers: 18, 24, 30, 36, 42.",
+    "options": [
+      "32",
+      "28",
+      "30",
+      "34"
+    ],
+    "correctAnswer": "30",
+    "explanation": "Sum = 150 across 5 numbers, so Average = 150 / 5 = 30.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-010",
+    "question": "Find the average of the numbers: 21, 27, 33, 39, 45.",
+    "options": [
+      "31",
+      "37",
+      "35",
+      "33"
+    ],
+    "correctAnswer": "33",
+    "explanation": "Sum = 165 across 5 numbers, so Average = 165 / 5 = 33.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-011",
+    "question": "A military convoy moves at a uniform speed of 54 km/h. How far does it travel in 3 hours?",
+    "options": [
+      "172 km",
+      "147 km",
+      "162 km",
+      "180 km"
+    ],
+    "correctAnswer": "162 km",
+    "explanation": "Distance = Speed × Time = 54 × 3 = 162 km.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-012",
+    "question": "A military convoy moves at a uniform speed of 65 km/h. How far does it travel in 4 hours?",
+    "options": [
+      "270 km",
+      "278 km",
+      "245 km",
+      "260 km"
+    ],
+    "correctAnswer": "260 km",
+    "explanation": "Distance = Speed × Time = 65 × 4 = 260 km.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-013",
+    "question": "A military convoy moves at a uniform speed of 72 km/h. How far does it travel in 2.5 hours?",
+    "options": [
+      "180 km",
+      "198 km",
+      "190 km",
+      "165 km"
+    ],
+    "correctAnswer": "180 km",
+    "explanation": "Distance = Speed × Time = 72 × 2.5 = 180 km.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-014",
+    "question": "A military convoy moves at a uniform speed of 48 km/h. How far does it travel in 5 hours?",
+    "options": [
+      "225 km",
+      "258 km",
+      "250 km",
+      "240 km"
+    ],
+    "correctAnswer": "240 km",
+    "explanation": "Distance = Speed × Time = 48 × 5 = 240 km.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AQ-015",
+    "question": "A military convoy moves at a uniform speed of 80 km/h. How far does it travel in 3.5 hours?",
+    "options": [
+      "290 km",
+      "298 km",
+      "280 km",
+      "265 km"
+    ],
+    "correctAnswer": "280 km",
+    "explanation": "Distance = Speed × Time = 80 × 3.5 = 280 km.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-001",
+    "question": "If today is Monday, what day of the week will it be after 15 days?",
+    "options": [
+      "Thursday",
+      "Tuesday",
+      "Wednesday",
+      "Monday"
+    ],
+    "correctAnswer": "Tuesday",
+    "explanation": "15 mod 7 = 1. Moving 1 days forward from Monday lands on Tuesday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-002",
+    "question": "If today is Wednesday, what day of the week will it be after 22 days?",
+    "options": [
+      "Wednesday",
+      "Friday",
+      "Saturday",
+      "Thursday"
+    ],
+    "correctAnswer": "Thursday",
+    "explanation": "22 mod 7 = 1. Moving 1 days forward from Wednesday lands on Thursday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-003",
+    "question": "If today is Friday, what day of the week will it be after 18 days?",
+    "options": [
+      "Tuesday",
+      "Thursday",
+      "Monday",
+      "Wednesday"
+    ],
+    "correctAnswer": "Tuesday",
+    "explanation": "18 mod 7 = 4. Moving 4 days forward from Friday lands on Tuesday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-004",
+    "question": "If today is Sunday, what day of the week will it be after 25 days?",
+    "options": [
+      "Friday",
+      "Wednesday",
+      "Thursday",
+      "Saturday"
+    ],
+    "correctAnswer": "Thursday",
+    "explanation": "25 mod 7 = 4. Moving 4 days forward from Sunday lands on Thursday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-005",
+    "question": "If today is Tuesday, what day of the week will it be after 31 days?",
+    "options": [
+      "Thursday",
+      "Friday",
+      "Sunday",
+      "Saturday"
+    ],
+    "correctAnswer": "Friday",
+    "explanation": "31 mod 7 = 3. Moving 3 days forward from Tuesday lands on Friday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-006",
+    "question": "If today is Thursday, what day of the week will it be after 40 days?",
+    "options": [
+      "Thursday",
+      "Tuesday",
+      "Monday",
+      "Wednesday"
+    ],
+    "correctAnswer": "Tuesday",
+    "explanation": "40 mod 7 = 5. Moving 5 days forward from Thursday lands on Tuesday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-007",
+    "question": "If '+' means '÷' and '×' means '+', what is the value of 18 + 6 × 4?",
+    "options": [
+      "6",
+      "12",
+      "7",
+      "9"
+    ],
+    "correctAnswer": "7",
+    "explanation": "Replacing symbols gives 18 ÷ 6 + 4 = 3 + 4 = 7.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-008",
+    "question": "If '+' means '÷' and '×' means '+', what is the value of 24 + 8 × 5?",
+    "options": [
+      "15",
+      "7",
+      "8",
+      "10"
+    ],
+    "correctAnswer": "8",
+    "explanation": "Replacing symbols gives 24 ÷ 8 + 5 = 3 + 5 = 8.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-009",
+    "question": "If '+' means '÷' and '×' means '+', what is the value of 30 + 5 × 7?",
+    "options": [
+      "42",
+      "15",
+      "12",
+      "13"
+    ],
+    "correctAnswer": "13",
+    "explanation": "Replacing symbols gives 30 ÷ 5 + 7 = 6 + 7 = 13.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-010",
+    "question": "If '+' means '÷' and '×' means '+', what is the value of 36 + 9 × 6?",
+    "options": [
+      "24",
+      "12",
+      "9",
+      "10"
+    ],
+    "correctAnswer": "10",
+    "explanation": "Replacing symbols gives 36 ÷ 9 + 6 = 4 + 6 = 10.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-011",
+    "question": "If '+' means '÷' and '×' means '+', what is the value of 42 + 7 × 8?",
+    "options": [
+      "16",
+      "14",
+      "13",
+      "48"
+    ],
+    "correctAnswer": "14",
+    "explanation": "Replacing symbols gives 42 ÷ 7 + 8 = 6 + 8 = 14.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-CC-012",
+    "question": "If '+' means '÷' and '×' means '+', what is the value of 48 + 6 × 9?",
+    "options": [
+      "72",
+      "19",
+      "17",
+      "16"
+    ],
+    "correctAnswer": "17",
+    "explanation": "Replacing symbols gives 48 ÷ 6 + 9 = 8 + 9 = 17.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-WL-001",
+    "question": "If the words CADET, CABLE, CAMP, CANAL, CABIN are arranged in alphabetical (dictionary) order, which word comes 2nd?",
+    "options": [
+      "CADET",
+      "CAMP",
+      "CABIN",
+      "CABLE"
+    ],
+    "correctAnswer": "CABLE",
+    "explanation": "Alphabetical order: CABIN → CABLE → CADET → CAMP → CANAL. Therefore the 2nd word is CABLE.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-002",
+    "question": "If the words BRAVE, BRAIN, BRANCH, BRASS, BRAKE are arranged in alphabetical (dictionary) order, which word comes 3rd?",
+    "options": [
+      "BRAKE",
+      "BRANCH",
+      "BRASS",
+      "BRAIN"
+    ],
+    "correctAnswer": "BRANCH",
+    "explanation": "Alphabetical order: BRAIN → BRAKE → BRANCH → BRASS → BRAVE. Therefore the 3rd word is BRANCH.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-003",
+    "question": "If the words GUARD, GUIDE, GUILD, GUEST, GULLY are arranged in alphabetical (dictionary) order, which word comes 4th?",
+    "options": [
+      "GUEST",
+      "GUIDE",
+      "GUARD",
+      "GUILD"
+    ],
+    "correctAnswer": "GUILD",
+    "explanation": "Alphabetical order: GUARD → GUEST → GUIDE → GUILD → GULLY. Therefore the 4th word is GUILD.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-004",
+    "question": "If the words MARCH, MAJOR, MAPLE, MANOR, MAGIC are arranged in alphabetical (dictionary) order, which word comes 2nd?",
+    "options": [
+      "MAJOR",
+      "MAGIC",
+      "MANOR",
+      "MAPLE"
+    ],
+    "correctAnswer": "MAJOR",
+    "explanation": "Alphabetical order: MAGIC → MAJOR → MANOR → MAPLE → MARCH. Therefore the 2nd word is MAJOR.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-005",
+    "question": "If the words PILOT, PILLAR, PIANO, PIECE, PITCH are arranged in alphabetical (dictionary) order, which word comes 3rd?",
+    "options": [
+      "PILOT",
+      "PIECE",
+      "PILLAR",
+      "PIANO"
+    ],
+    "correctAnswer": "PILLAR",
+    "explanation": "Alphabetical order: PIANO → PIECE → PILLAR → PILOT → PITCH. Therefore the 3rd word is PILLAR.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-006",
+    "question": "If the words SCOUT, SCALE, SCARF, SCENE, SCORE are arranged in alphabetical (dictionary) order, which word comes 4th?",
+    "options": [
+      "SCALE",
+      "SCARF",
+      "SCENE",
+      "SCORE"
+    ],
+    "correctAnswer": "SCORE",
+    "explanation": "Alphabetical order: SCALE → SCARF → SCENE → SCORE → SCOUT. Therefore the 4th word is SCORE.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-007",
+    "question": "Which of the following words CANNOT be formed using the letters of the word \"REGIMENTAL\" (each letter used at most as many times as it appears)?",
+    "options": [
+      "MENTAL",
+      "LATER",
+      "TIGER",
+      "GARDEN"
+    ],
+    "correctAnswer": "GARDEN",
+    "explanation": "\"GARDEN\" cannot be formed because \"REGIMENTAL\" does not have enough occurrences of the letter 'D', whereas MENTAL, TIGER, LATER use only available letters.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-008",
+    "question": "Which of the following words CANNOT be formed using the letters of the word \"COMMANDER\" (each letter used at most as many times as it appears)?",
+    "options": [
+      "DANCER",
+      "MANOR",
+      "MODERN",
+      "CAMERA"
+    ],
+    "correctAnswer": "CAMERA",
+    "explanation": "\"CAMERA\" cannot be formed because \"COMMANDER\" does not have enough occurrences of the letter 'A', whereas MODERN, DANCER, MANOR use only available letters.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-009",
+    "question": "Which of the following words CANNOT be formed using the letters of the word \"DISCIPLINE\" (each letter used at most as many times as it appears)?",
+    "options": [
+      "LINED",
+      "SPINE",
+      "SPLINTER",
+      "SLIDE"
+    ],
+    "correctAnswer": "SPLINTER",
+    "explanation": "\"SPLINTER\" cannot be formed because \"DISCIPLINE\" does not have enough occurrences of the letter 'T', whereas SPINE, SLIDE, LINED use only available letters.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-010",
+    "question": "Which of the following words CANNOT be formed using the letters of the word \"LEADERSHIP\" (each letter used at most as many times as it appears)?",
+    "options": [
+      "HAPPINESS",
+      "PRAISE",
+      "SHARED",
+      "SHIELD"
+    ],
+    "correctAnswer": "HAPPINESS",
+    "explanation": "\"HAPPINESS\" cannot be formed because \"LEADERSHIP\" does not have enough occurrences of the letter 'P', whereas SHIELD, PRAISE, SHARED use only available letters.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-011",
+    "question": "Which of the following words CANNOT be formed using the letters of the word \"NAVIGATION\" (each letter used at most as many times as it appears)?",
+    "options": [
+      "AGAIN",
+      "GIANT",
+      "NATION",
+      "STATION"
+    ],
+    "correctAnswer": "STATION",
+    "explanation": "\"STATION\" cannot be formed because \"NAVIGATION\" does not have enough occurrences of the letter 'S', whereas NATION, GIANT, AGAIN use only available letters.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-WL-012",
+    "question": "Which of the following words CANNOT be formed using the letters of the word \"OPERATIONS\" (each letter used at most as many times as it appears)?",
+    "options": [
+      "RATION",
+      "SENIOR",
+      "PRINTERS",
+      "POINTS"
+    ],
+    "correctAnswer": "PRINTERS",
+    "explanation": "\"PRINTERS\" cannot be formed because \"OPERATIONS\" does not have enough occurrences of the letter 'R', whereas RATION, POINTS, SENIOR use only available letters.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-NS-008",
+    "question": "Find the next number in the series: 11, 18, 25, 32, 39, ?",
+    "options": [
+      "53",
+      "44",
+      "48",
+      "46"
+    ],
+    "correctAnswer": "46",
+    "explanation": "Constant arithmetic difference of +7: 39 + 7 = 46.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-NS-009",
+    "question": "Find the next number in the series: 19, 28, 37, 46, 55, ?",
+    "options": [
+      "62",
+      "64",
+      "73",
+      "66"
+    ],
+    "correctAnswer": "64",
+    "explanation": "Constant arithmetic difference of +9: 55 + 9 = 64.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-NS-010",
+    "question": "Find the next number in the series: 23, 29, 35, 41, 47, ?",
+    "options": [
+      "59",
+      "51",
+      "53",
+      "55"
+    ],
+    "correctAnswer": "53",
+    "explanation": "Constant arithmetic difference of +6: 47 + 6 = 53.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-NS-011",
+    "question": "Find the next number in the series: 14, 25, 36, 47, 58, ?",
+    "options": [
+      "67",
+      "69",
+      "71",
+      "80"
+    ],
+    "correctAnswer": "69",
+    "explanation": "Constant arithmetic difference of +11: 58 + 11 = 69.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-NS-012",
+    "question": "Find the next number in the series: 31, 39, 47, 55, 63, ?",
+    "options": [
+      "73",
+      "69",
+      "71",
+      "79"
+    ],
+    "correctAnswer": "71",
+    "explanation": "Constant arithmetic difference of +8: 63 + 8 = 71.",
+    "category": "Number Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-EASY-AS-008",
+    "question": "Find the next letter in the series: B, E, H, K, N, ?",
+    "options": [
+      "S",
+      "Q",
+      "P",
+      "R"
+    ],
+    "correctAnswer": "Q",
+    "explanation": "Each letter advances by +3 positions in the alphabet: N + 3 = Q.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-AS-009",
+    "question": "Find the next letter in the series: C, G, K, O, S, ?",
+    "options": [
+      "X",
+      "Y",
+      "W",
+      "V"
+    ],
+    "correctAnswer": "W",
+    "explanation": "Each letter advances by +4 positions in the alphabet: S + 4 = W.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-AS-010",
+    "question": "Find the next letter in the series: E, H, K, N, Q, ?",
+    "options": [
+      "U",
+      "T",
+      "S",
+      "V"
+    ],
+    "correctAnswer": "T",
+    "explanation": "Each letter advances by +3 positions in the alphabet: Q + 3 = T.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-AS-011",
+    "question": "Find the next letter in the series: A, F, K, P, U, ?",
+    "options": [
+      "Y",
+      "Z",
+      "A",
+      "B"
+    ],
+    "correctAnswer": "Z",
+    "explanation": "Each letter advances by +5 positions in the alphabet: U + 5 = Z.",
+    "category": "Alphabet Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-008",
+    "question": "In a certain code language, \"TANK\" is written as \"VCPM\". How is \"FORT\" written in that same code?",
+    "options": [
+      "GPSU",
+      "IRUW",
+      "JSVX",
+      "HQTV"
+    ],
+    "correctAnswer": "HQTV",
+    "explanation": "Every letter is shifted forward by +2 places in the alphabet. Applying +2 to \"FORT\" yields \"HQTV\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-009",
+    "question": "In a certain code language, \"CAMP\" is written as \"FDPS\". How is \"DRILL\" written in that same code?",
+    "options": [
+      "HVMPP",
+      "GULOO",
+      "FTKNN",
+      "IWNQQ"
+    ],
+    "correctAnswer": "GULOO",
+    "explanation": "Every letter is shifted forward by +3 places in the alphabet. Applying +3 to \"DRILL\" yields \"GULOO\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-010",
+    "question": "In a certain code language, \"SHIP\" is written as \"TIJQ\". How is \"FLEET\" written in that same code?",
+    "options": [
+      "FLEET",
+      "IOHHW",
+      "GMFFU",
+      "HNGGV"
+    ],
+    "correctAnswer": "GMFFU",
+    "explanation": "Every letter is shifted forward by +1 places in the alphabet. Applying +1 to \"FLEET\" yields \"GMFFU\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-011",
+    "question": "In a certain code language, \"RANK\" is written as \"VERO\". How is \"BADGE\" written in that same code?",
+    "options": [
+      "FEHKI",
+      "GFILJ",
+      "HGJMK",
+      "EDGJH"
+    ],
+    "correctAnswer": "FEHKI",
+    "explanation": "Every letter is shifted forward by +4 places in the alphabet. Applying +4 to \"BADGE\" yields \"FEHKI\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-CD-012",
+    "question": "In a certain code language, \"UNIT\" is written as \"WPKV\". How is \"CORPS\" written in that same code?",
+    "options": [
+      "EQTRU",
+      "FRUSV",
+      "GSVTW",
+      "DPSQT"
+    ],
+    "correctAnswer": "EQTRU",
+    "explanation": "Every letter is shifted forward by +2 places in the alphabet. Applying +2 to \"CORPS\" yields \"EQTRU\".",
+    "category": "Coding-Decoding",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-008",
+    "question": "A cadet jogs 6 km due North and then turns right and jogs 8 km due East. What is the shortest straight-line distance back to the starting point?",
+    "options": [
+      "10 km",
+      "14 km",
+      "9 km",
+      "12 km"
+    ],
+    "correctAnswer": "10 km",
+    "explanation": "By Pythagoras theorem: √(6² + 8²) = √(36 + 64) = √100 = 10 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-009",
+    "question": "A cadet jogs 9 km due North and then turns right and jogs 12 km due East. What is the shortest straight-line distance back to the starting point?",
+    "options": [
+      "21 km",
+      "15 km",
+      "14 km",
+      "17 km"
+    ],
+    "correctAnswer": "15 km",
+    "explanation": "By Pythagoras theorem: √(9² + 12²) = √(81 + 144) = √225 = 15 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-010",
+    "question": "A cadet jogs 5 km due North and then turns right and jogs 12 km due East. What is the shortest straight-line distance back to the starting point?",
+    "options": [
+      "12 km",
+      "15 km",
+      "13 km",
+      "17 km"
+    ],
+    "correctAnswer": "13 km",
+    "explanation": "By Pythagoras theorem: √(5² + 12²) = √(25 + 144) = √169 = 13 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-DD-011",
+    "question": "A cadet jogs 8 km due North and then turns right and jogs 15 km due East. What is the shortest straight-line distance back to the starting point?",
+    "options": [
+      "19 km",
+      "23 km",
+      "16 km",
+      "17 km"
+    ],
+    "correctAnswer": "17 km",
+    "explanation": "By Pythagoras theorem: √(8² + 15²) = √(64 + 225) = √289 = 17 km.",
+    "category": "Direction and Distance",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-008",
+    "question": "In a parade row of 48 cadets, Vikram stands 19th from the left end. What is his position from the right end?",
+    "options": [
+      "29th",
+      "30th",
+      "31st",
+      "32nd"
+    ],
+    "correctAnswer": "30th",
+    "explanation": "Position from right = Total − Position from left + 1 = 48 − 19 + 1 = 30th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-009",
+    "question": "In a parade row of 55 cadets, Vikram stands 23rd from the left end. What is his position from the right end?",
+    "options": [
+      "35th",
+      "33rd",
+      "32nd",
+      "34th"
+    ],
+    "correctAnswer": "33rd",
+    "explanation": "Position from right = Total − Position from left + 1 = 55 − 23 + 1 = 33rd.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-010",
+    "question": "In a parade row of 64 cadets, Vikram stands 28th from the left end. What is his position from the right end?",
+    "options": [
+      "39th",
+      "37th",
+      "36th",
+      "38th"
+    ],
+    "correctAnswer": "37th",
+    "explanation": "Position from right = Total − Position from left + 1 = 64 − 28 + 1 = 37th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-EASY-RO-011",
+    "question": "In a parade row of 39 cadets, Vikram stands 14th from the left end. What is his position from the right end?",
+    "options": [
+      "28th",
+      "27th",
+      "25th",
+      "26th"
+    ],
+    "correctAnswer": "26th",
+    "explanation": "Position from right = Total − Position from left + 1 = 39 − 14 + 1 = 26th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)"
+  },
+  {
     "id": "OIR-EASY-SR-001",
     "question": "Spatial Puzzle E1: Which option shows the given figure rotated 90° clockwise in the plane (without flipping it over)?",
     "options": [
@@ -1762,5 +2738,491 @@
     "source": "Original (OLQInsight)",
     "diagram": "/oir_images/OIR-EASY-EF-007.svg",
     "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-008",
+    "question": "Mirror Image Set E8: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Flag Crest, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-008.svg",
+    "diagramAlt": "Asymmetric Flag Crest figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-009",
+    "question": "Water Image Set E9: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Hooked L-Bracket, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-009.svg",
+    "diagramAlt": "Asymmetric Hooked L-Bracket figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-010",
+    "question": "Mirror Image Set E10: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Stepped Arrow, accent dot, and bar uniquely matches Figure B.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-010.svg",
+    "diagramAlt": "Asymmetric Stepped Arrow figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-011",
+    "question": "Water Image Set E11: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Asymmetric Wing, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-011.svg",
+    "diagramAlt": "Asymmetric Asymmetric Wing figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-012",
+    "question": "Mirror Image Set E12: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Signal Wrench, accent dot, and bar uniquely matches Figure C.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-012.svg",
+    "diagramAlt": "Asymmetric Signal Wrench figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-EASY-MW-013",
+    "question": "Water Image Set E13: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Bent Shield, accent dot, and bar uniquely matches Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-MW-013.svg",
+    "diagramAlt": "Asymmetric Bent Shield figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-EASY-SR-008",
+    "question": "Spatial Rotation E8: Which option (A–D) shows figure (X) rotated exactly 90° clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A pure 90° clockwise rotation preserves handedness (no mirror inversion) and moves the Hooked L-Bracket, accent dot, and bar to the exact orientation shown in Figure D.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-008.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-SR-009",
+    "question": "Spatial Rotation E9: Which option (A–D) shows figure (X) rotated exactly 180° without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A pure 180° rotation preserves handedness (no mirror inversion) and moves the Stepped Arrow, accent dot, and bar to the exact orientation shown in Figure D.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-009.svg",
+    "diagramAlt": "Target figure (X) to rotate 180°, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-SR-010",
+    "question": "Spatial Rotation E10: Which option (A–D) shows figure (X) rotated exactly 90° counter-clockwise (270° CW) without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A pure 90° counter-clockwise (270° CW) rotation preserves handedness (no mirror inversion) and moves the Asymmetric Wing, accent dot, and bar to the exact orientation shown in Figure C.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-010.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° counter-clockwise (270° CW), with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-SR-011",
+    "question": "Spatial Rotation E11: Which option (A–D) shows figure (X) rotated exactly 90° clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "A pure 90° clockwise rotation preserves handedness (no mirror inversion) and moves the Signal Wrench, accent dot, and bar to the exact orientation shown in Figure B.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-011.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-SR-012",
+    "question": "Spatial Rotation E12: Which option (A–D) shows figure (X) rotated exactly 90° counter-clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "A pure 90° counter-clockwise rotation preserves handedness (no mirror inversion) and moves the Bent Shield, accent dot, and bar to the exact orientation shown in Figure A.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-SR-012.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° counter-clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-EASY-CB-008",
+    "question": "Cube Net E8: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"C\"?",
+    "options": [
+      "F",
+      "B",
+      "A",
+      "E"
+    ],
+    "correctAnswer": "E",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (C↔E, F↔D) and the two side wings fold opposite each other (A↔B). Thus \"C\" is opposite \"E\".",
+    "category": "Cube and Dice",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-008.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels C, A, F, B, E, D, highlighting face C."
+  },
+  {
+    "id": "OIR-EASY-CB-009",
+    "question": "Cube Net E9: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"4\"?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "5"
+    ],
+    "correctAnswer": "3",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (5↔1, 2↔6) and the two side wings fold opposite each other (4↔3). Thus \"4\" is opposite \"3\".",
+    "category": "Cube and Dice",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-009.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels 5, 4, 2, 3, 1, 6, highlighting face 4."
+  },
+  {
+    "id": "OIR-EASY-CB-010",
+    "question": "Cube Net E10: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"P\"?",
+    "options": [
+      "T",
+      "R",
+      "Q",
+      "S"
+    ],
+    "correctAnswer": "Q",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (R↔U, P↔Q) and the two side wings fold opposite each other (S↔T). Thus \"P\" is opposite \"Q\".",
+    "category": "Cube and Dice",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-010.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels R, S, P, T, U, Q, highlighting face P."
+  },
+  {
+    "id": "OIR-EASY-CB-011",
+    "question": "A solid 3×3×3 cube has all 6 outer faces painted as shown and cut into 27 equal unit cubes. How many unit cubes have exactly 2 painted faces?",
+    "options": [
+      "6",
+      "4",
+      "12",
+      "24"
+    ],
+    "correctAnswer": "12",
+    "explanation": "All 6 outer faces are painted. Unit cubes with exactly 2 painted faces lie along the 12 edges excluding corners: 12 × (n − 2) = 12 × (3 − 2) = 12.",
+    "category": "Cube and Dice",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-011.svg",
+    "diagramAlt": "Isometric diagram of a painted 3 by 3 by 3 cube divided into 27 unit cubes."
+  },
+  {
+    "id": "OIR-EASY-CB-012",
+    "question": "A solid 4×4×4 cube has all 6 outer faces painted as shown and cut into 64 equal unit cubes. How many unit cubes have exactly 1 painted face?",
+    "options": [
+      "24",
+      "16",
+      "42",
+      "96"
+    ],
+    "correctAnswer": "24",
+    "explanation": "All 6 outer faces are painted. Unit cubes with exactly 1 painted face lie in the interior of the 6 faces: 6 × (n − 2)² = 6 × (4 − 2)² = 24.",
+    "category": "Cube and Dice",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-CB-012.svg",
+    "diagramAlt": "Isometric diagram of a painted 4 by 4 by 4 cube divided into 64 unit cubes."
+  },
+  {
+    "id": "OIR-EASY-FS-008",
+    "question": "Figure Series E8: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "At every step, the pointer rotates +45° CW while gold dot advances +90° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure C.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-008.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-009",
+    "question": "Figure Series E9: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "At every step, the pointer rotates +90° CW while gold dot moves −45° CCW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure B.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-009.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-010",
+    "question": "Figure Series E10: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "At every step, the pointer rotates +135° CW while gold dot moves +45° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure B.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-010.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-011",
+    "question": "Figure Series E11: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "At every step, the pointer rotates −90° CCW while gold dot moves +135° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure A.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-011.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-EASY-FS-012",
+    "question": "Figure Series E12: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "At every step, the pointer rotates +45° CW while gold dot moves −90° CCW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure B.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-FS-012.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-008",
+    "question": "Paper Folding E8: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure D.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-008.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-009",
+    "question": "Paper Folding E9: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure D.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-009.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-010",
+    "question": "Paper Folding E10: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-010.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-011",
+    "question": "Paper Folding E11: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-011.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-012",
+    "question": "Paper Folding E12: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure D.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-012.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-EASY-PF-013",
+    "question": "Paper Folding E13: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure B.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Easy",
+    "marks": 1,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-EASY-PF-013.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
   }
 ]

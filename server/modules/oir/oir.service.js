@@ -10,6 +10,16 @@ if (!fs.existsSync(oirDataDir)) {
   fs.mkdirSync(oirDataDir, { recursive: true });
 }
 
+let cachedAllQuestions = null;
+let cachedLookupMap = null;
+let cachedMocks = null;
+
+const clearOirCache = () => {
+  cachedAllQuestions = null;
+  cachedLookupMap = null;
+  cachedMocks = null;
+};
+
 const hashQuestionId = (q) => {
   if (typeof q?.id === "string" && q.id.trim()) {
     return q.id.trim();
@@ -29,13 +39,29 @@ function shuffleArray(items) {
   return arr;
 }
 
+/**
+ * Official-style SSB Officer Intelligence Rating (OIR 1 = highest, OIR 5 = lowest).
+ */
+function computeOirRating(accuracyPercent) {
+  const pct = Number(accuracyPercent) || 0;
+  if (pct >= 90) return { grade: "OIR 1", band: 1, label: "Outstanding" };
+  if (pct >= 80) return { grade: "OIR 2", band: 2, label: "Very Good" };
+  if (pct >= 65) return { grade: "OIR 3", band: 3, label: "Above Average" };
+  if (pct >= 50) return { grade: "OIR 4", band: 4, label: "Average" };
+  return { grade: "OIR 5", band: 5, label: "Needs Improvement" };
+}
+
 const loadAllQuestions = () => {
+  if (cachedAllQuestions) {
+    return cachedAllQuestions;
+  }
+
   try {
     const files = fs.readdirSync(oirDataDir).sort();
     let allQuestions = [];
 
     files.forEach((file) => {
-      if (path.extname(file).toLowerCase() === ".json") {
+      if (path.extname(file).toLowerCase() === ".json" && file.toLowerCase() !== "mocks.json") {
         const filePath = path.join(oirDataDir, file);
         const fileContent = fs.readFileSync(filePath, "utf-8");
         try {
@@ -49,6 +75,7 @@ const loadAllQuestions = () => {
       }
     });
 
+    cachedAllQuestions = allQuestions;
     return allQuestions;
   } catch (err) {
     console.error("[Question Loader] Service directory parsing error:", err.message);
@@ -57,6 +84,9 @@ const loadAllQuestions = () => {
 };
 
 const getQuestionLookupMap = () => {
+  if (cachedLookupMap) {
+    return cachedLookupMap;
+  }
   const map = new Map();
   const allQuestions = loadAllQuestions();
   for (const q of allQuestions) {
@@ -65,11 +95,84 @@ const getQuestionLookupMap = () => {
       map.set(id, q);
     }
   }
+  cachedLookupMap = map;
   return map;
 };
 
 const getQuestionById = (id) => {
   return getQuestionLookupMap().get(id);
+};
+
+const loadMocksManifest = () => {
+  if (cachedMocks) {
+    return cachedMocks;
+  }
+  const mocksPath = path.join(oirDataDir, "mocks.json");
+  if (!fs.existsSync(mocksPath)) {
+    cachedMocks = [];
+    return cachedMocks;
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(mocksPath, "utf-8"));
+    cachedMocks = Array.isArray(parsed?.mocks) ? parsed.mocks : [];
+  } catch (err) {
+    console.error("[OIR Mocks Loader] Failed to parse mocks.json:", err.message);
+    cachedMocks = [];
+  }
+  return cachedMocks;
+};
+
+const getMocksCatalog = () => {
+  return loadMocksManifest().map((m) => ({
+    id: m.id,
+    number: m.number,
+    title: m.title,
+    subtitle: m.subtitle,
+    level: m.level,
+    questionCount: m.questionCount,
+    durationMinutes: m.durationMinutes,
+    durationSeconds: m.durationSeconds,
+    verbalCount: m.verbalCount,
+    visualCount: m.visualCount,
+    difficultyMix: m.difficultyMix,
+  }));
+};
+
+const getMockTestById = (mockId) => {
+  const normalizedId = String(mockId || "").trim().toLowerCase();
+  const mockDef = loadMocksManifest().find((m) => m.id.toLowerCase() === normalizedId);
+  if (!mockDef) {
+    const err = new Error(`OIR mock '${mockId}' not found.`);
+    err.statusCode = 404;
+    err.code = "MOCK_NOT_FOUND";
+    throw err;
+  }
+
+  const lookup = getQuestionLookupMap();
+  const questions = [];
+  for (const qId of mockDef.questionIds || []) {
+    const q = lookup.get(qId);
+    if (!q) continue;
+    const { correctAnswer: _correct, explanation: _expl, ...clientFacingQ } = q;
+    questions.push({ ...clientFacingQ, id: hashQuestionId(q) });
+  }
+
+  return {
+    mock: {
+      id: mockDef.id,
+      number: mockDef.number,
+      title: mockDef.title,
+      subtitle: mockDef.subtitle,
+      level: mockDef.level,
+      questionCount: questions.length,
+      durationMinutes: mockDef.durationMinutes,
+      durationSeconds: mockDef.durationSeconds,
+      verbalCount: mockDef.verbalCount,
+      visualCount: mockDef.visualCount,
+      difficultyMix: mockDef.difficultyMix,
+    },
+    questions,
+  };
 };
 
 const getTestQuestions = (difficulty = "all", limit = 25) => {
@@ -142,8 +245,12 @@ module.exports = {
   VALID_DIFFICULTIES,
   VALID_QUESTION_COUNTS,
   hashQuestionId,
+  computeOirRating,
+  clearOirCache,
   loadAllQuestions,
   getQuestionLookupMap,
+  getMocksCatalog,
+  getMockTestById,
   getTestQuestions,
   getQuestionById,
 };

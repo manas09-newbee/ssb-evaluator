@@ -110,6 +110,7 @@ app.get("/ready", (req, res) => {
   const groqConfigured = Boolean(process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim());
   const aiConfigured = geminiConfigured || groqConfigured;
 
+  const { getProviderCircuitState } = require("./services/groqService");
   const isReady = dbStatus.connected && authConfigured;
 
   res.status(isReady ? 200 : 503).json({
@@ -121,6 +122,7 @@ app.get("/ready", (req, res) => {
         ready: aiConfigured,
         geminiConfigured,
         groqConfigured,
+        circuit: getProviderCircuitState(),
       },
     },
   });

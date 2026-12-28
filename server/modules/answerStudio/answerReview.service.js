@@ -111,9 +111,24 @@ async function reviewCandidateAnswerWithAI({
   });
 
   const { data, provider } = await callWithFallback({
-    geminiCall: (signal) => generateWithGemini(prompt, { signal }),
+    label: "AnswerStudio-Review",
+    primaryProvider: process.env.AI_FAST_TEXT_PROVIDER === "groq" ? "groq" : "gemini",
+    geminiCall: (signal) =>
+      generateWithGemini(prompt, {
+        signal,
+        responseMimeType: "application/json",
+        thinkingLevel: "minimal",
+        maxOutputTokens: 2048,
+        temperature: 0.2,
+      }),
     prompt,
-    timeoutMs: 30000,
+    timeoutMs: 18000,
+    groqTimeoutMs: 15000,
+    groqOptions: {
+      jsonMode: true,
+      maxCompletionTokens: 2048,
+      temperature: 0.15,
+    },
     schema: answerStudioReviewSchema,
     returnMetadata: true,
     dedupeKey: `as-rev:${userId}:${preparationId}:${questionItem.questionId}:${answerHash}`,

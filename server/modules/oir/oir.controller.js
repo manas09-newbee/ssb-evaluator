@@ -16,10 +16,14 @@ const submitOirSchema = z.object({
   difficulty: z
     .string()
     .trim()
+    .optional()
+    .default("all")
     .transform((v) => v.toLowerCase())
     .refine((v) => oirService.VALID_DIFFICULTIES.has(v), {
       message: "Invalid difficulty value.",
     }),
+  mockId: z.string().trim().max(40).optional().nullable(),
+  mockTitle: z.string().trim().max(80).optional().nullable(),
   totalQuestions: z
     .number()
     .int()
@@ -29,20 +33,122 @@ const submitOirSchema = z.object({
   submissionId: z.string().trim().max(128).optional(),
 });
 
-const formatAttemptResponse = (attemptDoc) => ({
-  attemptId: attemptDoc._id,
-  score: attemptDoc.score,
-  maxScore: attemptDoc.maxScore,
-  correct: attemptDoc.correct,
-  incorrect: attemptDoc.incorrect,
-  skipped: attemptDoc.skipped,
-  accuracy: attemptDoc.accuracy,
-  timeTaken: attemptDoc.timeTaken,
-  difficulty: attemptDoc.difficulty,
-  totalQuestions: attemptDoc.totalQuestions,
-  categoryPerformance: attemptDoc.categoryPerformance,
-  answers: attemptDoc.answers,
-});
+const formatAttemptResponse = (attemptDoc) => {
+  const rating = oirService.computeOirRating(attemptDoc.accuracy);
+  const avgSecondsPerQuestion =
+    attemptDoc.totalQuestions > 0
+      ? Math.round((Number(attemptDoc.timeTaken || 0) / attemptDoc.totalQuestions) * 10) / 10
+      : 0;
+  return {
+    attemptId: attemptDoc._id,
+    mockId: attemptDoc.mockId || null,
+    mockTitle: attemptDoc.mockTitle || null,
+    oirRating: attemptDoc.oirRating || rating.grade,
+    oirRatingLabel: rating.label,
+    avgSecondsPerQuestion,
+    score: attemptDoc.score,
+    maxScore: attemptDoc.maxScore,
+    correct: attemptDoc.correct,
+    incorrect: attemptDoc.incorrect,
+    skipped: attemptDoc.skipped,
+    accuracy: attemptDoc.accuracy,
+    timeTaken: attemptDoc.timeTaken,
+    difficulty: attemptDoc.difficulty,
+    totalQuestions: attemptDoc.totalQuestions,
+    categoryPerformance: attemptDoc.categoryPerformance,
+    answers: attemptDoc.answers,
+  };
+};
+
+const getOirMocks = async (req, res, next) => {
+  try {
+    const userId = req.user._id;
+    const catalog = oirService.getMocksCatalog();
+    const attempts = await OIRAttempt.find({ user: userId })
+      .sort({ createdAt: -1 })
+      .select("mockId mockTitle score maxScore accuracy oirRating difficulty totalQuestions timeTaken createdAt");
+
+    const byMockId = new Map();
+    for (const att of attempts) {
+      if (!att.mockId) continue;
+      if (!byMockId.has(att.mockId)) {
+        byMockId.set(att.mockId, []);
+      }
+      byMockId.get(att.mockId).push(att);
+    }
+
+    let completedMocksCount = 0;
+    const mocks = catalog.map((m) => {
+      const mockAttempts = byMockId.get(m.id) || [];
+      const completed = mockAttempts.length > 0;
+      if (completed) completedMocksCount += 1;
+
+      const latest = mockAttempts[0] || null;
+      let best = null;
+      for (const a of mockAttempts) {
+        if (!best || (a.accuracy ?? 0) > (best.accuracy ?? 0)) {
+          best = a;
+        }
+      }
+      const bestRating = best ? oirService.computeOirRating(best.accuracy) : null;
+
+      return {
+        ...m,
+        completed,
+        attemptsCount: mockAttempts.length,
+        bestAccuracy: best ? best.accuracy : null,
+        bestScore: best ? best.score : null,
+        bestMaxScore: best ? best.maxScore : null,
+        bestOirRating: best ? best.oirRating || bestRating.grade : null,
+        bestOirLabel: bestRating ? bestRating.label : null,
+        latestAttemptId: latest ? latest._id : null,
+        lastAttemptedAt: latest ? latest.createdAt : null,
+      };
+    });
+
+    const totalAttempts = attempts.length;
+    const scorePercentages = attempts.map((a) =>
+      a.maxScore > 0 ? (a.score / a.maxScore) * 100 : 0
+    );
+    const highestScore = totalAttempts > 0 ? Math.round(Math.max(...scorePercentages)) : 0;
+    const averageScore =
+      totalAttempts > 0
+        ? Math.round(scorePercentages.reduce((sum, s) => sum + s, 0) / totalAttempts)
+        : 0;
+
+    return res.json({
+      mocks,
+      summary: {
+        totalMocks: catalog.length,
+        completedMocksCount,
+        totalAttempts,
+        highestScore,
+        averageScore,
+        overallOirRating:
+          totalAttempts > 0 ? oirService.computeOirRating(averageScore).grade : null,
+      },
+    });
+  } catch (err) {
+    if (isDatabaseError(err)) return next(err);
+    console.error("Get OIR Mocks controller error:", err.message);
+    return res.status(500).json({ message: "Failed to load OIR mock catalog." });
+  }
+};
+
+const getOirMockQuestions = async (req, res, next) => {
+  try {
+    const { mockId } = req.params;
+    const data = oirService.getMockTestById(mockId);
+    return res.json(data);
+  } catch (err) {
+    if (isDatabaseError(err)) return next(err);
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({ code: err.code, message: err.message });
+    }
+    console.error("Get OIR Mock Questions error:", err.message);
+    return res.status(500).json({ message: "Failed to load OIR mock questions." });
+  }
+};
 
 const getOirQuestions = async (req, res, next) => {
   try {
@@ -70,7 +176,8 @@ const submitOirTest = async (req, res, next) => {
       });
     }
 
-    const { answers, difficulty, totalQuestions, timeTaken, submissionId } = parsed.data;
+    const { answers, difficulty, mockId, mockTitle, totalQuestions, timeTaken, submissionId } =
+      parsed.data;
     const userId = req.user._id;
 
     if (submissionId) {
@@ -153,10 +260,18 @@ const submitOirTest = async (req, res, next) => {
 
     const accuracy =
       totalQuestions > 0 ? Math.round((correct / totalQuestions) * 100) : 0;
+    const ratingObj = oirService.computeOirRating(accuracy);
+
+    const resolvedMockMeta = mockId
+      ? oirService.getMocksCatalog().find((m) => m.id === mockId)
+      : null;
 
     const newAttempt = new OIRAttempt({
       user: userId,
       ...(submissionId ? { submissionId } : {}),
+      mockId: resolvedMockMeta ? resolvedMockMeta.id : mockId || null,
+      mockTitle: resolvedMockMeta ? resolvedMockMeta.title : mockTitle || null,
+      oirRating: ratingObj.grade,
       score,
       maxScore,
       correct,
@@ -219,6 +334,9 @@ const getOirStats = async (req, res, next) => {
       .reverse()
       .map((a) => ({
         _id: a._id,
+        mockId: a.mockId || null,
+        mockTitle: a.mockTitle || null,
+        oirRating: a.oirRating || oirService.computeOirRating(a.accuracy).grade,
         difficulty: a.difficulty,
         score: a.score,
         maxScore: a.maxScore,
@@ -229,6 +347,7 @@ const getOirStats = async (req, res, next) => {
 
     const performanceTrend = attempts.map((a) => ({
       date: a.createdAt,
+      label: a.mockTitle || `${a.difficulty} (${a.totalQuestions}Q)`,
       scorePercent: a.maxScore > 0 ? Math.round((a.score / a.maxScore) * 100) : 0,
     }));
 
@@ -263,7 +382,19 @@ const getOirReportDetails = async (req, res, next) => {
       return res.status(403).json({ message: "Not authorized to view this report." });
     }
 
-    return res.json(report);
+    const obj = typeof report.toObject === "function" ? report.toObject() : report;
+    const rating = oirService.computeOirRating(obj.accuracy);
+    const avgSecondsPerQuestion =
+      obj.totalQuestions > 0
+        ? Math.round((Number(obj.timeTaken || 0) / obj.totalQuestions) * 10) / 10
+        : 0;
+
+    return res.json({
+      ...obj,
+      oirRating: obj.oirRating || rating.grade,
+      oirRatingLabel: rating.label,
+      avgSecondsPerQuestion,
+    });
   } catch (err) {
     if (isDatabaseError(err)) return next(err);
     console.error("Get individual OIR report error:", err.message);
@@ -272,6 +403,8 @@ const getOirReportDetails = async (req, res, next) => {
 };
 
 module.exports = {
+  getOirMocks,
+  getOirMockQuestions,
   getOirQuestions,
   submitOirTest,
   getOirStats,

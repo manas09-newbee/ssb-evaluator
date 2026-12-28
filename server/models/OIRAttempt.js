@@ -12,6 +12,22 @@ const oirAttemptSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    mockId: {
+      type: String,
+      trim: true,
+      default: null,
+      index: true,
+    },
+    mockTitle: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    oirRating: {
+      type: String,
+      trim: true,
+      default: null,
+    },
     score: { type: Number, required: true },
     maxScore: { type: Number, required: true },
     correct: { type: Number, required: true },

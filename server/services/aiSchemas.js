@@ -79,6 +79,36 @@ const ppdtEvaluationSchema = z.object({
   }),
 });
 
+const ppdtOcrSchema = z.object({
+  transcription: z.string().trim().min(1),
+  handwritingScore: boundedScore(0, 10),
+});
+
+const ppdtStoryGradingSchema = z.object({
+  grammarScore: boundedScore(0, 10),
+  storyScore: boundedScore(0, 10),
+  narration: z.string().trim().default(""),
+  imagination: z.string().trim().default(""),
+  positivity: z.string().trim().default(""),
+  officerLikeQualities: z.string().trim().default(""),
+  positiveIndicators: stringList.default([]),
+  negativeIndicators: stringList.default([]),
+  strengths: stringList.default([]),
+  weaknesses: stringList.default([]),
+  recommendations: stringList.default([]),
+  olqScores: z.object({
+    effectiveIntelligence: boundedScore(0, 10),
+    reasoning: boundedScore(0, 10),
+    initiative: boundedScore(0, 10),
+    leadership: boundedScore(0, 10),
+    cooperation: boundedScore(0, 10),
+    communication: boundedScore(0, 10),
+    responsibility: boundedScore(0, 10),
+    courage: boundedScore(0, 10),
+    selfConfidence: boundedScore(0, 10),
+  }),
+});
+
 const answerStudioQuestionItemSchema = z.object({
   category: z.enum([
     "personal_awareness",
@@ -287,6 +317,8 @@ module.exports = {
   contradictionAnalysisSchema,
   interviewReportSchema,
   ppdtEvaluationSchema,
+  ppdtOcrSchema,
+  ppdtStoryGradingSchema,
   answerStudioQuestionItemSchema,
   answerStudioBatchSchema,
   answerStudioReviewSchema,

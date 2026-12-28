@@ -95,6 +95,7 @@ describe("Answer Studio generation pipeline reliability", () => {
     // Reset default spies
     geminiClient.generateWithGemini = originalGemini;
     groqService.generateWithGroq = originalGroq;
+    groqService.resetProviderCircuits();
     aiSemaphore.resetStats();
   });
 

@@ -7,10 +7,9 @@ const getNextQuestion =
     const currentStage =
       session.stage;
 
-    const questions =
-      session.questionBank[
-        currentStage
-      ];
+    const questions = Array.isArray(session.questionBank?.[currentStage])
+      ? session.questionBank[currentStage]
+      : [];
 
     session.questionIndex++;
 

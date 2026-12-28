@@ -1,45 +1,39 @@
-import axios from "axios";
+import apiClient from "../../../utils/apiClient";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "";
-const API = `${BASE_URL}/api/interview`;
-
-const getHeaders = () => {
-  const token = localStorage.getItem("olqinsight_token");
-  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-};
+const API = "/api/interview";
 
 export const startInterview = async (piq) => {
-  const res = await axios.post(`${API}/start`, { piq }, getHeaders());
+  const res = await apiClient.post(`${API}/start`, { piq }, { retryable: true });
   return res.data;
 };
 
 export const getActiveInterviewSession = async () => {
-  const res = await axios.get(`${API}/active`, getHeaders());
+  const res = await apiClient.get(`${API}/active`);
   return res.data;
 };
 
 export const getInterviewSession = async (sessionId) => {
-  const res = await axios.get(`${API}/session/${encodeURIComponent(sessionId)}`, getHeaders());
+  const res = await apiClient.get(`${API}/session/${encodeURIComponent(sessionId)}`);
   return res.data;
 };
 
 export const getInterviewHistoryList = async () => {
-  const res = await axios.get(`${API}/history`, getHeaders());
+  const res = await apiClient.get(`${API}/history`);
   return res.data;
 };
 
 export const getHistory = async (sessionId) => {
-  const res = await axios.get(`${API}/history/${encodeURIComponent(sessionId)}`, getHeaders());
+  const res = await apiClient.get(`${API}/history/${encodeURIComponent(sessionId)}`);
   return res.data;
 };
 
 export const submitAnswer = async (sessionId, answer) => {
-  const res = await axios.post(`${API}/answer`, { sessionId, answer }, getHeaders());
+  const res = await apiClient.post(`${API}/answer`, { sessionId, answer });
   return res.data;
 };
 
 export const endInterview = async (sessionId) => {
-  const res = await axios.post(`${API}/end`, { sessionId }, getHeaders());
+  const res = await apiClient.post(`${API}/end`, { sessionId }, { retryable: true });
   return res.data;
 };
 
@@ -56,6 +50,6 @@ export const transcribeAudio = async (audioBlob) => {
 
   formData.append("audio", audioBlob, `answer.${ext}`);
 
-  const res = await axios.post(`${API}/transcribe`, formData, getHeaders());
+  const res = await apiClient.post(`${API}/transcribe`, formData, { retryable: true });
   return res.data;
 };

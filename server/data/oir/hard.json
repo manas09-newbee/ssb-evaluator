@@ -1008,6 +1008,982 @@
     "source": "Original (OLQInsight)"
   },
   {
+    "id": "OIR-HARD-AQ-001",
+    "question": "A train 180 metres long runs at 72 km/h. How many seconds will it take to pass a stationary signal post?",
+    "options": [
+      "7 seconds",
+      "9 seconds",
+      "11 seconds",
+      "13 seconds"
+    ],
+    "correctAnswer": "9 seconds",
+    "explanation": "Convert speed to m/s: 72 × 5/18 = 20 m/s. Time = Length / Speed = 180 / 20 = 9 seconds.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-002",
+    "question": "A train 250 metres long runs at 90 km/h. How many seconds will it take to pass a stationary signal post?",
+    "options": [
+      "14 seconds",
+      "10 seconds",
+      "12 seconds",
+      "8 seconds"
+    ],
+    "correctAnswer": "10 seconds",
+    "explanation": "Convert speed to m/s: 90 × 5/18 = 25 m/s. Time = Length / Speed = 250 / 25 = 10 seconds.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-003",
+    "question": "A train 150 metres long runs at 54 km/h. How many seconds will it take to pass a stationary signal post?",
+    "options": [
+      "8 seconds",
+      "10 seconds",
+      "12 seconds",
+      "14 seconds"
+    ],
+    "correctAnswer": "10 seconds",
+    "explanation": "Convert speed to m/s: 54 × 5/18 = 15 m/s. Time = Length / Speed = 150 / 15 = 10 seconds.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-004",
+    "question": "A train 300 metres long runs at 108 km/h. How many seconds will it take to pass a stationary signal post?",
+    "options": [
+      "10 seconds",
+      "8 seconds",
+      "14 seconds",
+      "12 seconds"
+    ],
+    "correctAnswer": "10 seconds",
+    "explanation": "Convert speed to m/s: 108 × 5/18 = 30 m/s. Time = Length / Speed = 300 / 30 = 10 seconds.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-005",
+    "question": "A train 220 metres long runs at 36 km/h. How many seconds will it take to pass a stationary signal post?",
+    "options": [
+      "24 seconds",
+      "22 seconds",
+      "20 seconds",
+      "26 seconds"
+    ],
+    "correctAnswer": "22 seconds",
+    "explanation": "Convert speed to m/s: 36 × 5/18 = 10 m/s. Time = Length / Speed = 220 / 10 = 22 seconds.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-006",
+    "question": "The sum of the present ages of two officers is 52 years and their difference is 12 years. What was the age of the elder officer 4 years ago?",
+    "options": [
+      "28 years",
+      "30 years",
+      "20 years",
+      "25 years"
+    ],
+    "correctAnswer": "28 years",
+    "explanation": "Elder present age = (52 + 12) / 2 = 32 years (younger = 20). 4 years ago, the elder was 32 − 4 = 28 years old.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-007",
+    "question": "The sum of the present ages of two officers is 60 years and their difference is 16 years. What was the age of the elder officer 5 years ago?",
+    "options": [
+      "30 years",
+      "33 years",
+      "35 years",
+      "22 years"
+    ],
+    "correctAnswer": "33 years",
+    "explanation": "Elder present age = (60 + 16) / 2 = 38 years (younger = 22). 5 years ago, the elder was 38 − 5 = 33 years old.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-008",
+    "question": "The sum of the present ages of two officers is 48 years and their difference is 10 years. What was the age of the elder officer 3 years ago?",
+    "options": [
+      "19 years",
+      "23 years",
+      "28 years",
+      "26 years"
+    ],
+    "correctAnswer": "26 years",
+    "explanation": "Elder present age = (48 + 10) / 2 = 29 years (younger = 19). 3 years ago, the elder was 29 − 3 = 26 years old.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-009",
+    "question": "The sum of the present ages of two officers is 70 years and their difference is 18 years. What was the age of the elder officer 6 years ago?",
+    "options": [
+      "40 years",
+      "35 years",
+      "38 years",
+      "26 years"
+    ],
+    "correctAnswer": "38 years",
+    "explanation": "Elder present age = (70 + 18) / 2 = 44 years (younger = 26). 6 years ago, the elder was 44 − 6 = 38 years old.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-010",
+    "question": "The sum of the present ages of two officers is 56 years and their difference is 14 years. What was the age of the elder officer 2 years ago?",
+    "options": [
+      "30 years",
+      "21 years",
+      "35 years",
+      "33 years"
+    ],
+    "correctAnswer": "33 years",
+    "explanation": "Elder present age = (56 + 14) / 2 = 35 years (younger = 21). 2 years ago, the elder was 35 − 2 = 33 years old.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-011",
+    "question": "Find the total amount received after 3 years when Rs. 5000 is invested at 8% per annum simple interest.",
+    "options": [
+      "Rs. 1200",
+      "Rs. 6400",
+      "Rs. 6200",
+      "Rs. 6050"
+    ],
+    "correctAnswer": "Rs. 6200",
+    "explanation": "Simple Interest = (5000 × 8 × 3) / 100 = Rs. 1200. Total Amount = Principal + SI = 5000 + 1200 = Rs. 6200.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-012",
+    "question": "Find the total amount received after 4 years when Rs. 8000 is invested at 6% per annum simple interest.",
+    "options": [
+      "Rs. 1920",
+      "Rs. 9770",
+      "Rs. 10120",
+      "Rs. 9920"
+    ],
+    "correctAnswer": "Rs. 9920",
+    "explanation": "Simple Interest = (8000 × 6 × 4) / 100 = Rs. 1920. Total Amount = Principal + SI = 8000 + 1920 = Rs. 9920.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-013",
+    "question": "Find the total amount received after 2 years when Rs. 6000 is invested at 9% per annum simple interest.",
+    "options": [
+      "Rs. 7080",
+      "Rs. 6930",
+      "Rs. 1080",
+      "Rs. 7280"
+    ],
+    "correctAnswer": "Rs. 7080",
+    "explanation": "Simple Interest = (6000 × 9 × 2) / 100 = Rs. 1080. Total Amount = Principal + SI = 6000 + 1080 = Rs. 7080.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-014",
+    "question": "Find the total amount received after 3 years when Rs. 4500 is invested at 10% per annum simple interest.",
+    "options": [
+      "Rs. 6050",
+      "Rs. 5700",
+      "Rs. 1350",
+      "Rs. 5850"
+    ],
+    "correctAnswer": "Rs. 5850",
+    "explanation": "Simple Interest = (4500 × 10 × 3) / 100 = Rs. 1350. Total Amount = Principal + SI = 4500 + 1350 = Rs. 5850.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AQ-015",
+    "question": "Find the total amount received after 2 years when Rs. 7500 is invested at 8% per annum simple interest.",
+    "options": [
+      "Rs. 1200",
+      "Rs. 8550",
+      "Rs. 8700",
+      "Rs. 8900"
+    ],
+    "correctAnswer": "Rs. 8700",
+    "explanation": "Simple Interest = (7500 × 8 × 2) / 100 = Rs. 1200. Total Amount = Principal + SI = 7500 + 1200 = Rs. 8700.",
+    "category": "Arithmetic & Quantitative Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-001",
+    "question": "If P denotes '÷', Q denotes '×', R denotes '+', and S denotes '−', evaluate: 45 P 9 Q 4 S 7.",
+    "options": [
+      "10",
+      "13",
+      "17",
+      "20"
+    ],
+    "correctAnswer": "13",
+    "explanation": "Substituting operators gives 45 ÷ 9 × 4 − 7. By BODMAS: (5 × 4) − 7 = 20 − 7 = 13.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-002",
+    "question": "If P denotes '÷', Q denotes '×', R denotes '+', and S denotes '−', evaluate: 56 P 7 Q 5 S 9.",
+    "options": [
+      "38",
+      "35",
+      "28",
+      "31"
+    ],
+    "correctAnswer": "31",
+    "explanation": "Substituting operators gives 56 ÷ 7 × 5 − 9. By BODMAS: (8 × 5) − 9 = 40 − 9 = 31.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-003",
+    "question": "If P denotes '÷', Q denotes '×', R denotes '+', and S denotes '−', evaluate: 72 P 8 Q 6 S 11.",
+    "options": [
+      "43",
+      "40",
+      "50",
+      "47"
+    ],
+    "correctAnswer": "43",
+    "explanation": "Substituting operators gives 72 ÷ 8 × 6 − 11. By BODMAS: (9 × 6) − 11 = 54 − 11 = 43.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-004",
+    "question": "If P denotes '÷', Q denotes '×', R denotes '+', and S denotes '−', evaluate: 63 P 9 Q 8 S 14.",
+    "options": [
+      "46",
+      "49",
+      "42",
+      "39"
+    ],
+    "correctAnswer": "42",
+    "explanation": "Substituting operators gives 63 ÷ 9 × 8 − 14. By BODMAS: (7 × 8) − 14 = 56 − 14 = 42.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-005",
+    "question": "If P denotes '÷', Q denotes '×', R denotes '+', and S denotes '−', evaluate: 84 P 12 Q 7 S 10.",
+    "options": [
+      "46",
+      "39",
+      "36",
+      "43"
+    ],
+    "correctAnswer": "39",
+    "explanation": "Substituting operators gives 84 ÷ 12 × 7 − 10. By BODMAS: (7 × 7) − 10 = 49 − 10 = 39.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-006",
+    "question": "If P denotes '÷', Q denotes '×', R denotes '+', and S denotes '−', evaluate: 96 P 8 Q 4 S 15.",
+    "options": [
+      "30",
+      "33",
+      "40",
+      "37"
+    ],
+    "correctAnswer": "33",
+    "explanation": "Substituting operators gives 96 ÷ 8 × 4 − 15. By BODMAS: (12 × 4) − 15 = 48 − 15 = 33.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-007",
+    "question": "If 1st January of a non-leap year is a Tuesday, what day of the week is 1st March of the same year?",
+    "options": [
+      "Saturday",
+      "Wednesday",
+      "Friday",
+      "Thursday"
+    ],
+    "correctAnswer": "Friday",
+    "explanation": "Days from Jan 1 to Mar 1 in a non-leap year = 31 (Jan) + 28 (Feb) = 59 days. 59 mod 7 = 3. Tuesday + 3 days = Friday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-008",
+    "question": "If 1st January of a leap year is a Monday, what day of the week is 1st March of the same year?",
+    "options": [
+      "Wednesday",
+      "Saturday",
+      "Friday",
+      "Thursday"
+    ],
+    "correctAnswer": "Friday",
+    "explanation": "Days from Jan 1 to Mar 1 in a leap year = 31 (Jan) + 29 (Feb) = 60 days. 60 mod 7 = 4. Monday + 4 days = Friday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-009",
+    "question": "How many times do the hour and minute hands of a clock coincide (overlap) in a full 24-hour day?",
+    "options": [
+      "20",
+      "24",
+      "23",
+      "22"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Hands coincide 11 times every 12 hours (they do not coincide separately between 11 and 1—only at 12:00), giving 11 × 2 = 22 times in 24 hours.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-010",
+    "question": "How many times are the hands of a clock at right angles (90°) during a full 24-hour day?",
+    "options": [
+      "42",
+      "48",
+      "22",
+      "44"
+    ],
+    "correctAnswer": "44",
+    "explanation": "Hands form a 90° angle 22 times every 12 hours, so 22 × 2 = 44 times in 24 hours.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-011",
+    "question": "A clock gains 5 minutes every hour. If it is set right at 8:00 AM, what time will it show when the true time is 2:00 PM the same day?",
+    "options": [
+      "2:25 PM",
+      "2:30 PM",
+      "2:35 PM",
+      "2:20 PM"
+    ],
+    "correctAnswer": "2:30 PM",
+    "explanation": "Elapsed true time from 8:00 AM to 2:00 PM = 6 hours. Total gain = 6 × 5 = 30 minutes, so the clock shows 2:30 PM.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-CC-012",
+    "question": "If 15th August of a given year falls on a Friday, what day of the week is 15th October of the same year?",
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "correctAnswer": "Wednesday",
+    "explanation": "Days between Aug 15 and Oct 15 = 16 (remaining Aug) + 30 (Sep) + 15 (Oct) = 61 days. 61 mod 7 = 5. Friday + 5 days = Wednesday.",
+    "category": "Clock, Calendar & Number Puzzles",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-WL-001",
+    "question": "In a batch of 60 cadets, 38 play Football, 32 play Hockey, and 4 play neither. How many cadets play BOTH Football and Hockey?",
+    "options": [
+      "12",
+      "19",
+      "17",
+      "14"
+    ],
+    "correctAnswer": "14",
+    "explanation": "Cadets playing at least one sport = 60 − 4 = 56. By inclusion-exclusion, Both = 38 + 32 − 56 = 14.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-002",
+    "question": "In a batch of 80 cadets, 52 play Hindi, 44 play English, and 6 play neither. How many cadets play BOTH Hindi and English?",
+    "options": [
+      "20",
+      "22",
+      "27",
+      "25"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Cadets playing at least one sport = 80 − 6 = 74. By inclusion-exclusion, Both = 52 + 44 − 74 = 22.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-003",
+    "question": "In a batch of 50 cadets, 34 play Swimming, 28 play Boxing, and 3 play neither. How many cadets play BOTH Swimming and Boxing?",
+    "options": [
+      "13",
+      "20",
+      "18",
+      "15"
+    ],
+    "correctAnswer": "15",
+    "explanation": "Cadets playing at least one sport = 50 − 3 = 47. By inclusion-exclusion, Both = 34 + 28 − 47 = 15.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-004",
+    "question": "In a batch of 100 cadets, 65 play Physics, 55 play Maths, and 8 play neither. How many cadets play BOTH Physics and Maths?",
+    "options": [
+      "28",
+      "31",
+      "26",
+      "33"
+    ],
+    "correctAnswer": "28",
+    "explanation": "Cadets playing at least one sport = 100 − 8 = 92. By inclusion-exclusion, Both = 65 + 55 − 92 = 28.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-005",
+    "question": "In a batch of 75 cadets, 48 play NCC, 42 play NSS, and 5 play neither. How many cadets play BOTH NCC and NSS?",
+    "options": [
+      "25",
+      "18",
+      "20",
+      "23"
+    ],
+    "correctAnswer": "20",
+    "explanation": "Cadets playing at least one sport = 75 − 5 = 70. By inclusion-exclusion, Both = 48 + 42 − 70 = 20.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-006",
+    "question": "In a batch of 90 cadets, 58 play Running, 50 play Cycling, and 7 play neither. How many cadets play BOTH Running and Cycling?",
+    "options": [
+      "28",
+      "23",
+      "30",
+      "25"
+    ],
+    "correctAnswer": "25",
+    "explanation": "Cadets playing at least one sport = 90 − 7 = 83. By inclusion-exclusion, Both = 58 + 50 − 83 = 25.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-007",
+    "question": "How many pairs of letters in the word \"PARADE\" have as many letters between them in the word as in the English alphabet (counting both forward and backward)?",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "4"
+    ],
+    "correctAnswer": "4",
+    "explanation": "Exact matching letter pairs in \"PARADE\": P-R, A-D, A-E, D-E — total 4.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-008",
+    "question": "How many pairs of letters in the word \"OFFICER\" have as many letters between them in the word as in the English alphabet (counting both forward and backward)?",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "1"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Exact matching letter pairs in \"OFFICER\": F-C — total 1.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-009",
+    "question": "How many pairs of letters in the word \"MEDAL\" have as many letters between them in the word as in the English alphabet (counting both forward and backward)?",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Exact matching letter pairs in \"MEDAL\": E-D — total 1.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-010",
+    "question": "How many pairs of letters in the word \"COURAGE\" have as many letters between them in the word as in the English alphabet (counting both forward and backward)?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "correctAnswer": "0",
+    "explanation": "Checking every index pair (i, j) in \"COURAGE\" shows |pos(w[i]) − pos(w[j])| never equals (j − i), so there are 0 pairs.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-011",
+    "question": "How many pairs of letters in the word \"CADETS\" have as many letters between them in the word as in the English alphabet (counting both forward and backward)?",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "correctAnswer": "2",
+    "explanation": "Exact matching letter pairs in \"CADETS\": D-E, T-S — total 2.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-WL-012",
+    "question": "How many pairs of letters in the word \"VICTORY\" have as many letters between them in the word as in the English alphabet (counting both forward and backward)?",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "correctAnswer": "1",
+    "explanation": "Exact matching letter pairs in \"VICTORY\": T-R — total 1.",
+    "category": "Word Arrangement & Verbal Logic",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-NS-008",
+    "question": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+    "options": [
+      "133",
+      "123",
+      "129",
+      "127"
+    ],
+    "correctAnswer": "127",
+    "explanation": "Each term satisfies T(n) = 2 × T(n−1) + 1. Next = 2 × 63 + 1 = 127.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-NS-009",
+    "question": "Find the next number in the series: 4, 10, 22, 46, 94, ?",
+    "options": [
+      "186",
+      "190",
+      "196",
+      "192"
+    ],
+    "correctAnswer": "190",
+    "explanation": "Each term satisfies T(n) = 2 × T(n−1) + 2. Next = 2 × 94 + 2 = 190.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-NS-010",
+    "question": "Find the next number in the series: 5, 9, 17, 33, 65, ?",
+    "options": [
+      "135",
+      "125",
+      "129",
+      "131"
+    ],
+    "correctAnswer": "129",
+    "explanation": "Each term satisfies T(n) = 2 × T(n−1) − 1. Next = 2 × 65 − 1 = 129.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-NS-011",
+    "question": "Find the next number in the series: 2, 7, 17, 37, 77, ?",
+    "options": [
+      "153",
+      "157",
+      "159",
+      "163"
+    ],
+    "correctAnswer": "157",
+    "explanation": "Each term satisfies T(n) = 2 × T(n−1) + 3. Next = 2 × 77 + 3 = 157.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-NS-012",
+    "question": "Find the next number in the series: 6, 10, 18, 34, 66, ?",
+    "options": [
+      "132",
+      "126",
+      "130",
+      "136"
+    ],
+    "correctAnswer": "130",
+    "explanation": "Each term satisfies T(n) = 2 × T(n−1) − 2. Next = 2 × 66 − 2 = 130.",
+    "category": "Number Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Arihant Quantitative Aptitude (concept adaptation)"
+  },
+  {
+    "id": "OIR-HARD-AS-008",
+    "question": "Complete the three-letter series: ABC, CEG, EHK, GKO, ?",
+    "options": [
+      "INR",
+      "INS",
+      "IOS",
+      "JNS"
+    ],
+    "correctAnswer": "INS",
+    "explanation": "Positions advance independently by (+2, +3, +4) per step, giving INS.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-009",
+    "question": "Complete the three-letter series: CFI, FHJ, IJK, LLL, ?",
+    "options": [
+      "PNM",
+      "ONL",
+      "ONM",
+      "OOM"
+    ],
+    "correctAnswer": "ONM",
+    "explanation": "Positions advance independently by (+3, +2, +1) per step, giving ONM.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-010",
+    "question": "Complete the three-letter series: BEH, FHJ, JKL, NNN, ?",
+    "options": [
+      "SQP",
+      "RQP",
+      "RRP",
+      "RQO"
+    ],
+    "correctAnswer": "RQP",
+    "explanation": "Positions advance independently by (+4, +3, +2) per step, giving RQP.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-AS-011",
+    "question": "Complete the three-letter series: DGJ, FKM, HOP, JSS, ?",
+    "options": [
+      "LXV",
+      "LWV",
+      "MWV",
+      "LWU"
+    ],
+    "correctAnswer": "LWV",
+    "explanation": "Positions advance independently by (+2, +4, +3) per step, giving LWV.",
+    "category": "Alphabet Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-CD-008",
+    "question": "In a numerical code, if A=1, B=2, ..., Z=26 and \"ACE\" is coded as 18, what is the code for \"BADGE\"?",
+    "options": [
+      "36",
+      "42",
+      "19",
+      "38"
+    ],
+    "correctAnswer": "38",
+    "explanation": "Rule: double the sum of alphabetical positions. For \"ACE\", 2 × 9 = 18. For \"BADGE\", sum = 19, so code = 2 × 19 = 38.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-CD-009",
+    "question": "In a numerical code, if A=1, B=2, ..., Z=26 and \"CAB\" is coded as 12, what is the code for \"MEDAL\"?",
+    "options": [
+      "74",
+      "70",
+      "68",
+      "35"
+    ],
+    "correctAnswer": "70",
+    "explanation": "Rule: double the sum of alphabetical positions. For \"CAB\", 2 × 6 = 12. For \"MEDAL\", sum = 35, so code = 2 × 35 = 70.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-CD-010",
+    "question": "In a numerical code, if A=1, B=2, ..., Z=26 and \"DOG\" is coded as 52, what is the code for \"FORCE\"?",
+    "options": [
+      "92",
+      "47",
+      "94",
+      "98"
+    ],
+    "correctAnswer": "94",
+    "explanation": "Rule: double the sum of alphabetical positions. For \"DOG\", 2 × 26 = 52. For \"FORCE\", sum = 47, so code = 2 × 47 = 94.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-CD-011",
+    "question": "In a numerical code, if A=1, B=2, ..., Z=26 and \"HEN\" is coded as 54, what is the code for \"PILOT\"?",
+    "options": [
+      "144",
+      "148",
+      "72",
+      "142"
+    ],
+    "correctAnswer": "144",
+    "explanation": "Rule: double the sum of alphabetical positions. For \"HEN\", 2 × 27 = 54. For \"PILOT\", sum = 72, so code = 2 × 72 = 144.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-CD-012",
+    "question": "In a numerical code, if A=1, B=2, ..., Z=26 and \"PEN\" is coded as 70, what is the code for \"BRAVE\"?",
+    "options": [
+      "96",
+      "100",
+      "48",
+      "94"
+    ],
+    "correctAnswer": "96",
+    "explanation": "Rule: double the sum of alphabetical positions. For \"PEN\", 2 × 35 = 70. For \"BRAVE\", sum = 48, so code = 2 × 48 = 96.",
+    "category": "Coding-Decoding",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-DD-008",
+    "question": "A navigator starts facing North, turns 135° clockwise, then 45° anti-clockwise, and finally 90° clockwise. Which direction are they facing now?",
+    "options": [
+      "South",
+      "South-West",
+      "North",
+      "West"
+    ],
+    "correctAnswer": "South",
+    "explanation": "Taking North = 0° CW, start = 0°. Net rotation = +135° − 45° + 90° = 180°. (0 + 180) mod 360 = 180° = South.",
+    "category": "Direction and Distance",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-DD-009",
+    "question": "A navigator starts facing East, turns 225° clockwise, then 90° anti-clockwise, and finally 45° clockwise. Which direction are they facing now?",
+    "options": [
+      "North-West",
+      "West",
+      "East",
+      "North"
+    ],
+    "correctAnswer": "West",
+    "explanation": "Taking North = 0° CW, start = 90°. Net rotation = +225° − 90° + 45° = 180°. (90 + 180) mod 360 = 270° = West.",
+    "category": "Direction and Distance",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-DD-010",
+    "question": "A navigator starts facing South, turns 135° clockwise, then 180° anti-clockwise, and finally 90° clockwise. Which direction are they facing now?",
+    "options": [
+      "North-East",
+      "North-West",
+      "South-West",
+      "West"
+    ],
+    "correctAnswer": "South-West",
+    "explanation": "Taking North = 0° CW, start = 180°. Net rotation = +135° − 180° + 90° = 45°. (180 + 45) mod 360 = 225° = South-West.",
+    "category": "Direction and Distance",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-DD-011",
+    "question": "A navigator starts facing West, turns 90° clockwise, then 135° anti-clockwise, and finally 180° clockwise. Which direction are they facing now?",
+    "options": [
+      "South-East",
+      "East",
+      "South-West",
+      "North-East"
+    ],
+    "correctAnswer": "North-East",
+    "explanation": "Taking North = 0° CW, start = 270°. Net rotation = +90° − 135° + 180° = 135°. (270 + 135) mod 360 = 45° = North-East.",
+    "category": "Direction and Distance",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-008",
+    "question": "In a row of 44 trainees facing North, A is 14th from the left. B sits 9th to the right of A. What is B's position from the right end?",
+    "options": [
+      "21st",
+      "22nd",
+      "23rd",
+      "24th"
+    ],
+    "correctAnswer": "22nd",
+    "explanation": "B's position from left = 14 + 9 = 23. Position from right = 44 − 23 + 1 = 22nd.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-009",
+    "question": "In a row of 50 trainees facing North, A is 18th from the left. B sits 7th to the right of A. What is B's position from the right end?",
+    "options": [
+      "28th",
+      "26th",
+      "25th",
+      "27th"
+    ],
+    "correctAnswer": "26th",
+    "explanation": "B's position from left = 18 + 7 = 25. Position from right = 50 − 25 + 1 = 26th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-010",
+    "question": "In a row of 46 trainees facing North, A is 12th from the left. B sits 11th to the right of A. What is B's position from the right end?",
+    "options": [
+      "26th",
+      "24th",
+      "23rd",
+      "25th"
+    ],
+    "correctAnswer": "24th",
+    "explanation": "B's position from left = 12 + 11 = 23. Position from right = 46 − 23 + 1 = 24th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
+    "id": "OIR-HARD-RO-011",
+    "question": "In a row of 54 trainees facing North, A is 20th from the left. B sits 6th to the right of A. What is B's position from the right end?",
+    "options": [
+      "31st",
+      "30th",
+      "28th",
+      "29th"
+    ],
+    "correctAnswer": "29th",
+    "explanation": "B's position from left = 20 + 6 = 26. Position from right = 54 − 26 + 1 = 29th.",
+    "category": "Ranking and Ordering",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)"
+  },
+  {
     "id": "OIR-HARD-SR-001",
     "question": "Spatial Puzzle H1: Which option shows the given figure rotated 135° clockwise in the plane (without flipping it over)?",
     "options": [
@@ -1762,5 +2738,491 @@
     "source": "Original (OLQInsight)",
     "diagram": "/oir_images/OIR-HARD-EF-007.svg",
     "diagramAlt": "Target geometric shape (X) above four complex line grids labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-MW-008",
+    "question": "Mirror Image Set H8: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Signal Wrench, accent dot, and bar uniquely matches Figure B.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-008.svg",
+    "diagramAlt": "Asymmetric Signal Wrench figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-HARD-MW-009",
+    "question": "Water Image Set H9: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Bent Shield, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-009.svg",
+    "diagramAlt": "Asymmetric Bent Shield figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-HARD-MW-010",
+    "question": "Mirror Image Set H10: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Flag Crest, accent dot, and bar uniquely matches Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-010.svg",
+    "diagramAlt": "Asymmetric Flag Crest figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-HARD-MW-011",
+    "question": "Water Image Set H11: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Hooked L-Bracket, accent dot, and bar uniquely matches Figure D.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-011.svg",
+    "diagramAlt": "Asymmetric Hooked L-Bracket figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-HARD-MW-012",
+    "question": "Mirror Image Set H12: Select the exact mirror image (left-to-right reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Under a vertical mirror reflection, left and right reverse while top and bottom remain unchanged. Tracking the Stepped Arrow, accent dot, and bar uniquely matches Figure C.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-012.svg",
+    "diagramAlt": "Asymmetric Stepped Arrow figure (X) with vertical mirror reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-HARD-MW-013",
+    "question": "Water Image Set H13: Select the exact water image (top-to-bottom reflection) of figure (X) shown in the diagram.",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Under a horizontal water reflection, top and bottom invert while left and right remain unchanged. Tracking the Asymmetric Wing, accent dot, and bar uniquely matches Figure A.",
+    "category": "Mirror and Water Images",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-MW-013.svg",
+    "diagramAlt": "Asymmetric Asymmetric Wing figure (X) with horizontal water reflection axis and four choices A through D."
+  },
+  {
+    "id": "OIR-HARD-SR-008",
+    "question": "Spatial Rotation H8: Which option (A–D) shows figure (X) rotated exactly 90° clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "A pure 90° clockwise rotation preserves handedness (no mirror inversion) and moves the Asymmetric Wing, accent dot, and bar to the exact orientation shown in Figure C.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-008.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-SR-009",
+    "question": "Spatial Rotation H9: Which option (A–D) shows figure (X) rotated exactly 180° without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A pure 180° rotation preserves handedness (no mirror inversion) and moves the Signal Wrench, accent dot, and bar to the exact orientation shown in Figure D.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-009.svg",
+    "diagramAlt": "Target figure (X) to rotate 180°, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-SR-010",
+    "question": "Spatial Rotation H10: Which option (A–D) shows figure (X) rotated exactly 90° counter-clockwise (270° CW) without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "A pure 90° counter-clockwise (270° CW) rotation preserves handedness (no mirror inversion) and moves the Bent Shield, accent dot, and bar to the exact orientation shown in Figure A.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-010.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° counter-clockwise (270° CW), with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-SR-011",
+    "question": "Spatial Rotation H11: Which option (A–D) shows figure (X) rotated exactly 90° clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "A pure 90° clockwise rotation preserves handedness (no mirror inversion) and moves the Flag Crest, accent dot, and bar to the exact orientation shown in Figure A.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-011.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-SR-012",
+    "question": "Spatial Rotation H12: Which option (A–D) shows figure (X) rotated exactly 90° counter-clockwise without any mirror flipping?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "A pure 90° counter-clockwise rotation preserves handedness (no mirror inversion) and moves the Hooked L-Bracket, accent dot, and bar to the exact orientation shown in Figure D.",
+    "category": "Spatial Reasoning",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-SR-012.svg",
+    "diagramAlt": "Target figure (X) to rotate 90° counter-clockwise, with four orientation options labelled A through D."
+  },
+  {
+    "id": "OIR-HARD-CB-008",
+    "question": "Cube Net H8: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"P\"?",
+    "options": [
+      "Q",
+      "S",
+      "T",
+      "U"
+    ],
+    "correctAnswer": "S",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (T↔R, P↔S) and the two side wings fold opposite each other (Q↔U). Thus \"P\" is opposite \"S\".",
+    "category": "Cube and Dice",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-008.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels T, Q, P, U, R, S, highlighting face P."
+  },
+  {
+    "id": "OIR-HARD-CB-009",
+    "question": "Cube Net H9: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"N\"?",
+    "options": [
+      "L",
+      "O",
+      "K",
+      "M"
+    ],
+    "correctAnswer": "M",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (N↔M, K↔X) and the two side wings fold opposite each other (L↔O). Thus \"N\" is opposite \"M\".",
+    "category": "Cube and Dice",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-009.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels N, L, K, O, M, X, highlighting face N."
+  },
+  {
+    "id": "OIR-HARD-CB-010",
+    "question": "Cube Net H10: When the unfolded net shown in the diagram is folded into a standard cube, which face lies directly OPPOSITE to face \"2\"?",
+    "options": [
+      "3",
+      "9",
+      "5",
+      "4"
+    ],
+    "correctAnswer": "3",
+    "explanation": "In a standard cross-shaped cube net, alternate faces along a straight strip fold opposite each other (4↔9, 5↔7) and the two side wings fold opposite each other (2↔3). Thus \"2\" is opposite \"3\".",
+    "category": "Cube and Dice",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-010.svg",
+    "diagramAlt": "Unfolded six-face cube net with labels 4, 2, 5, 3, 9, 7, highlighting face 2."
+  },
+  {
+    "id": "OIR-HARD-CB-011",
+    "question": "A solid 7×7×7 cube has all 6 outer faces painted as shown and cut into 343 equal unit cubes. How many unit cubes have exactly 2 painted faces?",
+    "options": [
+      "150",
+      "60",
+      "48",
+      "72"
+    ],
+    "correctAnswer": "60",
+    "explanation": "All 6 outer faces are painted. Unit cubes with exactly 2 painted faces lie along the 12 edges excluding corners: 12 × (n − 2) = 12 × (7 − 2) = 60.",
+    "category": "Cube and Dice",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-011.svg",
+    "diagramAlt": "Isometric diagram of a painted 7 by 7 by 7 cube divided into 343 unit cubes."
+  },
+  {
+    "id": "OIR-HARD-CB-012",
+    "question": "A solid 8×8×8 cube has all 6 outer faces painted as shown and cut into 512 equal unit cubes. How many unit cubes have exactly 1 painted face?",
+    "options": [
+      "224",
+      "72",
+      "384",
+      "216"
+    ],
+    "correctAnswer": "216",
+    "explanation": "All 6 outer faces are painted. Unit cubes with exactly 1 painted face lie in the interior of the 6 faces: 6 × (n − 2)² = 6 × (8 − 2)² = 216.",
+    "category": "Cube and Dice",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-CB-012.svg",
+    "diagramAlt": "Isometric diagram of a painted 8 by 8 by 8 cube divided into 512 unit cubes."
+  },
+  {
+    "id": "OIR-HARD-FS-008",
+    "question": "Figure Series H8: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure D",
+    "explanation": "At every step, the pointer rotates +45° CW while gold dot advances +90° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure D.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-008.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-HARD-FS-009",
+    "question": "Figure Series H9: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "At every step, the pointer rotates +90° CW while gold dot moves −45° CCW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure B.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-009.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-HARD-FS-010",
+    "question": "Figure Series H10: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "At every step, the pointer rotates +135° CW while gold dot moves +45° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure B.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-010.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-HARD-FS-011",
+    "question": "Figure Series H11: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "At every step, the pointer rotates −90° CCW while gold dot moves +135° CW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure C.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-011.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-HARD-FS-012",
+    "question": "Figure Series H12: Observe the four sequential dial figures (1–4) and select which option (A–D) completes position 5 (?).",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "At every step, the pointer rotates +45° CW while gold dot moves −90° CCW. Advancing one more step from Figure 4 yields the exact pointer and dot position in Figure A.",
+    "category": "Non-verbal Figure Series",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-FS-012.svg",
+    "diagramAlt": "Four dial figures in sequence with a rotating pointer and orbiting dot, followed by a question mark and options A through D."
+  },
+  {
+    "id": "OIR-HARD-PF-008",
+    "question": "Paper Folding H8: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure B.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-008.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-HARD-PF-009",
+    "question": "Paper Folding H9: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure B",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure B.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-009.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-HARD-PF-010",
+    "question": "Paper Folding H10: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-010.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-HARD-PF-011",
+    "question": "Paper Folding H11: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-011.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-HARD-PF-012",
+    "question": "Paper Folding H12: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure C",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure C.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-012.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
+  },
+  {
+    "id": "OIR-HARD-PF-013",
+    "question": "Paper Folding H13: A square sheet is folded left-to-right, then bottom-to-top, and punched as shown. Which pattern (A–D) appears when fully unfolded?",
+    "options": [
+      "Figure A",
+      "Figure B",
+      "Figure C",
+      "Figure D"
+    ],
+    "correctAnswer": "Figure A",
+    "explanation": "Unfolding reverses both folds symmetrically across the horizontal midline and then the vertical midline, duplicating every punch into all 4 quadrants symmetrically as shown in Figure A.",
+    "category": "Paper Folding and Cutting",
+    "difficulty": "Hard",
+    "marks": 3,
+    "source": "Original (OLQInsight)",
+    "diagram": "/oir_images/OIR-HARD-PF-013.svg",
+    "diagramAlt": "Three-step square paper folding and hole-punching sequence above four unfolded pattern choices A through D."
   }
 ]

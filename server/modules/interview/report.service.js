@@ -57,9 +57,23 @@ Expected JSON Structure:
 `;
 
   const { data, provider } = await callWithFallback({
-    geminiCall: (signal) => generateWithGemini(prompt, { signal }),
+    label: "Interview-Report",
+    geminiCall: (signal) =>
+      generateWithGemini(prompt, {
+        signal,
+        responseMimeType: "application/json",
+        thinkingLevel: "minimal",
+        maxOutputTokens: 2048,
+        temperature: 0.15,
+      }),
     prompt,
-    timeoutMs: 30000,
+    timeoutMs: 22000,
+    groqTimeoutMs: 18000,
+    groqOptions: {
+      jsonMode: true,
+      maxCompletionTokens: 2048,
+      temperature: 0.15,
+    },
     schema: interviewReportSchema,
     returnMetadata: true,
     dedupeKey: sessionId ? `report:${sessionId}` : null,

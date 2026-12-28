@@ -20,6 +20,9 @@ const ALLOWED_CATEGORIES = new Set([
   "Direction and Distance",
   "Ranking and Ordering",
   "Logical Reasoning / Syllogisms",
+  "Arithmetic & Quantitative Reasoning",
+  "Clock, Calendar & Number Puzzles",
+  "Word Arrangement & Verbal Logic",
   "Spatial Reasoning",
   "Cube and Dice",
   "Non-verbal Figure Series",
@@ -69,7 +72,7 @@ function validateBank(options = {}) {
 
   const files = fs
     .readdirSync(dataDir)
-    .filter((f) => f.toLowerCase().endsWith(".json"))
+    .filter((f) => f.toLowerCase().endsWith(".json") && f.toLowerCase() !== "mocks.json")
     .sort();
 
   if (files.length === 0) {
@@ -289,12 +292,48 @@ function validateBank(options = {}) {
     }
   }
 
+  // Validate 10-mock manifest if present (strictly disjoint 50-question sets)
+  const mocksPath = path.join(dataDir, "mocks.json");
+  let mockCount = 0;
+  let uniqueMockQuestionCount = 0;
+  if (fs.existsSync(mocksPath)) {
+    try {
+      const mockData = JSON.parse(fs.readFileSync(mocksPath, "utf8"));
+      const mocksList = Array.isArray(mockData?.mocks) ? mockData.mocks : [];
+      mockCount = mocksList.length;
+      if (mockCount !== 10) {
+        errors.push(`mocks.json: Expected exactly 10 mocks, found ${mockCount}.`);
+      }
+      const seenAcrossMocks = new Set();
+      for (const m of mocksList) {
+        const qIds = Array.isArray(m.questionIds) ? m.questionIds : [];
+        if (qIds.length !== 50) {
+          errors.push(`mocks.json (${m.id}): Expected 50 questions, found ${qIds.length}.`);
+        }
+        for (const qId of qIds) {
+          if (!seenIds.has(qId)) {
+            errors.push(`mocks.json (${m.id}): Unknown question ID '${qId}'.`);
+          }
+          if (seenAcrossMocks.has(qId)) {
+            errors.push(`mocks.json (${m.id}): Duplicate question ID '${qId}' across mocks.`);
+          }
+          seenAcrossMocks.add(qId);
+        }
+      }
+      uniqueMockQuestionCount = seenAcrossMocks.size;
+    } catch (err) {
+      errors.push(`mocks.json: Invalid JSON — ${err.message}`);
+    }
+  }
+
   return {
     valid: errors.length === 0,
     errors,
     warnings,
     total,
     visualCount,
+    mockCount,
+    uniqueMockQuestionCount,
     countsByCategory,
     countsByDifficulty,
     countsMatrix,

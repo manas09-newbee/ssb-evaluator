@@ -2,7 +2,11 @@ const crypto = require("crypto");
 const { z } = require("zod");
 const { generateWithGemini } = require("../../services/geminiClient");
 const { callWithFallback } = require("../../services/groqService");
-const { ppdtEvaluationSchema } = require("../../services/aiSchemas");
+const {
+  ppdtEvaluationSchema,
+  ppdtOcrSchema,
+  ppdtStoryGradingSchema,
+} = require("../../services/aiSchemas");
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB decoded binary limit
 const MIN_IMAGE_BYTES = 64;
@@ -114,11 +118,179 @@ function validateAndParseBase64Image(base64Str) {
   };
 }
 
-const ppdtRequestSchema = z.object({
+const ppdtOcrRequestSchema = z.object({
   image: z.string().min(1, "Handwritten story image is required."),
   pictureId: z.string().trim().max(120).optional().nullable(),
-  piqId: z.string().trim().max(64).optional().nullable(),
 });
+
+const ppdtRequestSchema = z
+  .object({
+    image: z.string().min(1).optional().nullable(),
+    transcription: z.string().trim().min(5, "Story transcription is too short to evaluate.").max(8000).optional().nullable(),
+    handwritingScore: z.number().min(0).max(10).optional().nullable(),
+    pictureId: z.string().trim().max(120).optional().nullable(),
+    piqId: z.string().trim().max(64).optional().nullable(),
+  })
+  .refine((data) => Boolean(data.image || data.transcription), {
+    message: "Handwritten story image or transcription is required.",
+  });
+
+/**
+ * Stage 1 (Fast Vision OCR): Extracts only handwritten transcription and penmanship score.
+ * Keeps vision output compact (~150-350 tokens) for 2-4s turnaround.
+ */
+const extractHandwritingOcr = async (base64Image, options = {}) => {
+  const validated = validateAndParseBase64Image(base64Image);
+
+  const prompt = `Transcribe the candidate's handwritten SSB PPDT story from this photograph accurately and rate handwriting legibility.
+Rules:
+1. Transcribe word-for-word preserving original wording. Use "[illegible]" only for unreadable words.
+2. Score handwritingScore from 0 to 10 (readability, spacing, neatness).
+3. Return ONLY valid JSON with no markdown or extra commentary:
+{"transcription":"string","handwritingScore":0}`;
+
+  const imageHash = crypto
+    .createHash("sha256")
+    .update(validated.base64Data)
+    .digest("hex")
+    .slice(0, 16);
+  const dedupeKey = options.userId
+    ? `ppdt-ocr:${options.userId}:${options.pictureId || "unknown"}:${imageHash}`
+    : null;
+
+  const { data, provider, durationMs } = await callWithFallback({
+    label: "PPDT-OCR",
+    geminiCall: (signal) =>
+      generateWithGemini(
+        [
+          prompt,
+          {
+            inlineData: {
+              data: validated.base64Data,
+              mimeType: validated.mimeType,
+            },
+          },
+        ],
+        {
+          signal,
+          responseMimeType: "application/json",
+          thinkingLevel: "minimal",
+          maxOutputTokens: 1024,
+          temperature: 0.1,
+        }
+      ),
+    prompt,
+    imageBase64: validated.dataUrl,
+    timeoutMs: 20000,
+    groqTimeoutMs: 20000,
+    groqOptions: {
+      jsonMode: true,
+      maxCompletionTokens: 1024,
+      temperature: 0.1,
+    },
+    schema: ppdtOcrSchema,
+    returnMetadata: true,
+    dedupeKey,
+  });
+
+  return {
+    transcription: data.transcription,
+    handwritingScore: data.handwritingScore,
+    provider,
+    durationMs,
+  };
+};
+
+/**
+ * Stage 2 (Fast Text Grading): Evaluates transcribed PPDT story using Groq Llama-3.3-70B primary
+ * (~1.5-2.5s) with Gemini minimal-thinking fallback.
+ */
+const gradeTranscribedStory = async (transcription, handwritingScore = 7, options = {}) => {
+  const cleanStory = String(transcription || "").trim();
+  const safeHandwritingScore = Number.isFinite(Number(handwritingScore))
+    ? Math.min(10, Math.max(0, Math.round(Number(handwritingScore) * 10) / 10))
+    : 7;
+
+  const prompt = `You are an expert SSB Assessor evaluating a candidate's PPDT (Picture Perception & Description Test) story.
+
+Candidate Story:
+"""
+${cleanStory}
+"""
+
+Evaluate honestly and concisely:
+1. grammarScore (0-10): grammar, syntax, punctuation
+2. storyScore (0-10): thematic coherence, realistic hero action, past/present/future structure, practical outcome
+3. Qualitative breakdown (1-2 crisp sentences each): narration, imagination, positivity, officerLikeQualities
+4. Concise bullet arrays (2-4 items each): positiveIndicators, negativeIndicators, strengths, weaknesses, recommendations
+5. Score all 9 OLQs (0-10): effectiveIntelligence, reasoning, initiative, leadership, cooperation, communication, responsibility, courage, selfConfidence
+
+Return ONLY valid JSON matching this schema:
+{
+  "grammarScore": 0,
+  "storyScore": 0,
+  "narration": "string",
+  "imagination": "string",
+  "positivity": "string",
+  "officerLikeQualities": "string",
+  "positiveIndicators": ["string"],
+  "negativeIndicators": ["string"],
+  "strengths": ["string"],
+  "weaknesses": ["string"],
+  "recommendations": ["string"],
+  "olqScores": {
+    "effectiveIntelligence": 0,
+    "reasoning": 0,
+    "initiative": 0,
+    "leadership": 0,
+    "cooperation": 0,
+    "communication": 0,
+    "responsibility": 0,
+    "courage": 0,
+    "selfConfidence": 0
+  }
+}`;
+
+  const storyHash = crypto
+    .createHash("sha256")
+    .update(cleanStory)
+    .digest("hex")
+    .slice(0, 16);
+  const dedupeKey = options.userId
+    ? `ppdt-grade:${options.userId}:${options.pictureId || "unknown"}:${storyHash}`
+    : null;
+
+  const { data, provider } = await callWithFallback({
+    label: "PPDT-Grade",
+    primaryProvider: "groq",
+    geminiCall: (signal) =>
+      generateWithGemini(prompt, {
+        signal,
+        responseMimeType: "application/json",
+        thinkingLevel: "minimal",
+        maxOutputTokens: 2048,
+        temperature: 0.15,
+      }),
+    prompt,
+    timeoutMs: 18000,
+    groqTimeoutMs: 15000,
+    groqOptions: {
+      jsonMode: true,
+      maxCompletionTokens: 2048,
+      temperature: 0.15,
+    },
+    schema: ppdtStoryGradingSchema,
+    returnMetadata: true,
+    dedupeKey,
+  });
+
+  return {
+    transcription: cleanStory,
+    handwritingScore: safeHandwritingScore,
+    ...data,
+    provider,
+  };
+};
 
 const evaluateHandwrittenStory = async (base64Image, options = {}) => {
   const validated = validateAndParseBase64Image(base64Image);
@@ -191,6 +363,7 @@ Expected JSON Structure:
     : null;
 
   const { data, provider } = await callWithFallback({
+    label: "PPDT-SingleShot",
     geminiCall: (signal) =>
       generateWithGemini(
         [
@@ -202,11 +375,23 @@ Expected JSON Structure:
             },
           },
         ],
-        { signal }
+        {
+          signal,
+          responseMimeType: "application/json",
+          thinkingLevel: "minimal",
+          maxOutputTokens: 2048,
+          temperature: 0.15,
+        }
       ),
     prompt,
     imageBase64: validated.dataUrl,
-    timeoutMs: 60000,
+    timeoutMs: 25000,
+    groqTimeoutMs: 25000,
+    groqOptions: {
+      jsonMode: true,
+      maxCompletionTokens: 2048,
+      temperature: 0.15,
+    },
     schema: ppdtEvaluationSchema,
     returnMetadata: true,
     dedupeKey,
@@ -221,6 +406,9 @@ Expected JSON Structure:
 module.exports = {
   MAX_IMAGE_BYTES,
   validateAndParseBase64Image,
+  ppdtOcrRequestSchema,
   ppdtRequestSchema,
+  extractHandwritingOcr,
+  gradeTranscribedStory,
   evaluateHandwrittenStory,
 };
