@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import apiClient from "../../../utils/apiClient";
 import Header from "../../../components/common/Header";
 import { useAuth } from "../../../context/useAuth";
 import { useToast } from "../../../context/useToast";
@@ -17,8 +17,6 @@ import {
   getPasswordRequirements,
 } from "../../../utils/apiError";
 import "../styles/profile.css";
-
-const BASE_URL = import.meta.env.VITE_API_URL || "";
 
 function ProfilePage() {
   const { restoreSession, setSession } = useAuth();
@@ -50,11 +48,8 @@ function ProfilePage() {
 
   useEffect(() => {
     let active = true;
-    const token = localStorage.getItem("olqinsight_token");
-    axios
-      .get(`${BASE_URL}/api/profile/details`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
+    apiClient
+      .get("/api/profile/details")
       .then((res) => {
         if (!active) return;
         setProfile(res.data);
@@ -90,12 +85,7 @@ function ProfilePage() {
 
     try {
       setSaving(true);
-      const token = localStorage.getItem("olqinsight_token");
-      const res = await axios.put(
-        `${BASE_URL}/api/profile/details`,
-        { name: trimmed },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      const res = await apiClient.put("/api/profile/details", { name: trimmed });
       setProfile((prev) =>
         prev
           ? {
@@ -153,15 +143,10 @@ function ProfilePage() {
     setPwSaving(true);
 
     try {
-      const token = localStorage.getItem("olqinsight_token");
-      const res = await axios.put(
-        `${BASE_URL}/api/auth/change-password`,
-        {
-          currentPassword: pwForm.currentPassword,
-          newPassword: pwForm.newPassword,
-        },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      const res = await apiClient.put("/api/auth/change-password", {
+        currentPassword: pwForm.currentPassword,
+        newPassword: pwForm.newPassword,
+      });
       if (res.data?.token) {
         setSession(res.data);
       }

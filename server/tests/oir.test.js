@@ -127,18 +127,21 @@ test("OIR: accurate scoring math, idempotent submissionId deduplication, and own
   assert.equal(invalidIdRes.status, 400);
 });
 
-test("OIR: question bank passes full automated validation across all 15 categories and serves visual SVGs", async () => {
+test("OIR: question bank passes full automated validation across all 18 categories, 10 disjoint mocks, and serves visual SVGs", async () => {
   const { validateBank, ALLOWED_CATEGORIES, VISUAL_CATEGORIES } = require("../scripts/validateOirBank");
   const report = validateBank();
   assert.equal(report.valid, true, `Validation errors: ${report.errors.join("; ")}`);
-  assert.equal(report.total, 315);
-  assert.equal(report.countsByDifficulty.Easy, 105);
-  assert.equal(report.countsByDifficulty.Medium, 105);
-  assert.equal(report.countsByDifficulty.Hard, 105);
-  assert.equal(report.visualCount, 126);
+  assert.equal(report.total, 579);
+  assert.equal(report.countsByDifficulty.Easy, 193);
+  assert.equal(report.countsByDifficulty.Medium, 193);
+  assert.equal(report.countsByDifficulty.Hard, 193);
+  assert.equal(report.visualCount, 207);
+  assert.equal(report.mockCount, 10);
+  assert.equal(report.uniqueMockQuestionCount, 500);
 
   for (const cat of ALLOWED_CATEGORIES) {
-    assert.deepEqual(report.countsMatrix[cat], { Easy: 7, Medium: 7, Hard: 7 });
+    const row = report.countsMatrix[cat];
+    assert.ok(row && row.Easy >= 7 && row.Medium >= 7 && row.Hard >= 7, `Expected >=7 per difficulty for ${cat}`);
   }
 
   // Register user and fetch a full 100-question set covering visual categories
@@ -252,5 +255,82 @@ test("OIR: rejects invalid questionId and exposes weighted scoring (Easy=1, Medi
     });
   assert.equal(badIdRes.status, 400);
   assert.equal(badIdRes.body.code, "INVALID_QUESTION_ID");
+});
+
+test("OIR: serves 10 strictly disjoint 50-question mocks (500 unique questions), tracks completion, and computes SSB OIR 1-5 ratings", async () => {
+  const regRes = await request(app).post("/api/auth/register").send({
+    name: "Mock Cadet",
+    email: "mock.cadet@example.com",
+    password: "Password123!",
+  });
+  const token = regRes.body.token;
+
+  const catalogRes = await request(app)
+    .get("/api/oir/mocks")
+    .set("Authorization", `Bearer ${token}`);
+  assert.equal(catalogRes.status, 200);
+  assert.equal(catalogRes.body.mocks.length, 10);
+  assert.equal(catalogRes.body.summary.totalMocks, 10);
+  assert.equal(catalogRes.body.summary.completedMocksCount, 0);
+
+  // Fetch all 10 mocks and prove ZERO overlapping question IDs across all 500 questions
+  const globalSeen = new Set();
+  let mock1Questions = null;
+  for (let i = 1; i <= 10; i++) {
+    const mRes = await request(app)
+      .get(`/api/oir/mocks/mock-${i}`)
+      .set("Authorization", `Bearer ${token}`);
+    assert.equal(mRes.status, 200);
+    assert.equal(mRes.body.mock.id, `mock-${i}`);
+    assert.equal(mRes.body.questions.length, 50);
+    assert.equal(mRes.body.mock.durationSeconds, 1500);
+    for (const q of mRes.body.questions) {
+      assert.equal(q.correctAnswer, undefined);
+      assert.equal(q.explanation, undefined);
+      assert.equal(globalSeen.has(q.id), false, `Question ${q.id} repeated across mocks!`);
+      globalSeen.add(q.id);
+    }
+    if (i === 1) mock1Questions = mRes.body.questions;
+  }
+  assert.equal(globalSeen.size, 500);
+
+  // Unknown mock returns 404
+  const badMockRes = await request(app)
+    .get("/api/oir/mocks/mock-99")
+    .set("Authorization", `Bearer ${token}`);
+  assert.equal(badMockRes.status, 404);
+
+  // Submit Mock 1 with 46/50 correct (92% => OIR 1)
+  const lookup = oirService.getQuestionLookupMap();
+  const submitRes = await request(app)
+    .post("/api/oir/submit")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      answers: mock1Questions.map((q, idx) => ({
+        questionId: q.id,
+        selectedAnswer: idx < 46 ? lookup.get(q.id).correctAnswer : "",
+      })),
+      difficulty: "all",
+      mockId: "mock-1",
+      mockTitle: "OIR Mock 1",
+      totalQuestions: 50,
+      timeTaken: 1000,
+      submissionId: "oir-mock-1-submit-001",
+    });
+
+  assert.equal(submitRes.status, 201);
+  assert.equal(submitRes.body.mockId, "mock-1");
+  assert.equal(submitRes.body.accuracy, 92);
+  assert.equal(submitRes.body.oirRating, "OIR 1");
+  assert.equal(submitRes.body.avgSecondsPerQuestion, 20);
+
+  // Catalog now reflects Mock 1 completed with OIR 1
+  const updatedCatalog = await request(app)
+    .get("/api/oir/mocks")
+    .set("Authorization", `Bearer ${token}`);
+  assert.equal(updatedCatalog.status, 200);
+  assert.equal(updatedCatalog.body.summary.completedMocksCount, 1);
+  assert.equal(updatedCatalog.body.mocks[0].completed, true);
+  assert.equal(updatedCatalog.body.mocks[0].bestOirRating, "OIR 1");
 });
 

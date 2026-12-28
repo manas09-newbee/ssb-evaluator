@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import Header from "../../../components/common/Header";
 import { useToast } from "../../../context/useToast";
 import {
@@ -9,7 +9,7 @@ import {
   InlineSpinner,
 } from "../../../components/common/FeedbackUI";
 import { getApiErrorMessage } from "../../../utils/apiError";
-import { getQuestions, submitAnswers } from "../services/oirService";
+import { getOirMockTest, getQuestions, submitAnswers } from "../services/oirService";
 import "../styles/oir.css";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "";
@@ -24,11 +24,16 @@ function createSubmissionId() {
 function OIRTest() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
 
+  const mockId = searchParams.get("mockId") || location.state?.mockId || null;
   const difficulty = location.state?.difficulty || "all";
-  const questionCount = Number(location.state?.count) || 25;
+  const questionCount = Number(location.state?.count) || 50;
 
+  const [mockMeta, setMockMeta] = useState(
+    location.state?.mockTitle ? { id: mockId, title: location.state.mockTitle } : null
+  );
   const [questions, setQuestions] = useState([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
@@ -43,6 +48,7 @@ function OIRTest() {
   const timeTakenRef = useRef(0);
   const userAnswersRef = useRef({});
   const questionsRef = useRef([]);
+  const mockMetaRef = useRef(mockMeta);
   const submissionIdRef = useRef(createSubmissionId());
   const hasAutoSubmittedRef = useRef(false);
   const submittingRef = useRef(false);
@@ -55,6 +61,10 @@ function OIRTest() {
     questionsRef.current = questions;
   }, [questions]);
 
+  useEffect(() => {
+    mockMetaRef.current = mockMeta;
+  }, [mockMeta]);
+
   const [reloadKey, setReloadKey] = useState(0);
 
   const fetchQuestions = useCallback(() => {
@@ -65,16 +75,27 @@ function OIRTest() {
 
   useEffect(() => {
     let cancelled = false;
-    getQuestions(difficulty, questionCount)
-      .then((data) => {
+    const loader = mockId
+      ? getOirMockTest(mockId).then((res) => ({
+          list: Array.isArray(res?.questions) ? res.questions : [],
+          meta: res?.mock || null,
+        }))
+      : getQuestions(difficulty, questionCount).then((data) => ({
+          list: Array.isArray(data) ? data : [],
+          meta: null,
+        }));
+
+    loader
+      .then(({ list, meta }) => {
         if (cancelled) return;
-        const list = Array.isArray(data) ? data : [];
+        setMockMeta(meta);
+        mockMetaRef.current = meta;
         setQuestions(list);
         questionsRef.current = list;
         submissionIdRef.current = createSubmissionId();
         hasAutoSubmittedRef.current = false;
         timeTakenRef.current = 0;
-        setTimeLeft(list.length * 30);
+        setTimeLeft(meta?.durationSeconds || list.length * 30);
         setErrorMessage("");
       })
       .catch((err) => {
@@ -90,7 +111,7 @@ function OIRTest() {
     return () => {
       cancelled = true;
     };
-  }, [difficulty, questionCount, reloadKey]);
+  }, [mockId, difficulty, questionCount, reloadKey]);
 
   useEffect(() => {
     const handleBeforeUnload = (e) => {
@@ -118,7 +139,9 @@ function OIRTest() {
 
       const results = await submitAnswers({
         answers: answersPayload,
-        difficulty,
+        difficulty: mockId ? "all" : difficulty,
+        mockId: mockMetaRef.current?.id || mockId || null,
+        mockTitle: mockMetaRef.current?.title || null,
         totalQuestions: questionsRef.current.length,
         timeTaken: timeTakenRef.current,
         submissionId: submissionIdRef.current,
@@ -135,7 +158,7 @@ function OIRTest() {
       submittingRef.current = false;
       setSubmitting(false);
     }
-  }, [difficulty, navigate, toast]);
+  }, [mockId, difficulty, navigate, toast]);
 
   useEffect(() => {
     if (loading || questions.length === 0 || timeLeft <= 0) {
@@ -246,6 +269,7 @@ function OIRTest() {
           style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
         >
           <span className="tech-text" style={{ fontWeight: "700" }}>
+            {mockMeta?.title ? `${mockMeta.title.toUpperCase()} • ` : ""}
             QUESTION {currentIdx + 1} OF {questions.length}
           </span>
           <span

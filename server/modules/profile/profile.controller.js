@@ -84,6 +84,8 @@ function formatInterviewLatestScore(interviewDoc) {
   return `Score: ${evalObj.overallScore}/100`;
 }
 
+const InterviewPreparation = require("../../models/InterviewPreparation");
+
 const getProfileDetails = async (req, res, next) => {
   try {
     const userId = req.user._id;
@@ -92,30 +94,43 @@ const getProfileDetails = async (req, res, next) => {
       return res.status(404).json({ message: "User not found." });
     }
 
-    const [interviewAttempts, ppdtAttempts, oirAttempts, subscriptionSummary] = await Promise.all([
-      Interview.find({ user: userId }).sort({ createdAt: -1 }).select("-questionBank -piqSnapshot"),
-      PPDTReport.find({ user: userId }).sort({ createdAt: -1 }),
-      OIRAttempt.find({ user: userId }).sort({ createdAt: -1 }).select("-answers"),
-      getDailyUsageSummary(user),
-    ]);
+    const [interviewAttempts, ppdtAttempts, oirAttempts, studioPreps, subscriptionSummary] =
+      await Promise.all([
+        Interview.find({ user: userId }).sort({ createdAt: -1 }).select("-questionBank -piqSnapshot"),
+        PPDTReport.find({ user: userId }).sort({ createdAt: -1 }),
+        OIRAttempt.find({ user: userId }).sort({ createdAt: -1 }).select("-answers"),
+        InterviewPreparation.find({ user: userId })
+          .sort({ updatedAt: -1 })
+          .select("version completedCount totalQuestions progressPercent createdAt updatedAt"),
+        getDailyUsageSummary(user),
+      ]);
 
     const activityDates = [];
     interviewAttempts.forEach((item) => activityDates.push(item.createdAt));
     ppdtAttempts.forEach((item) => activityDates.push(item.createdAt));
     oirAttempts.forEach((item) => activityDates.push(item.createdAt));
+    studioPreps.forEach((item) => activityDates.push(item.updatedAt || item.createdAt));
     if (user.lastLogin) {
       activityDates.push(user.lastLogin);
     }
 
     const streak = calculateStreak(activityDates);
-    const totalTests = interviewAttempts.length + ppdtAttempts.length + oirAttempts.length;
+    const totalTests =
+      interviewAttempts.length + ppdtAttempts.length + oirAttempts.length + studioPreps.length;
+
+    const latestPrep = studioPreps[0] || null;
+    const latestOir = oirAttempts[0] || null;
 
     const testHistory = [
       {
         test: "Officer Intelligence Rating (OIR)",
         attempts: oirAttempts.length,
-        lastAttempt: oirAttempts[0] ? oirAttempts[0].createdAt : null,
-        score: oirAttempts[0] ? `Accuracy: ${oirAttempts[0].accuracy}%` : "No attempts logged",
+        lastAttempt: latestOir ? latestOir.createdAt : null,
+        score: latestOir
+          ? latestOir.oirRating
+            ? `${latestOir.oirRating} (${latestOir.accuracy}%)`
+            : `Accuracy: ${latestOir.accuracy}%`
+          : "No attempts logged",
       },
       {
         test: "PPDT Screening Evaluator",
@@ -128,6 +143,14 @@ const getProfileDetails = async (req, res, next) => {
         attempts: interviewAttempts.length,
         lastAttempt: interviewAttempts[0] ? interviewAttempts[0].createdAt : null,
         score: formatInterviewLatestScore(interviewAttempts[0]),
+      },
+      {
+        test: "SSB Interview Prep (PIQ Studio)",
+        attempts: studioPreps.length,
+        lastAttempt: latestPrep ? latestPrep.updatedAt || latestPrep.createdAt : null,
+        score: latestPrep
+          ? `${latestPrep.completedCount || 0}/${latestPrep.totalQuestions || 20} Finalized`
+          : "No workspaces yet",
       },
     ];
 

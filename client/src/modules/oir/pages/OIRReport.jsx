@@ -104,8 +104,21 @@ function OIRReport() {
       <div className="card card-dossier" style={{ marginBottom: "var(--space-md)" }}>
         <div className="card-dossier-inner">
           <div className="card-header">
-            <h1 className="card-title">Officer Intelligence Rating Report</h1>
-            <span className="badge badge-success">Evaluation Concluded</span>
+            <div>
+              <h1 className="card-title" style={{ marginBottom: "2px" }}>
+                {report.mockTitle
+                  ? `${report.mockTitle} — Performance Report`
+                  : "Officer Intelligence Rating Report"}
+              </h1>
+              {report.oirRatingLabel && (
+                <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>
+                  SSB Rating Band: {report.oirRating} ({report.oirRatingLabel})
+                </span>
+              )}
+            </div>
+            <span className="badge badge-success">
+              {report.oirRating || "Evaluation Concluded"}
+            </span>
           </div>
 
           <div className="card-body">
@@ -142,11 +155,14 @@ function OIRReport() {
                   >
                     <div className="card-body">
                       <span className="tech-text" style={{ color: "var(--color-text-secondary)" }}>
-                        FINAL SCORE
+                        SSB OIR RATING
                       </span>
-                      <h3 style={{ margin: "var(--space-xxs) 0 0 0" }}>
-                        {report.score} / {report.maxScore}
+                      <h3 style={{ margin: "var(--space-xxs) 0 0 0", color: "var(--color-primary)" }}>
+                        {report.oirRating || "—"}
                       </h3>
+                      <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>
+                        Score: {report.score} / {report.maxScore}
+                      </span>
                     </div>
                   </div>
                   <div
@@ -158,6 +174,9 @@ function OIRReport() {
                         ACCURACY
                       </span>
                       <h3 style={{ margin: "var(--space-xxs) 0 0 0" }}>{report.accuracy}%</h3>
+                      <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>
+                        {report.correct}/{report.totalQuestions} Correct
+                      </span>
                     </div>
                   </div>
                   <div
@@ -166,11 +185,14 @@ function OIRReport() {
                   >
                     <div className="card-body">
                       <span className="tech-text" style={{ color: "var(--color-text-secondary)" }}>
-                        TIME ELAPSED
+                        TIME &amp; PACE
                       </span>
                       <h3 style={{ margin: "var(--space-xxs) 0 0 0" }}>
                         {Math.floor(report.timeTaken / 60)}m {report.timeTaken % 60}s
                       </h3>
+                      <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>
+                        {report.avgSecondsPerQuestion ?? Math.round((report.timeTaken / Math.max(1, report.totalQuestions)) * 10) / 10}s / question
+                      </span>
                     </div>
                   </div>
                 </div>

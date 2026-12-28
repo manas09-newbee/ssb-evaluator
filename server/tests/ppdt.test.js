@@ -146,3 +146,114 @@ test("PPDT: evaluates valid handwritten story photo, validates Zod OLQs, saves r
   assert.equal(failRes.body.code, "AI_EVALUATION_FAILED");
   assert.equal(store.ppdtReports.length, 1);
 });
+
+test("PPDT: supports fast 2-stage OCR -> Groq-primary text grading and Gemini 429 circuit-breaker fast failover", async () => {
+  const regRes = await request(app).post("/api/auth/register").send({
+    name: "PPDT FastPath",
+    email: "ppdt.fast@example.com",
+    password: "Password123!",
+  });
+  const token = regRes.body.token;
+
+  let geminiCalls = 0;
+  let groqCalls = 0;
+
+  // Stage 1: Fast Vision OCR
+  setGeminiMock(async () => {
+    geminiCalls += 1;
+    return JSON.stringify({
+      transcription: "Arjun organized villagers to repair the damaged culvert before monsoon rains arrived.",
+      handwritingScore: 8.5,
+    });
+  });
+
+  const ocrRes = await request(app)
+    .post("/api/ppdt/ocr")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      image: VALID_PNG_BASE64,
+      pictureId: "local_2",
+    });
+
+  assert.equal(ocrRes.status, 200);
+  assert.equal(ocrRes.body.handwritingScore, 8.5);
+  assert.ok(ocrRes.body.transcription.includes("Arjun organized"));
+  assert.equal(geminiCalls, 1);
+
+  // Stage 2: Text-only grading runs Groq-primary (~1.5-2.5s) without calling Gemini
+  setGroqMock(async () => {
+    groqCalls += 1;
+    return JSON.stringify({
+      grammarScore: 8,
+      storyScore: 8.5,
+      narration: "Crisp chronological flow.",
+      imagination: "Practical rural infrastructure initiative.",
+      positivity: "Community-driven constructive action.",
+      officerLikeQualities: "High initiative and organizing ability.",
+      positiveIndicators: ["Mobilized local team"],
+      negativeIndicators: ["Could mention safety checks"],
+      strengths: ["Practical hero"],
+      weaknesses: ["Brief ending"],
+      recommendations: ["Add timeline details"],
+      olqScores: {
+        effectiveIntelligence: 8,
+        reasoning: 8,
+        initiative: 9,
+        leadership: 8.5,
+        cooperation: 8.5,
+        communication: 8,
+        responsibility: 8.5,
+        courage: 7.5,
+        selfConfidence: 8,
+      },
+    });
+  });
+
+  const gradeRes = await request(app)
+    .post("/api/ppdt/evaluate")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      transcription: ocrRes.body.transcription,
+      handwritingScore: ocrRes.body.handwritingScore,
+      pictureId: "local_2",
+    });
+
+  assert.equal(gradeRes.status, 201);
+  assert.equal(gradeRes.body.provider, "groq");
+  assert.equal(gradeRes.body.handwritingScore, 8.5);
+  assert.equal(gradeRes.body.storyScore, 8.5);
+  assert.equal(groqCalls, 1);
+  assert.equal(geminiCalls, 1);
+
+  // Circuit breaker check: Gemini 429 opens circuit so subsequent OCR skips Gemini immediately
+  let rateLimitedGeminiCalls = 0;
+  setGeminiMock(async () => {
+    rateLimitedGeminiCalls += 1;
+    const err = new Error("429 RESOURCE_EXHAUSTED: quota exceeded");
+    err.status = 429;
+    throw err;
+  });
+  setGroqMock(async () =>
+    JSON.stringify({
+      transcription: "Fallback Groq Vision OCR story.",
+      handwritingScore: 7.5,
+    })
+  );
+
+  const first429Fallback = await request(app)
+    .post("/api/ppdt/ocr")
+    .set("Authorization", `Bearer ${token}`)
+    .send({ image: VALID_PNG_BASE64, pictureId: "local_3" });
+  assert.equal(first429Fallback.status, 200);
+  assert.equal(first429Fallback.body.provider, "groq");
+  assert.equal(rateLimitedGeminiCalls, 1);
+
+  // Next call should bypass Gemini immediately while circuit is open!
+  const secondCircuitBypass = await request(app)
+    .post("/api/ppdt/ocr")
+    .set("Authorization", `Bearer ${token}`)
+    .send({ image: VALID_PNG_BASE64, pictureId: "local_4" });
+  assert.equal(secondCircuitBypass.status, 200);
+  assert.equal(secondCircuitBypass.body.provider, "groq");
+  assert.equal(rateLimitedGeminiCalls, 1, "Expected Gemini to be bypassed while circuit is open");
+});

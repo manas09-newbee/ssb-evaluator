@@ -1,29 +1,35 @@
-import axios from "axios";
+import apiClient from "../../../utils/apiClient";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "";
-const API = `${BASE_URL}/api/oir`;
+const API = "/api/oir";
 
-const getHeaders = () => {
-  const token = localStorage.getItem("olqinsight_token");
-  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+export const getOirMocks = async () => {
+  const res = await apiClient.get(`${API}/mocks`);
+  return res.data;
+};
+
+export const getOirMockTest = async (mockId) => {
+  const res = await apiClient.get(`${API}/mocks/${encodeURIComponent(mockId)}`);
+  return res.data;
 };
 
 export const getQuestions = async (difficulty, limit) => {
-  const res = await axios.get(`${API}/questions?difficulty=${difficulty}&limit=${limit}`, getHeaders());
+  const res = await apiClient.get(
+    `${API}/questions?difficulty=${encodeURIComponent(difficulty)}&limit=${encodeURIComponent(limit)}`
+  );
   return res.data;
 };
 
 export const submitAnswers = async (payload) => {
-  const res = await axios.post(`${API}/submit`, payload, getHeaders());
+  const res = await apiClient.post(`${API}/submit`, payload, { retryable: true });
   return res.data;
 };
 
 export const getDashboardStats = async () => {
-  const res = await axios.get(`${API}/stats`, getHeaders());
+  const res = await apiClient.get(`${API}/stats`);
   return res.data;
 };
 
 export const getReportDetails = async (id) => {
-  const res = await axios.get(`${API}/report/${id}`, getHeaders());
+  const res = await apiClient.get(`${API}/report/${encodeURIComponent(id)}`);
   return res.data;
 };
