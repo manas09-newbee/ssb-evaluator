@@ -120,6 +120,13 @@ function matchesFilter(doc, filter = {}) {
         const pair = compareFilterValues(val, cond.$lt);
         if (!pair || !(pair[0] < pair[1])) return false;
       }
+      if ("$ne" in cond) {
+        if (cond.$ne === null) {
+          if (val === null || val === undefined) return false;
+        } else if (val === cond.$ne || String(val) === String(cond.$ne)) {
+          return false;
+        }
+      }
       continue;
     }
 
@@ -428,6 +435,12 @@ function resetState() {
   };
   if (typeof groqServiceMod.resetProviderCircuits === "function") {
     groqServiceMod.resetProviderCircuits();
+  }
+  try {
+    const { clearLeaderboardCache } = require("../../modules/leaderboard/leaderboard.service");
+    clearLeaderboardCache();
+  } catch {
+    // Optional reset
   }
 }
 

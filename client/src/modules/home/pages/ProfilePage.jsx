@@ -28,6 +28,7 @@ function ProfilePage() {
   const [editName, setEditName] = useState("");
   const [saving, setSaving] = useState(false);
   const [nameError, setNameError] = useState("");
+  const [privacySaving, setPrivacySaving] = useState(false);
 
   // Change password state
   const [pwForm, setPwForm] = useState({
@@ -107,6 +108,52 @@ function ProfilePage() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleToggleLeaderboardVisibility = async () => {
+    if (privacySaving || !profile?.user) return;
+    const currentVisible = profile.user.showOnLeaderboard !== false;
+    const nextVisible = !currentVisible;
+
+    try {
+      setPrivacySaving(true);
+      const res = await apiClient.put("/api/profile/details", {
+        showOnLeaderboard: nextVisible,
+      });
+      const updatedFlag = res.data?.user?.showOnLeaderboard !== false;
+      setProfile((prev) =>
+        prev
+          ? {
+              ...prev,
+              user: {
+                ...prev.user,
+                showOnLeaderboard: updatedFlag,
+              },
+            }
+          : prev
+      );
+      toast.success(
+        updatedFlag
+          ? "You are now visible on the Candidate Leaderboard."
+          : "You have been hidden from the public Candidate Leaderboard."
+      );
+    } catch (err) {
+      toast.error(
+        getApiErrorMessage(err, "Failed to update leaderboard visibility.")
+      );
+    } finally {
+      setPrivacySaving(false);
+    }
+  };
+
+  const formatLeaderboardAlias = (fullName = "") => {
+    const parts = String(fullName || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (parts.length === 0) return "Cadet";
+    if (parts.length === 1) return parts[0].slice(0, 24);
+    return `${parts[0].slice(0, 20)} ${parts[parts.length - 1].charAt(0).toUpperCase()}.`;
   };
 
   const strength = useMemo(
@@ -438,6 +485,50 @@ function ProfilePage() {
               </table>
             </div>
           )}
+        </section>
+
+        {/* Leaderboard Privacy Preference */}
+        <section className="card profile-privacy-card" style={{ marginTop: "var(--space-lg)" }}>
+          <div className="card-header profile-privacy-header">
+            <h2 className="card-title" style={{ margin: 0, fontSize: "var(--font-size-lg)" }}>
+              Leaderboard Visibility
+            </h2>
+            <Link to="/leaderboard" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>
+              Open Leaderboard →
+            </Link>
+          </div>
+          <div className="card-body profile-privacy-body">
+            <div className="profile-privacy-copy">
+              <div className="profile-privacy-status">
+                <strong>
+                  {user.showOnLeaderboard !== false
+                    ? `Visible on Leaderboard as "${formatLeaderboardAlias(user.name)}"`
+                    : "Hidden from public Leaderboard"}
+                </strong>
+                <span
+                  className={`badge ${
+                    user.showOnLeaderboard !== false ? "badge-success" : "badge-outline"
+                  }`}
+                >
+                  {user.showOnLeaderboard !== false ? "Public" : "Private"}
+                </span>
+              </div>
+              <p className="form-feedback" style={{ margin: "6px 0 0" }}>
+                Only your first name and last initial are shown on the merit board — never your email or PIQ answers. Turn this off anytime to opt out of public rankings while still viewing your own stats.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={user.showOnLeaderboard !== false}
+              aria-label="Show my progress on the Candidate Leaderboard"
+              className={`profile-switch${user.showOnLeaderboard !== false ? " is-on" : ""}`}
+              onClick={handleToggleLeaderboardVisibility}
+              disabled={privacySaving}
+            >
+              <span className="profile-switch-thumb" />
+            </button>
+          </div>
         </section>
 
         {/* Account Security / Change Password */}

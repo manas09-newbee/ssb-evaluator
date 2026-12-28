@@ -78,6 +78,10 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true
     },
+    showOnLeaderboard: {
+      type: Boolean,
+      default: true
+    },
     ppdtAttemptSeq: {
       type: Number,
       default: 0

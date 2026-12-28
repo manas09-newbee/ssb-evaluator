@@ -17,6 +17,7 @@ import ProfilePage from "./modules/home/pages/ProfilePage";
 import OIRHome from "./modules/oir/pages/OIRHome";
 import OIRTest from "./modules/oir/pages/OIRTest";
 import OIRReport from "./modules/oir/pages/OIRReport";
+import LeaderboardPage from "./modules/leaderboard/pages/LeaderboardPage";
 
 function getPageTitle(pathname) {
   if (pathname === "/") return "OLQInsight — SSB Preparation Platform";
@@ -29,6 +30,7 @@ function getPageTitle(pathname) {
   if (pathname === "/oir") return "OIR Reasoning System — OLQInsight";
   if (pathname === "/oir/test") return "OIR Test — OLQInsight";
   if (pathname.startsWith("/oir/report")) return "OIR Report — OLQInsight";
+  if (pathname === "/leaderboard") return "Candidate Leaderboard — OLQInsight";
   if (pathname === "/profile") return "Candidate Profile — OLQInsight";
   return "OLQInsight";
 }
@@ -70,7 +72,8 @@ function App() {
           <Route path="/oir/test" element={<ProtectedRoute><OIRTest /></ProtectedRoute>} />
           <Route path="/oir/report/:id" element={<ProtectedRoute><OIRReport /></ProtectedRoute>} />
 
-          {/* Secured Profile Endpoint */}
+          {/* Candidate Leaderboard & Profile Endpoints */}
+          <Route path="/leaderboard" element={<ProtectedRoute><LeaderboardPage /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
         </Routes>
         </AuthProvider>

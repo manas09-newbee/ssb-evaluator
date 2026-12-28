@@ -175,6 +175,46 @@
   text-decoration: none;
 }
 
+/* Candidate Leaderboard Banner */
+.home-leaderboard-banner {
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-bg-surface) 70%);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.home-leaderboard-copy {
+  flex: 1 1 320px;
+}
+
+.home-leaderboard-copy h2 {
+  margin: var(--space-xxs) 0 var(--space-xs);
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+}
+
+.home-leaderboard-copy p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.home-leaderboard-btn {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
 /* Footer Section */
 .home-footer {
   width: 100%;

@@ -6,13 +6,19 @@ const OIRAttempt = require("../../models/OIRAttempt");
 const { isDatabaseError } = require("../../middleware/authentication");
 const { getDailyUsageSummary } = require("../../middleware/usageLimiter");
 
-const updateProfileSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "Name must be at least 2 characters.")
-    .max(80, "Name cannot exceed 80 characters."),
-});
+const updateProfileSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(2, "Name must be at least 2 characters.")
+      .max(80, "Name cannot exceed 80 characters.")
+      .optional(),
+    showOnLeaderboard: z.boolean().optional(),
+  })
+  .refine((data) => data.name !== undefined || data.showOnLeaderboard !== undefined, {
+    message: "Provide at least one profile field to update.",
+  });
 
 function getUtcDateString(date) {
   const d = new Date(date);
@@ -162,6 +168,7 @@ const getProfileDetails = async (req, res, next) => {
         avatarUrl: user.avatarUrl || "",
         authProvider: user.authProvider || "local",
         role: user.role,
+        showOnLeaderboard: user.showOnLeaderboard !== false,
         subscription: subscriptionSummary.tier,
         subscriptionExpiresAt: subscriptionSummary.subscriptionExpiresAt,
         lastLogin: user.lastLogin,
@@ -188,14 +195,29 @@ const updateProfileDetails = async (req, res, next) => {
       });
     }
 
+    const updateFields = {};
+    if (parsed.data.name !== undefined) {
+      updateFields.name = parsed.data.name;
+    }
+    if (parsed.data.showOnLeaderboard !== undefined) {
+      updateFields.showOnLeaderboard = parsed.data.showOnLeaderboard;
+    }
+
     const updated = await User.findByIdAndUpdate(
       req.user._id,
-      { $set: { name: parsed.data.name } },
+      { $set: updateFields },
       { new: true }
     ).select("-password");
 
     if (!updated) {
       return res.status(404).json({ message: "User not found." });
+    }
+
+    try {
+      const { clearLeaderboardCache } = require("../leaderboard/leaderboard.service");
+      clearLeaderboardCache();
+    } catch {
+      // Optional cache invalidation
     }
 
     return res.json({
@@ -207,6 +229,7 @@ const updateProfileDetails = async (req, res, next) => {
         avatarUrl: updated.avatarUrl || "",
         authProvider: updated.authProvider || "local",
         role: updated.role,
+        showOnLeaderboard: updated.showOnLeaderboard !== false,
         subscription: updated.subscription,
         subscriptionExpiresAt: updated.subscriptionExpiresAt,
       },
@@ -221,4 +244,5 @@ const updateProfileDetails = async (req, res, next) => {
 module.exports = {
   getProfileDetails,
   updateProfileDetails,
+  calculateStreak,
 };

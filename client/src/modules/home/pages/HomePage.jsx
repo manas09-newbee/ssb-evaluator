@@ -74,6 +74,19 @@ function HomePage() {
         </div>
       </main>
 
+      <section className="home-leaderboard-banner" aria-label="Candidate Leaderboard">
+        <div className="home-leaderboard-copy">
+          <span className="tech-text card-num">MERIT BOARD • LIVE STANDINGS</span>
+          <h2>Candidate Leaderboard</h2>
+          <p>
+            Compare your Overall SSB Readiness, OIR mock accuracy, PPDT composite ratings, and daily consistency streak against fellow candidates.
+          </p>
+        </div>
+        <Link to="/leaderboard" className="btn btn-outline home-leaderboard-btn">
+          View Leaderboard →
+        </Link>
+      </section>
+
       <footer className="home-footer">
         <div className="footer-line"></div>
         <p className="tech-text footer-text">
