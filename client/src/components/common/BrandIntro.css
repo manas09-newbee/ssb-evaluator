@@ -1,0 +1,301 @@
+/* =========================================================
+   OLQInsight - Cinematic Title Card -> Header Dock Intro
+   ========================================================= */
+
+/* Lock scrolling briefly while title card holds center stage */
+html[data-intro-phase="title"],
+html[data-intro-phase="title"] body {
+  overflow: hidden;
+}
+
+/* Hide permanent header logo while flying title wordmark is in transit */
+html[data-intro-phase="title"] [data-brand-logo="true"],
+html[data-intro-phase="docking"] [data-brand-logo="true"] {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+html[data-intro-phase="done"] [data-brand-logo="true"] {
+  opacity: 1;
+}
+
+/* Stage dashboard elements underneath for a cohesive fade-and-rise reveal */
+html[data-intro-phase="title"] .olq-header-divider,
+html[data-intro-phase="title"] .home-header,
+html[data-intro-phase="title"] .home-card,
+html[data-intro-phase="title"] .home-leaderboard-banner,
+html[data-intro-phase="title"] .home-footer {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html[data-intro-phase="title"] .olq-header-divider {
+  transform: translateY(0);
+}
+
+html[data-intro-phase="docking"] .olq-header-divider {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 460ms ease 180ms;
+}
+
+html[data-intro-phase="docking"] .home-header {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+html[data-intro-phase="docking"] .home-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-intro-phase="docking"] .home-card:nth-child(1) {
+  transition-delay: 180ms;
+}
+
+html[data-intro-phase="docking"] .home-card:nth-child(2) {
+  transition-delay: 240ms;
+}
+
+html[data-intro-phase="docking"] .home-card:nth-child(3) {
+  transition-delay: 300ms;
+}
+
+html[data-intro-phase="docking"] .home-leaderboard-banner {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 330ms,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 330ms;
+}
+
+html[data-intro-phase="docking"] .home-footer {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 460ms ease 360ms,
+    transform 460ms ease 360ms;
+}
+
+/* =========================================================
+   Full-Viewport Cinematic Overlay
+   ========================================================= */
+
+.olq-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.olq-intro-overlay.is-docking {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Warm parchment-olive dossier backdrop */
+.olq-intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      #fbfcf9 0%,
+      #f2f5f1 54%,
+      #e4ebe5 100%
+    );
+  opacity: 1;
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.olq-intro-overlay.is-docking .olq-intro-backdrop {
+  opacity: 0;
+}
+
+/* Subtle cinema title-card framing brackets */
+.olq-intro-frame {
+  position: absolute;
+  inset: clamp(18px, 4vw, 44px);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 460ms ease,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.olq-intro-overlay.is-hold .olq-intro-frame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.olq-intro-overlay.is-docking .olq-intro-frame {
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity 280ms ease,
+    transform 360ms ease;
+}
+
+.olq-intro-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(173, 135, 69, 0.45);
+  border-style: solid;
+  border-width: 0;
+}
+
+.olq-intro-corner.tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.olq-intro-corner.tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.olq-intro-corner.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.olq-intro-corner.br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Flying OLQInsight wordmark — positioned via exact FLIP coordinates */
+.olq-intro-logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+  font-family: var(--font-family-technical);
+  font-size: clamp(2.35rem, 6.2vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.0714em;
+  color: var(--color-primary);
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Companion title-card eyebrow, brass rule, and caption (fade before flight) */
+.olq-intro-caption-top,
+.olq-intro-caption-bottom {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  width: min(90vw, 520px);
+}
+
+.olq-intro-eyebrow {
+  display: inline-block;
+  font-family: var(--font-family-technical);
+  font-size: clamp(0.68rem, 1.4vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 420ms ease 80ms,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.olq-intro-overlay.is-hold .olq-intro-eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.olq-intro-overlay.is-docking .olq-intro-eyebrow {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 220ms ease, transform 240ms ease;
+}
+
+.olq-intro-rule {
+  height: 2px;
+  width: min(148px, 38vw);
+  margin: 0 auto 12px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent) 20%,
+    var(--color-accent) 80%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    opacity 360ms ease 120ms;
+}
+
+.olq-intro-overlay.is-hold .olq-intro-rule {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.olq-intro-overlay.is-docking .olq-intro-rule {
+  transform: scaleX(0.4);
+  opacity: 0;
+  transition: opacity 200ms ease, transform 240ms ease;
+}
+
+.olq-intro-tagline {
+  margin: 0;
+  font-family: var(--font-family-technical);
+  font-size: clamp(0.68rem, 1.35vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 420ms ease 180ms,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.olq-intro-overlay.is-hold .olq-intro-tagline {
+  opacity: 0.9;
+  transform: translateY(0);
+}
+
+.olq-intro-overlay.is-docking .olq-intro-tagline {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 240ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .olq-intro-overlay {
+    display: none !important;
+  }
+}

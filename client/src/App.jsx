@@ -11,6 +11,7 @@ import AnswerStudioPage from "./modules/answerStudio/pages/AnswerStudioPage";
 import LoginPage from "./modules/home/pages/LoginPage";
 import RegisterPage from "./modules/home/pages/RegisterPage";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import BrandIntro from "./components/common/BrandIntro";
 import ProfilePage from "./modules/home/pages/ProfilePage";
 
 // OIR Module pages
@@ -50,6 +51,7 @@ function App() {
   return (
     <BrowserRouter>
       <RouteTitleSync />
+      <BrandIntro />
       <ToastProvider>
         <AuthProvider>
           <Routes>

@@ -46,15 +46,21 @@ function Header() {
         marginLeft: "auto"
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", gap: "12px", paddingBottom: "var(--space-md)", borderBottom: "1px solid var(--color-border)" }}>
+      <div className="olq-header-divider" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", gap: "12px", paddingBottom: "var(--space-md)", borderBottom: "1px solid var(--color-border)" }}>
         <div className="olq-header-left">
           <Link to="/" style={{ textDecoration: "none", flexShrink: 0 }}>
-            <h2 className="tech-text" style={{ margin: 0, fontWeight: "800", color: "var(--color-primary)", letterSpacing: "1px" }}>OLQInsight</h2>
+            <h2
+              data-brand-logo="true"
+              className="tech-text"
+              style={{ margin: 0, fontWeight: "800", color: "var(--color-primary)", letterSpacing: "1px", lineHeight: 1.2 }}
+            >
+              OLQInsight
+            </h2>
           </Link>
           {showDashboardLink && <DashboardLink />}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}>
+        <div className="olq-header-right" style={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}>
           {authStatus === "loading" ? (
             <span className="tech-text" style={{ fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)" }}>
               Syncing...
