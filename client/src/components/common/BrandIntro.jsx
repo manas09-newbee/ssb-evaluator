@@ -104,19 +104,19 @@ function BrandIntro() {
         setPhase("hold");
       });
 
-      // After title card beat, re-measure exact header logo rect and launch smooth dock glide
+      // After a cinematic title-card beat, re-measure exact header logo rect and launch smooth dock glide
       const dockTimer = window.setTimeout(() => {
         const el = logoRef.current;
         if (el) {
           setCoords(measurePositions(el));
         }
         setPhase("dock");
-      }, 940);
+      }, 1750);
 
       // Hand off cleanly to permanent header logo right as glide settles
       const doneTimer = window.setTimeout(() => {
         finishIntro();
-      }, 1820);
+      }, 3150);
 
       timersRef.current.push(dockTimer, doneTimer);
     });
@@ -161,15 +161,15 @@ function BrandIntro() {
         opacity: 1,
         transform: `translate3d(${coords.centerX}px, ${coords.centerY}px, 0) scale(1)`,
         transition:
-          "transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease-out",
+          "transform 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 680ms ease-out",
       };
     } else if (isDock) {
       logoStyle = {
         opacity: coords.hasTarget ? 1 : 0,
         transform: `translate3d(${coords.dockX}px, ${coords.dockY}px, 0) scale(${coords.dockScale})`,
         transition: coords.hasTarget
-          ? "transform 840ms cubic-bezier(0.22, 1, 0.36, 1)"
-          : "transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease",
+          ? "transform 1350ms cubic-bezier(0.22, 1, 0.36, 1)"
+          : "transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 640ms ease",
       };
     }
   }
