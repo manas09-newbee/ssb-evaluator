@@ -23,6 +23,7 @@ html[data-intro-phase="done"] [data-brand-logo="true"] {
 html[data-intro-phase="title"] .olq-header-divider,
 html[data-intro-phase="title"] .home-header,
 html[data-intro-phase="title"] .home-card,
+html[data-intro-phase="title"] .home-banners-grid,
 html[data-intro-phase="title"] .home-leaderboard-banner,
 html[data-intro-phase="title"] .home-footer {
   opacity: 0;
@@ -56,17 +57,22 @@ html[data-intro-phase="docking"] .home-card {
 }
 
 html[data-intro-phase="docking"] .home-card:nth-child(1) {
-  transition-delay: 340ms;
+  transition-delay: 300ms;
 }
 
 html[data-intro-phase="docking"] .home-card:nth-child(2) {
-  transition-delay: 440ms;
+  transition-delay: 380ms;
 }
 
 html[data-intro-phase="docking"] .home-card:nth-child(3) {
+  transition-delay: 460ms;
+}
+
+html[data-intro-phase="docking"] .home-card:nth-child(4) {
   transition-delay: 540ms;
 }
 
+html[data-intro-phase="docking"] .home-banners-grid,
 html[data-intro-phase="docking"] .home-leaderboard-banner {
   opacity: 1;
   transform: translateY(0);

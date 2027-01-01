@@ -12,6 +12,7 @@ import "../styles/leaderboard.css";
 
 const TABS = [
   { id: "overall", label: "Overall SSB" },
+  { id: "written", label: "Written Mocks" },
   { id: "oir", label: "OIR Mocks" },
   { id: "ppdt", label: "PPDT" },
   { id: "streak", label: "Daily Streak" },
@@ -24,6 +25,13 @@ const PERIODS = [
 
 function getPrimaryMetric(entry, tab) {
   if (!entry) return { value: "—", label: "" };
+  if (tab === "written") {
+    const exams = entry.writtenExams?.length ? entry.writtenExams.join(" / ") : "Written";
+    return {
+      value: `${entry.writtenBestAccuracy}%`,
+      label: `Avg ${entry.writtenAvgAccuracy}% • ${exams}`,
+    };
+  }
   if (tab === "oir") {
     return {
       value: `${entry.oirBestAccuracy}%`,
@@ -50,6 +58,9 @@ function getPrimaryMetric(entry, tab) {
 
 function getStandingStat(entry, tab) {
   if (!entry) return { value: "—", label: "Score" };
+  if (tab === "written") {
+    return { value: `${entry.writtenBestAccuracy}%`, label: "Best Written Mock" };
+  }
   if (tab === "oir") {
     return { value: `${entry.oirBestAccuracy}%`, label: entry.oirRating || "Best OIR" };
   }
@@ -378,7 +389,16 @@ function LeaderboardPage() {
                   <div className="lb-table-scroll">
                     <table className="lb-table">
                       <thead>
-                        {tab === "oir" ? (
+                        {tab === "written" ? (
+                          <tr>
+                            <th>Rank</th>
+                            <th>Candidate</th>
+                            <th className="num">Best Accuracy</th>
+                            <th className="num">Avg Accuracy</th>
+                            <th className="num">Mocks Done</th>
+                            <th className="num">Exams Taken</th>
+                          </tr>
+                        ) : tab === "oir" ? (
                           <tr>
                             <th>Rank</th>
                             <th>Candidate</th>
@@ -443,7 +463,16 @@ function LeaderboardPage() {
                               </div>
                             </td>
 
-                            {tab === "oir" ? (
+                            {tab === "written" ? (
+                              <>
+                                <td className="num lb-primary-val">{entry.writtenBestAccuracy}%</td>
+                                <td className="num">{entry.writtenAvgAccuracy}%</td>
+                                <td className="num">{entry.writtenUniqueMocks || entry.writtenCount}</td>
+                                <td className="num">
+                                  {entry.writtenExams?.length ? entry.writtenExams.join(", ") : "—"}
+                                </td>
+                              </>
+                            ) : tab === "oir" ? (
                               <>
                                 <td className="num lb-primary-val">{entry.oirBestAccuracy}%</td>
                                 <td className="num">

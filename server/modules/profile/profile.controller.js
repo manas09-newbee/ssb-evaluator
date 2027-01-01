@@ -91,6 +91,10 @@ function formatInterviewLatestScore(interviewDoc) {
 }
 
 const InterviewPreparation = require("../../models/InterviewPreparation");
+const WrittenAttempt = require("../../models/WrittenAttempt");
+const Academy = require("../../models/Academy");
+const Batch = require("../../models/Batch");
+const MentorRemark = require("../../models/MentorRemark");
 
 const getProfileDetails = async (req, res, next) => {
   try {
@@ -100,32 +104,53 @@ const getProfileDetails = async (req, res, next) => {
       return res.status(404).json({ message: "User not found." });
     }
 
-    const [interviewAttempts, ppdtAttempts, oirAttempts, studioPreps, subscriptionSummary] =
-      await Promise.all([
-        Interview.find({ user: userId }).sort({ createdAt: -1 }).select("-questionBank -piqSnapshot"),
-        PPDTReport.find({ user: userId }).sort({ createdAt: -1 }),
-        OIRAttempt.find({ user: userId }).sort({ createdAt: -1 }).select("-answers"),
-        InterviewPreparation.find({ user: userId })
-          .sort({ updatedAt: -1 })
-          .select("version completedCount totalQuestions progressPercent createdAt updatedAt"),
-        getDailyUsageSummary(user),
-      ]);
+    const [
+      interviewAttempts,
+      ppdtAttempts,
+      oirAttempts,
+      studioPreps,
+      writtenAttempts,
+      subscriptionSummary,
+      academyDoc,
+      batchDoc,
+      mentorRemarks,
+    ] = await Promise.all([
+      Interview.find({ user: userId }).sort({ createdAt: -1 }).select("-questionBank -piqSnapshot"),
+      PPDTReport.find({ user: userId }).sort({ createdAt: -1 }),
+      OIRAttempt.find({ user: userId }).sort({ createdAt: -1 }).select("-answers"),
+      InterviewPreparation.find({ user: userId })
+        .sort({ updatedAt: -1 })
+        .select("version completedCount totalQuestions progressPercent createdAt updatedAt"),
+      WrittenAttempt.find({ user: userId }).sort({ createdAt: -1 }).select("-responses"),
+      getDailyUsageSummary(user),
+      user.academyId ? Academy.findById(user.academyId) : null,
+      user.batchId ? Batch.findById(user.batchId) : null,
+      user.academyId
+        ? MentorRemark.find({ student: userId, academy: user.academyId }).sort({ createdAt: -1 })
+        : [],
+    ]);
 
     const activityDates = [];
     interviewAttempts.forEach((item) => activityDates.push(item.createdAt));
     ppdtAttempts.forEach((item) => activityDates.push(item.createdAt));
     oirAttempts.forEach((item) => activityDates.push(item.createdAt));
     studioPreps.forEach((item) => activityDates.push(item.updatedAt || item.createdAt));
+    writtenAttempts.forEach((item) => activityDates.push(item.createdAt));
     if (user.lastLogin) {
       activityDates.push(user.lastLogin);
     }
 
     const streak = calculateStreak(activityDates);
     const totalTests =
-      interviewAttempts.length + ppdtAttempts.length + oirAttempts.length + studioPreps.length;
+      interviewAttempts.length +
+      ppdtAttempts.length +
+      oirAttempts.length +
+      studioPreps.length +
+      writtenAttempts.length;
 
     const latestPrep = studioPreps[0] || null;
     const latestOir = oirAttempts[0] || null;
+    const latestWritten = writtenAttempts[0] || null;
 
     const testHistory = [
       {
@@ -158,6 +183,14 @@ const getProfileDetails = async (req, res, next) => {
           ? `${latestPrep.completedCount || 0}/${latestPrep.totalQuestions || 20} Finalized`
           : "No workspaces yet",
       },
+      {
+        test: "Written Defence Mocks (CDS / AFCAT / ICG)",
+        attempts: writtenAttempts.length,
+        lastAttempt: latestWritten ? latestWritten.createdAt : null,
+        score: latestWritten
+          ? `${latestWritten.examType}: ${latestWritten.score}/${latestWritten.maxScore} (${latestWritten.accuracy}%)`
+          : "No attempts logged",
+      },
     ];
 
     return res.json({
@@ -169,11 +202,42 @@ const getProfileDetails = async (req, res, next) => {
         authProvider: user.authProvider || "local",
         role: user.role,
         showOnLeaderboard: user.showOnLeaderboard !== false,
+        academyId: user.academyId || null,
+        batchId: user.batchId || null,
         subscription: subscriptionSummary.tier,
         subscriptionExpiresAt: subscriptionSummary.subscriptionExpiresAt,
         lastLogin: user.lastLogin,
         createdAt: user.createdAt,
       },
+      academyMembership: academyDoc
+        ? {
+            academy: {
+              id: String(academyDoc._id),
+              name: academyDoc.name,
+              city: academyDoc.city || "",
+            },
+            batch: batchDoc
+              ? {
+                  id: String(batchDoc._id),
+                  name: batchDoc.name,
+                  targetExam: batchDoc.targetExam,
+                  joinCode: batchDoc.joinCode,
+                }
+              : null,
+            isMentor:
+              String(academyDoc.owner) === String(user._id) ||
+              (academyDoc.mentors || []).some((m) => String(m) === String(user._id)),
+          }
+        : null,
+      mentorRemarks: (mentorRemarks || []).slice(0, 10).map((r) => ({
+        id: String(r._id),
+        module: r.module,
+        readinessTag: r.readinessTag,
+        remark: r.remark,
+        actionItem: r.actionItem,
+        mentorName: r.mentorName,
+        createdAt: r.createdAt,
+      })),
       subscriptionSummary,
       totalTests,
       streak,

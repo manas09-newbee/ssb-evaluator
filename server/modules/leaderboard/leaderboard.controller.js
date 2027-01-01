@@ -9,7 +9,7 @@ const fetchLeaderboard = async (req, res, next) => {
     if (!VALID_TABS.has(rawTab)) {
       return res.status(400).json({
         code: "INVALID_TAB",
-        message: "Invalid leaderboard tab. Expected one of: overall, oir, ppdt, streak.",
+        message: "Invalid leaderboard tab. Expected one of: overall, oir, ppdt, written, streak.",
       });
     }
 

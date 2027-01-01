@@ -20,6 +20,8 @@ const authRoutes = require("./modules/auth/auth.routes");
 const oirRoutes = require("./modules/oir/oir.routes");
 const profileRoutes = require("./modules/profile/profile.routes");
 const leaderboardRoutes = require("./modules/leaderboard/leaderboard.routes");
+const writtenRoutes = require("./modules/written/written.routes");
+const academyRoutes = require("./modules/academy/academy.routes");
 
 // Strict CORS allowlist
 const getAllowedOrigins = () =>
@@ -141,6 +143,8 @@ app.use("/api/answer-studio", answerStudioRoutes);
 app.use("/api/oir", oirRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
+app.use("/api/written", writtenRoutes);
+app.use("/api/academy", academyRoutes);
 
 // Non-destructive legacy logout endpoint alias (preserves all candidate records)
 app.post("/api/logout", protect, authRouteLimiter, logoutUser);

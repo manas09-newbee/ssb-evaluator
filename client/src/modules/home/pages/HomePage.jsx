@@ -72,19 +72,52 @@ function HomePage() {
             </div>
           </div>
         </div>
+
+        {/* Card 4: Written Defence Mocks (CDS / AFCAT / Coast Guard) */}
+        <div className="card home-card">
+          <div className="home-card-header card-header-written">
+            <span className="tech-text card-num">WRITTEN ENTRY • CBT MOCKS</span>
+            <h2>CDS, AFCAT &amp; Coast Guard</h2>
+          </div>
+          <div className="home-card-body">
+            <p>
+              Attempt timed online mock tests for UPSC CDS (+1/-0.33), IAF AFCAT (+3/-1), and Indian Coast Guard (+1/0), plus live batch tests assigned by your academy mentor with instant section analytics.
+            </p>
+            <div className="home-card-actions">
+              <Link to="/written" className="btn btn-primary btn-lg home-btn">
+                Launch Written Mocks
+              </Link>
+            </div>
+          </div>
+        </div>
       </main>
 
-      <section className="home-leaderboard-banner" aria-label="Candidate Leaderboard">
-        <div className="home-leaderboard-copy">
-          <span className="tech-text card-num">MERIT BOARD • LIVE STANDINGS</span>
-          <h2>Candidate Leaderboard</h2>
-          <p>
-            Compare your Overall SSB Readiness, OIR mock accuracy, PPDT composite ratings, and daily consistency streak against fellow candidates.
-          </p>
+      <section className="home-banners-grid" aria-label="Leaderboard and Academy Portal">
+        <div className="home-leaderboard-banner">
+          <div className="home-leaderboard-copy">
+            <span className="tech-text card-num">ALL-INDIA MERIT BOARD</span>
+            <h2>Candidate Leaderboard</h2>
+            <p>
+              Compare Overall SSB Readiness, Written Mock accuracy, OIR ratings, PPDT scores, and streaks nationwide.
+            </p>
+          </div>
+          <Link to="/leaderboard" className="btn btn-outline home-leaderboard-btn">
+            View Leaderboard →
+          </Link>
         </div>
-        <Link to="/leaderboard" className="btn btn-outline home-leaderboard-btn">
-          View Leaderboard →
-        </Link>
+
+        <div className="home-leaderboard-banner home-academy-banner">
+          <div className="home-leaderboard-copy">
+            <span className="tech-text card-num">FOR COACHING ACADEMIES • B2B</span>
+            <h2>Academy Command Center</h2>
+            <p>
+              Manage batches with join codes, push CDS/AFCAT/ICG mocks live, create custom exams, track batch rankings, and post mentor remarks.
+            </p>
+          </div>
+          <Link to="/academy" className="btn btn-primary home-leaderboard-btn">
+            Open Academy Portal →
+          </Link>
+        </div>
       </section>
 
       <footer className="home-footer">

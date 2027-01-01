@@ -57,8 +57,20 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["candidate", "admin"],
+      enum: ["candidate", "mentor", "admin"],
       default: "candidate"
+    },
+    academyId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Academy",
+      default: null,
+      index: true
+    },
+    batchId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Batch",
+      default: null,
+      index: true
     },
     activePiq: {
       type: mongoose.Schema.Types.ObjectId,

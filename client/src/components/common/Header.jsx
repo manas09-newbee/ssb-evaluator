@@ -68,6 +68,30 @@ function Header() {
           ) : authStatus === "authenticated" && currentUser ? (
             <>
               <Link
+                to="/written"
+                className="btn btn-outline btn-sm"
+                style={{
+                  textDecoration: "none",
+                  borderColor: location.pathname.startsWith("/written") ? "var(--color-primary)" : undefined,
+                  backgroundColor: location.pathname.startsWith("/written") ? "var(--color-primary-light)" : undefined,
+                  color: location.pathname.startsWith("/written") ? "var(--color-primary)" : undefined,
+                }}
+              >
+                Written Mocks
+              </Link>
+              <Link
+                to="/academy"
+                className="btn btn-outline btn-sm"
+                style={{
+                  textDecoration: "none",
+                  borderColor: location.pathname === "/academy" ? "var(--color-primary)" : undefined,
+                  backgroundColor: location.pathname === "/academy" ? "var(--color-primary-light)" : undefined,
+                  color: location.pathname === "/academy" ? "var(--color-primary)" : undefined,
+                }}
+              >
+                Academy
+              </Link>
+              <Link
                 to="/leaderboard"
                 className="btn btn-outline btn-sm"
                 style={{
@@ -179,6 +203,46 @@ function Header() {
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--color-text-muted)" }}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                       <span style={{ fontWeight: "500" }}>View Profile</span>
+                    </Link>
+
+                    <Link
+                      to="/written"
+                      onClick={() => setDropdownOpen(false)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        padding: "10px 16px",
+                        color: "var(--color-text-secondary)",
+                        textDecoration: "none",
+                        transition: "background-color var(--transition-fast)",
+                        fontSize: "13px"
+                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "var(--color-bg-muted)"; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; }}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--color-text-muted)" }}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                      <span style={{ fontWeight: "500" }}>Written Mocks (CDS/AFCAT/ICG)</span>
+                    </Link>
+
+                    <Link
+                      to="/academy"
+                      onClick={() => setDropdownOpen(false)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        padding: "10px 16px",
+                        color: "var(--color-text-secondary)",
+                        textDecoration: "none",
+                        transition: "background-color var(--transition-fast)",
+                        fontSize: "13px"
+                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "var(--color-bg-muted)"; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; }}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--color-text-muted)" }}><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                      <span style={{ fontWeight: "500" }}>Academy Portal (B2B)</span>
                     </Link>
 
                     <Link

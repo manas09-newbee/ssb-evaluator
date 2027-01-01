@@ -29,6 +29,8 @@ function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [nameError, setNameError] = useState("");
   const [privacySaving, setPrivacySaving] = useState(false);
+  const [joinCode, setJoinCode] = useState("");
+  const [joiningBatch, setJoiningBatch] = useState(false);
 
   // Change password state
   const [pwForm, setPwForm] = useState({
@@ -485,6 +487,116 @@ function ProfilePage() {
               </table>
             </div>
           )}
+        </section>
+
+        {/* Academy Batch Enrollment & Mentor Remarks */}
+        <section className="card" style={{ marginTop: "var(--space-lg)" }}>
+          <div className="card-header profile-privacy-header">
+            <h2 className="card-title" style={{ margin: 0, fontSize: "var(--font-size-lg)" }}>
+              Academy Batch &amp; Mentor Feedback
+            </h2>
+            <Link to="/academy" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>
+              Open Academy Portal →
+            </Link>
+          </div>
+          <div className="card-body">
+            {profile.academyMembership ? (
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" }}>
+                  <strong style={{ color: "var(--color-primary)" }}>
+                    {profile.academyMembership.academy.name}
+                  </strong>
+                  {profile.academyMembership.batch && (
+                    <span className="badge badge-info">
+                      Batch: {profile.academyMembership.batch.name}
+                    </span>
+                  )}
+                  {profile.academyMembership.isMentor && (
+                    <span className="badge badge-success">Academy Director / Mentor</span>
+                  )}
+                </div>
+
+                {profile.mentorRemarks?.length > 0 && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <span className="tech-text" style={{ fontSize: "11px", color: "var(--color-text-muted)", fontWeight: 700 }}>
+                      LATEST MENTOR REMARKS
+                    </span>
+                    {profile.mentorRemarks.slice(0, 3).map((rm) => (
+                      <div
+                        key={rm.id}
+                        style={{
+                          padding: "10px 12px",
+                          borderRadius: "var(--radius-sm)",
+                          border: "1px solid var(--color-border)",
+                          borderLeft: "3px solid var(--color-primary)",
+                          background: "var(--color-bg-base)",
+                        }}
+                      >
+                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--font-size-xs)", color: "var(--color-text-muted)", marginBottom: "4px" }}>
+                          <span>
+                            <strong>{rm.module}</strong> • {rm.readinessTag}
+                          </span>
+                          <span>{rm.mentorName}</span>
+                        </div>
+                        <div style={{ fontSize: "var(--font-size-sm)", color: "var(--color-text-primary)" }}>
+                          {rm.remark}
+                        </div>
+                        {rm.actionItem && (
+                          <div style={{ fontSize: "var(--font-size-xs)", color: "var(--color-primary)", marginTop: "4px", fontWeight: 600 }}>
+                            Action: {rm.actionItem}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (joiningBatch || joinCode.trim().length < 4) return;
+                  setJoiningBatch(true);
+                  try {
+                    const res = await apiClient.post("/api/academy/join", {
+                      joinCode: joinCode.trim(),
+                    });
+                    toast.success(res.data?.message || "Joined academy batch!");
+                    setJoinCode("");
+                    await restoreSession();
+                    loadProfile();
+                  } catch (err) {
+                    toast.error(
+                      getApiErrorMessage(err, "Invalid batch join code. Check with your mentor.")
+                    );
+                  } finally {
+                    setJoiningBatch(false);
+                  }
+                }}
+                style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}
+              >
+                <p className="form-feedback" style={{ margin: 0, flex: "1 1 260px" }}>
+                  Have a batch join code from your coaching academy? Enter it here to receive live CDS/AFCAT/ICG mocks and mentor remarks.
+                </p>
+                <input
+                  type="text"
+                  className="form-control tech-text"
+                  style={{ maxWidth: "180px", textTransform: "uppercase", fontWeight: 700 }}
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                  placeholder="e.g. CDS-7K2M"
+                  disabled={joiningBatch}
+                />
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-sm"
+                  disabled={joiningBatch || joinCode.trim().length < 4}
+                >
+                  {joiningBatch ? "Joining…" : "Join Batch"}
+                </button>
+              </form>
+            )}
+          </div>
         </section>
 
         {/* Leaderboard Privacy Preference */}

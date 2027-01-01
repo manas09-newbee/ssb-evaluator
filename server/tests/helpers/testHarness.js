@@ -57,6 +57,12 @@ const Interview = require("../../models/Interview");
 const InterviewPreparation = require("../../models/InterviewPreparation");
 const PPDTReport = require("../../models/PPDTReport");
 const OIRAttempt = require("../../models/OIRAttempt");
+const Academy = require("../../models/Academy");
+const Batch = require("../../models/Batch");
+const WrittenMock = require("../../models/WrittenMock");
+const BatchAssignment = require("../../models/BatchAssignment");
+const WrittenAttempt = require("../../models/WrittenAttempt");
+const MentorRemark = require("../../models/MentorRemark");
 
 const store = {
   users: [],
@@ -65,6 +71,12 @@ const store = {
   interviewPreparations: [],
   ppdtReports: [],
   oirAttempts: [],
+  academies: [],
+  batches: [],
+  writtenMocks: [],
+  batchAssignments: [],
+  writtenAttempts: [],
+  mentorRemarks: [],
 };
 
 function makeDbError() {
@@ -393,6 +405,39 @@ installModelMock(OIRAttempt, "oirAttempts", {
     }
   },
 });
+installModelMock(Academy, "academies");
+installModelMock(Batch, "batches", {
+  uniqueCheck: (doc, list) => {
+    const dup = list.find(
+      (b) => String(b._id) !== String(doc._id) && b.joinCode === doc.joinCode
+    );
+    if (dup) {
+      const err = new Error("Duplicate batch joinCode");
+      err.code = 11000;
+      throw err;
+    }
+  },
+});
+installModelMock(WrittenMock, "writtenMocks");
+installModelMock(BatchAssignment, "batchAssignments");
+installModelMock(WrittenAttempt, "writtenAttempts", {
+  uniqueCheck: (doc, list) => {
+    if (doc.submissionId) {
+      const dup = list.find(
+        (a) =>
+          String(a._id) !== String(doc._id) &&
+          String(a.user) === String(doc.user) &&
+          a.submissionId === doc.submissionId
+      );
+      if (dup) {
+        const err = new Error("Duplicate WrittenAttempt submissionId");
+        err.code = 11000;
+        throw err;
+      }
+    }
+  },
+});
+installModelMock(MentorRemark, "mentorRemarks");
 
 // Ensure mongoose.connection.readyState reflects outage flag in /ready checks
 const dbConfigMod = require("../../config/db");
@@ -420,6 +465,12 @@ function resetState() {
   store.interviewPreparations.length = 0;
   store.ppdtReports.length = 0;
   store.oirAttempts.length = 0;
+  store.academies.length = 0;
+  store.batches.length = 0;
+  store.writtenMocks.length = 0;
+  store.batchAssignments.length = 0;
+  store.writtenAttempts.length = 0;
+  store.mentorRemarks.length = 0;
   dbOutage = false;
 
   process.env.GEMINI_API_KEY = "test-gemini-key";

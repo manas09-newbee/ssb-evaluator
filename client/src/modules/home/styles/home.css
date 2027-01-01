@@ -98,7 +98,7 @@
 
 @media (min-width: 1024px) {
   .home-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -135,6 +135,11 @@
 .card-header-stage2 {
   background-color: var(--color-primary-light);
   border-bottom: 2px solid var(--color-primary);
+}
+
+.card-header-written {
+  background-color: var(--color-info-bg);
+  border-bottom: 2px solid var(--color-secondary);
 }
 
 .card-num {
@@ -175,11 +180,24 @@
   text-decoration: none;
 }
 
-/* Candidate Leaderboard Banner */
-.home-leaderboard-banner {
+/* Candidate Leaderboard + Academy B2B Banner Grid */
+.home-banners-grid {
   width: 100%;
   max-width: 1100px;
   margin-bottom: var(--space-xl);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 820px) {
+  .home-banners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.home-leaderboard-banner {
+  width: 100%;
   padding: var(--space-lg);
   background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-bg-surface) 70%);
   border: 1px solid var(--color-border);
@@ -187,14 +205,15 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
+  align-items: flex-start;
   gap: var(--space-md);
 }
 
-.home-leaderboard-copy {
-  flex: 1 1 320px;
+.home-academy-banner {
+  border-left-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-accent-light) 0%, var(--color-bg-surface) 72%);
 }
 
 .home-leaderboard-copy h2 {

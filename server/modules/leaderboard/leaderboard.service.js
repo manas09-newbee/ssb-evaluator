@@ -3,10 +3,11 @@ const OIRAttempt = require("../../models/OIRAttempt");
 const PPDTReport = require("../../models/PPDTReport");
 const Interview = require("../../models/Interview");
 const InterviewPreparation = require("../../models/InterviewPreparation");
+const WrittenAttempt = require("../../models/WrittenAttempt");
 const { computeOirRating } = require("../oir/oir.service");
 const { calculateStreak } = require("../profile/profile.controller");
 
-const VALID_TABS = new Set(["overall", "oir", "ppdt", "streak"]);
+const VALID_TABS = new Set(["overall", "oir", "ppdt", "written", "streak"]);
 const VALID_PERIODS = new Set(["all", "week"]);
 const CACHE_TTL_MS = 30 * 1000; // 30-second shared snapshot cache across concurrent candidates
 const TOP_LIMIT = 50;
@@ -70,21 +71,25 @@ async function buildSnapshot(period = "all") {
     period === "week" ? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) : null;
   const timeFilter = sinceDate ? { createdAt: { $gte: sinceDate } } : {};
 
-  const [users, oirAttempts, ppdtReports, interviews, preparations] = await Promise.all([
-    User.find({ isActive: { $ne: false } }).select(
-      "_id name avatarUrl showOnLeaderboard isActive lastLogin createdAt"
-    ),
-    OIRAttempt.find(timeFilter).select(
-      "user mockId accuracy score maxScore totalQuestions timeTaken oirRating createdAt"
-    ),
-    PPDTReport.find(timeFilter).select(
-      "user storyScore handwritingScore grammarScore olqScores createdAt"
-    ),
-    Interview.find(timeFilter).select("user status evaluation.overallScore createdAt"),
-    InterviewPreparation.find({ isLatest: true }).select(
-      "user completedCount totalQuestions progressPercent updatedAt createdAt"
-    ),
-  ]);
+  const [users, oirAttempts, ppdtReports, interviews, preparations, writtenAttempts] =
+    await Promise.all([
+      User.find({ isActive: { $ne: false } }).select(
+        "_id name avatarUrl showOnLeaderboard isActive lastLogin createdAt"
+      ),
+      OIRAttempt.find(timeFilter).select(
+        "user mockId accuracy score maxScore totalQuestions timeTaken oirRating createdAt"
+      ),
+      PPDTReport.find(timeFilter).select(
+        "user storyScore handwritingScore grammarScore olqScores createdAt"
+      ),
+      Interview.find(timeFilter).select("user status evaluation.overallScore createdAt"),
+      InterviewPreparation.find({ isLatest: true }).select(
+        "user completedCount totalQuestions progressPercent updatedAt createdAt"
+      ),
+      WrittenAttempt.find(timeFilter).select(
+        "user examType mockKey score maxScore accuracy createdAt"
+      ),
+    ]);
 
   const byUser = new Map();
   for (const u of users) {
@@ -100,6 +105,7 @@ async function buildSnapshot(period = "all") {
       oirAttempts: [],
       ppdtReports: [],
       interviews: [],
+      writtenAttempts: [],
       latestPrep: null,
       activityDates: [],
     });
@@ -124,6 +130,13 @@ async function buildSnapshot(period = "all") {
     if (!entry) continue;
     entry.interviews.push(inv);
     if (inv.createdAt) entry.activityDates.push(inv.createdAt);
+  }
+
+  for (const wa of writtenAttempts) {
+    const entry = byUser.get(String(wa.user));
+    if (!entry) continue;
+    entry.writtenAttempts.push(wa);
+    if (wa.createdAt) entry.activityDates.push(wa.createdAt);
   }
 
   for (const prep of preparations) {
@@ -184,6 +197,24 @@ async function buildSnapshot(period = "all") {
       ppdtAvgScore = Math.round((compSum / ppdtCount) * 10) / 10;
     }
 
+    // Written exam metrics (CDS / AFCAT / ICG / Custom)
+    const writtenCount = u.writtenAttempts.length;
+    let writtenAvgAccuracy = 0;
+    let writtenBestAccuracy = 0;
+    const writtenMocksSet = new Set();
+    const writtenExamTypes = new Set();
+    if (writtenCount > 0) {
+      let wSum = 0;
+      for (const wa of u.writtenAttempts) {
+        const acc = Number(wa.accuracy) || 0;
+        wSum += acc;
+        if (acc > writtenBestAccuracy) writtenBestAccuracy = acc;
+        if (wa.mockKey) writtenMocksSet.add(wa.mockKey);
+        if (wa.examType) writtenExamTypes.add(wa.examType);
+      }
+      writtenAvgAccuracy = Math.round((wSum / writtenCount) * 10) / 10;
+    }
+
     // Answer Studio progress
     const studioFinalized = Number(u.latestPrep?.completedCount) || 0;
     const studioTotal = Number(u.latestPrep?.totalQuestions) || 20;
@@ -200,7 +231,7 @@ async function buildSnapshot(period = "all") {
     const streak = calculateStreak(streakDates);
 
     const totalActivities =
-      oirCount + ppdtCount + u.interviews.length + (hasStudioActivity ? 1 : 0);
+      oirCount + ppdtCount + writtenCount + u.interviews.length + (hasStudioActivity ? 1 : 0);
 
     // Overall SSB Readiness Index (0 - 100):
     //   - OIR performance (up to 40 pts: 35 pts from avg accuracy + up to 5 pts mock coverage)
@@ -236,6 +267,11 @@ async function buildSnapshot(period = "all") {
       ppdtCount,
       ppdtAvgScore,
       ppdtBestStory,
+      writtenCount,
+      writtenAvgAccuracy,
+      writtenBestAccuracy,
+      writtenUniqueMocks: writtenMocksSet.size,
+      writtenExams: Array.from(writtenExamTypes),
       studioFinalized,
       studioTotal,
     });
@@ -274,6 +310,13 @@ function rankBoard(candidates, tab, currentUserId) {
       b.ppdtAvgScore - a.ppdtAvgScore ||
       b.ppdtBestStory - a.ppdtBestStory ||
       b.ppdtCount - a.ppdtCount;
+  } else if (tab === "written") {
+    eligible = candidates.filter((c) => c.writtenCount > 0);
+    comparator = (a, b) =>
+      b.writtenBestAccuracy - a.writtenBestAccuracy ||
+      b.writtenAvgAccuracy - a.writtenAvgAccuracy ||
+      b.writtenUniqueMocks - a.writtenUniqueMocks ||
+      b.writtenCount - a.writtenCount;
   } else if (tab === "streak") {
     eligible = candidates.filter((c) => c.streak > 0 || c.totalActivities > 0);
     comparator = (a, b) =>
@@ -313,6 +356,11 @@ function rankBoard(candidates, tab, currentUserId) {
     ppdtCount: c.ppdtCount,
     ppdtAvgScore: c.ppdtAvgScore,
     ppdtBestStory: c.ppdtBestStory,
+    writtenCount: c.writtenCount,
+    writtenAvgAccuracy: c.writtenAvgAccuracy,
+    writtenBestAccuracy: c.writtenBestAccuracy,
+    writtenUniqueMocks: c.writtenUniqueMocks,
+    writtenExams: c.writtenExams,
     studioFinalized: c.studioFinalized,
     studioTotal: c.studioTotal,
   });

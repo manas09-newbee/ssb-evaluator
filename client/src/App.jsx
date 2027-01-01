@@ -19,6 +19,10 @@ import OIRHome from "./modules/oir/pages/OIRHome";
 import OIRTest from "./modules/oir/pages/OIRTest";
 import OIRReport from "./modules/oir/pages/OIRReport";
 import LeaderboardPage from "./modules/leaderboard/pages/LeaderboardPage";
+import WrittenHomePage from "./modules/written/pages/WrittenHomePage";
+import WrittenTestPage from "./modules/written/pages/WrittenTestPage";
+import WrittenReportPage from "./modules/written/pages/WrittenReportPage";
+import AcademyPage from "./modules/academy/pages/AcademyPage";
 
 function getPageTitle(pathname) {
   if (pathname === "/") return "OLQInsight — SSB Preparation Platform";
@@ -31,6 +35,10 @@ function getPageTitle(pathname) {
   if (pathname === "/oir") return "OIR Reasoning System — OLQInsight";
   if (pathname === "/oir/test") return "OIR Test — OLQInsight";
   if (pathname.startsWith("/oir/report")) return "OIR Report — OLQInsight";
+  if (pathname === "/written") return "Defence Written Mocks (CDS / AFCAT / ICG) — OLQInsight";
+  if (pathname.startsWith("/written/test")) return "Written Mock CBT — OLQInsight";
+  if (pathname.startsWith("/written/report")) return "Written Mock Scorecard — OLQInsight";
+  if (pathname === "/academy") return "Academy B2B Command Center — OLQInsight";
   if (pathname === "/leaderboard") return "Candidate Leaderboard — OLQInsight";
   if (pathname === "/profile") return "Candidate Profile — OLQInsight";
   return "OLQInsight";
@@ -74,7 +82,13 @@ function App() {
           <Route path="/oir/test" element={<ProtectedRoute><OIRTest /></ProtectedRoute>} />
           <Route path="/oir/report/:id" element={<ProtectedRoute><OIRReport /></ProtectedRoute>} />
 
-          {/* Candidate Leaderboard & Profile Endpoints */}
+          {/* Defence Written Mock Tests (CDS / AFCAT / Coast Guard) */}
+          <Route path="/written" element={<ProtectedRoute><WrittenHomePage /></ProtectedRoute>} />
+          <Route path="/written/test/:mockKey" element={<ProtectedRoute><WrittenTestPage /></ProtectedRoute>} />
+          <Route path="/written/report/:attemptId" element={<ProtectedRoute><WrittenReportPage /></ProtectedRoute>} />
+
+          {/* B2B Academy Portal, Leaderboard & Profile Endpoints */}
+          <Route path="/academy" element={<ProtectedRoute><AcademyPage /></ProtectedRoute>} />
           <Route path="/leaderboard" element={<ProtectedRoute><LeaderboardPage /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
         </Routes>
